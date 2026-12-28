@@ -60,6 +60,25 @@ def main() -> None:
             parse_svg(path)
             icon_count += 1
 
+    if icon_count < 70:
+        fail(f"Expected a complete icon family, found only {icon_count} icons")
+
+    must_have_status = {
+        "audio-volume-high.svg",
+        "battery-level-100.svg",
+        "network-wireless.svg",
+        "preferences-system-bluetooth.svg",
+    }
+    status_files = {path.name for path in (ICON_ROOT / "scalable/status").glob("*.svg")}
+    missing_status = must_have_status - status_files
+    if missing_status:
+        fail(f"Missing essential status icons: {sorted(missing_status)}")
+
+    for path in ICON_ROOT.rglob("*.svg"):
+        content = path.read_text(encoding="utf-8").lower()
+        if 'fill="#000000"' in content or 'stroke="#000000"' in content:
+            fail(f"Black-only icon may be invisible on dark surfaces: {path.relative_to(ROOT)}")
+
     wallpaper_files = sorted(WALLPAPER_ROOT.glob("*.svg"))
     if len(wallpaper_files) < 3:
         fail("Expected at least three original Ready OS wallpapers")
@@ -76,16 +95,29 @@ def main() -> None:
         fail(f"Invalid Ready OS clock metadata: {error}")
     if clock.get("KPlugin", {}).get("Id") != "org.readyos.clock":
         fail("Ready OS clock plasmoid ID is incorrect")
-    if not (ROOT / "branding/plasma/ReadyOS-Clock/contents/ui/main.qml").is_file():
+    clock_qml = ROOT / "branding/plasma/ReadyOS-Clock/contents/ui/main.qml"
+    if not clock_qml.is_file():
         fail("Ready OS clock main.qml is missing")
+    qml_text = clock_qml.read_text(encoding="utf-8")
+    for required in ("PlasmoidItem", "Timer", "Qt.formatTime", "Qt.formatDate"):
+        if required not in qml_text:
+            fail(f"Ready OS clock is missing expected QML feature: {required}")
 
     plasma_theme = ROOT / "branding/plasma/ReadyOS-Theme"
     try:
         json.loads((plasma_theme / "metadata.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         fail(f"Invalid Ready OS Plasma theme metadata: {error}")
-    parse_svg(plasma_theme / "widgets/panel-background.svg")
+    panel_svg = plasma_theme / "widgets/panel-background.svg"
+    parse_svg(panel_svg)
     parse_svg(plasma_theme / "widgets/tooltip.svg")
+    panel_ids = {element.get("id") for element in ET.parse(panel_svg).getroot().iter()}
+    required_panel_ids = {
+        "topleft", "top", "topright", "left", "center",
+        "right", "bottomleft", "bottom", "bottomright",
+    }
+    if not required_panel_ids <= panel_ids:
+        fail(f"Plasma panel SVG is missing slices: {sorted(required_panel_ids - panel_ids)}")
 
     if not (ROOT / "branding/colors/ReadyOS.colors").is_file():
         fail("Ready OS KDE color scheme is missing")
