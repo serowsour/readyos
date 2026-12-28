@@ -886,3 +886,30 @@ The post-merge Ready Apps main-branch workflow run 44 (ID `52392159533`) was can
 3. Verify top-panel adaptive transparency/flush transition and bottom-dock fullscreen avoidance at several display scales.
 4. Implement a Ready Capture app only after deciding whether Spectacle remains the capture engine; Spectacle is still the screenshot utility in the live package set.
 5. Package Brave only after the pinned vendor source, signature, licensing and redistribution review is complete.
+
+ 
+## 2026-12-29 — Planned: full-width floating top bar with integrated clock
+
+**Branch:** `visual/full-width-topbar`  
+**Status:** Planned; implementation not started.
+
+### Goal
+Align the Plasma shell with the approved desktop reference: a single full-width floating top surface with the Ready R launcher at the left, the Ready OS clock centered within the same panel, and the system tray at the right. When Plasma detects a window touching the adaptive panel, its background should become opaque and lose its floating inset. The bottom dock continues to dodge windows and should disappear behind fullscreen content.
+
+### Technical approach
+- Use one Plasma panel with `lengthMode = "fill"`, not a compact fit-to-content capsule.
+- Arrange Kickoff, two expandable native `org.kde.plasma.panelspacer` applets, the Ready OS clock and System Tray in the same panel.
+- Make the Ready OS clock's compact representation panel-sized and keep its localized date only in its expanded representation.
+- Remove any legacy desktop-level Ready OS clock instances so there is never a duplicate.
+- Preserve the existing dark forest color scheme, solid/floating panel SVGs and bottom dock behavior.
+
+### Validation plan
+- Extend profile checks to require a fill-width single top panel, panel spacers, in-panel Ready OS clock and no desktop clock creation.
+- Re-run visual asset validation, Python tests, shell syntax and ShellCheck.
+- Verify KDE Plasma scripting compatibility via official documentation/examples; do not claim fullscreen runtime behavior without a VM test.
+- Build a fresh ISO after merge and test the actual panel in a disposable VM.
+
+### Non-goals
+- Do not create another panel or custom shell.
+- Do not add Brave or other packages in this change.
+- Do not add decorative glass, blur or blue accent colors.
