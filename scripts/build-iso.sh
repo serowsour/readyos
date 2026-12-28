@@ -23,6 +23,7 @@ info() {
 
 [[ "$(uname -m)" == "x86_64" ]] || fail "Ready OS currently targets x86_64."
 [[ "$EUID" -eq 0 ]] || fail "Run this build script as root (for example, with sudo)."
+command -v pacman >/dev/null 2>&1 || fail "pacman is required; build on Arch Linux."
 command -v mkarchiso >/dev/null 2>&1 || fail "mkarchiso is missing. Install the archiso package on Arch Linux."
 [[ -d "$ARCHISO_PROFILE" ]] || fail "Archiso profile not found at: $ARCHISO_PROFILE"
 [[ -f "$ARCHISO_PROFILE/profiledef.sh" ]] || fail "The selected Archiso profile has no profiledef.sh."
@@ -41,7 +42,7 @@ while IFS= read -r package || [[ -n "$package" ]]; do
   EXTRA_PACKAGE_NAMES+=("$package")
 done < "$EXTRA_PACKAGES"
 (("${#EXTRA_PACKAGE_NAMES[@]}" > 0)) || fail "Ready OS package list is empty."
-pacman --config "$ARCHISO_PROFILE/pacman.conf" -Sp --print -- "${EXTRA_PACKAGE_NAMES[@]}" >/dev/null \
+pacman --config "$ARCHISO_PROFILE/pacman.conf" -Sp -- "${EXTRA_PACKAGE_NAMES[@]}" >/dev/null \
   || fail "One or more Ready OS packages could not be resolved from the selected Arch repositories."
 
 mkdir -p -- "$BUILD_ROOT" "$OUT_DIR"
