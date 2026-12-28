@@ -29,7 +29,7 @@ The Ready OS applications should look coherent with KDE Breeze without impersona
 
 ## 3. First-party application family
 
-The following names are working names. The first release should prioritise a small group and add the rest only after the foundations are stable.
+The following names are the planned Ready OS first-party system application family. The installed-system Ready OS application bundle is intended to include this family by default. Implementation and publication are staged: an app is included only after its code, package, tests, licenses and runtime behavior pass their release gates. The live ISO remains lean and is not required to embed every app binary.
 
 | Working name | Responsibility | First milestone |
 |---|---|---|
@@ -75,16 +75,7 @@ The indicator is a notification and user-awareness layer, not a guarantee agains
 
 Ready Settings owns Ready OS preferences only. It must not pretend to replace KDE's own settings modules. On KDE it should deep-link to System Settings for display, input devices, network, Bluetooth, audio, users and other upstream-managed controls.
 
-The existing three desktop targets remain:
-- Potato: Openbox with lightweight panel/launcher and session tools.
-- Oh My PC: XFCE.
-- Normal: KDE Plasma.
-
-The owner also asked for two additional desktop options. Current proposal:
-- **GNOME** as the touch-oriented alternative, after testing its gestures, screen keyboard and accessibility.
-- **LXQt** as the lighter alternative, after confirming all Ready OS integrations have desktop adapters.
-
-These are proposed additions, not yet implemented. Every desktop needs a separate adapter and validation matrix; do not reuse KDE layout scripts on another desktop.
+**KDE Plasma 6 / Normal is the only supported desktop in the current beta.** XFCE / Oh My PC and Openbox / Potato are deferred and must not be added to the beta ISO, package set or installer. GNOME and LXQt remain future proposals. Each additional desktop needs its own adapter and full validation matrix; do not reuse KDE layout scripts on another desktop.
 
 ## 7. App Center, application trust and payment/licensing labels
 
