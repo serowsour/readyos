@@ -1,13 +1,21 @@
 # readyos-icons package
 
-This is the initial Arch `PKGBUILD` recipe for the ReadyOS application icon theme.
+This Arch PKGBUILD packages the complete ReadyOS icon theme, not just the original application icons.
+
+## Included icon groups
+
+- Applications and Ready OS tools.
+- Actions such as volume, search, power, notifications and launcher actions.
+- Status icons for battery, network, Bluetooth and microphone.
+- Devices such as speakers, headphones, display, keyboard, mouse and camera.
+- Places such as home, folders and trash.
+
+The artwork uses transparent SVGs, rounded strokes and pale/teal accents so it remains visible on the dark Ready OS desktop. The SVG artwork is CC0-1.0; the PKGBUILD source is 0BSD. The project-wide license for Ready OS software source remains a separate decision.
 
 ## Build
 
-Run `makepkg -f` from this directory in a complete Ready OS repository checkout. The recipe reads the theme metadata and SVG assets from `../../branding/icons/ReadyOS/` and installs them under `/usr/share/icons/ReadyOS/`.
-
-The package is architecture-independent (`any`). Its artwork is CC0-1.0; the PKGBUILD source file is marked 0BSD. The `licenses` package is a runtime dependency so the system has the canonical license text available.
+Run `makepkg -f` from this directory in a complete Ready OS repository checkout. The recipe reads the theme from `../../branding/icons/ReadyOS/` and installs it under `/usr/share/icons/ReadyOS/`.
 
 ## Status
 
-The recipe passes `bash -n` syntax validation. It has **not** been built with `makepkg`, because `makepkg` is not installed in the current development environment. Do not treat this as a published binary package.
+The recipe has been updated for all five icon contexts. The actual Arch package build and visual lookup test in KDE/XFCE/Openbox remain pending.
