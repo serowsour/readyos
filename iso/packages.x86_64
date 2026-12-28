@@ -1,29 +1,72 @@
-# Additional packages layered onto the upstream Archiso releng profile.
-# Keep this list focused; the releng profile supplies the live boot infrastructure.
-# One package name per line.
+# Ready OS Live Beta 0.1 — additional packages layered onto Archiso baseline.
+# All package names resolve from the official Arch Linux repositories.
+# Do not add AUR, third-party repositories or proprietary application packages here.
+# Firmware and CPU microcode bundles are deliberately not requested in this FOSS-first preview.
 
-# Network and diagnostics
+# KDE Plasma desktop and core applications
+plasma-desktop
+plasma-workspace
+sddm
+breeze
+dolphin
+konsole
+kate
+ark
+spectacle
+systemsettings
+plasma-systemmonitor
+plasma-nm
+plasma-pa
+polkit-kde-agent
+
+# Network and desktop portals
 networkmanager
-iwd
-pciutils
-usbutils
-lshw
-ethtool
+wpa_supplicant
+xdg-desktop-portal
+xdg-desktop-portal-kde
+xdg-user-dirs
 
-# Storage and filesystem tools
-btrfs-progs
-dosfstools
-e2fsprogs
-exfatprogs
-f2fs-tools
-gptfdisk
-ntfs-3g
-parted
+# Desktop audio: PipeWire + WirePlumber
+pipewire
+pipewire-audio
+pipewire-alsa
+pipewire-pulse
+wireplumber
+alsa-utils
 
-# Everyday command-line tools
+# Browser
+firefox
+
+# Wayland and open graphics stack
+qt6-wayland
+mesa
+vulkan-intel
+vulkan-radeon
+
+# Fonts
+noto-fonts
+noto-fonts-emoji
+ttf-dejavu
+
+# Everyday tools
+sudo
 git
 less
 man-db
 man-pages
 nano
-sudo
+bash-completion
+
+# Hardware and storage diagnostics/utilities
+btrfs-progs
+cryptsetup
+dosfstools
+e2fsprogs
+exfatprogs
+gptfdisk
+ntfs-3g
+parted
+lshw
+pciutils
+usbutils
+ethtool
