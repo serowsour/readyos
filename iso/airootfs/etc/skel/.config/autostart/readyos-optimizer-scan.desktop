@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ready OS Health Check
+Comment=Run a lightweight read-only health scan once after login
+Exec=/usr/local/lib/readyos/optimizer-scan
+Icon=readyos-system-monitor
+Terminal=false
+OnlyShowIn=KDE;
+X-GNOME-Autostart-enabled=true
