@@ -391,9 +391,11 @@ def build_archinstall_config(
             "spectacle", "gwenview", "vlc", "kcalc",
             "systemsettings", "plasma-systemmonitor",
             "networkmanager", "bluez", "bluez-utils", "bluedevil",
+            "plasma-keyboard", "plasma-firewall", "firewalld",
             "pipewire", "pipewire-audio", "pipewire-pulse", "wireplumber",
             "alsa-utils", "xdg-user-dirs", "xdg-desktop-portal",
             "xdg-desktop-portal-kde", "noto-fonts", "noto-fonts-emoji",
+            "wine", "libreoffice-fresh", "libreoffice-fresh-it", "rust",
             "btrfs-progs", "cryptsetup", "snapper", "snap-pac",
         ],
         "services": [
