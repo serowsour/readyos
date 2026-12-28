@@ -8,60 +8,22 @@
   },
   "hardware_profiles": [
     {
-      "id": "potato",
-      "name": "Potato",
-      "desktop": "openbox",
-      "intent": "low-resource",
-      "description": "Minimal session for older or resource-constrained computers.",
-      "components": [
-        "openbox",
-        "panel",
-        "application-launcher",
-        "file-manager",
-        "settings-tools"
-      ],
-      "effects_preset": "minimal",
-      "recommendation_thresholds": "TBD_AFTER_BENCHMARKS"
-    },
-    {
-      "id": "oh-my-pc",
-      "name": "Oh My PC",
-      "desktop": "xfce",
-      "intent": "balanced",
-      "description": "Balanced desktop experience using XFCE.",
-      "components": [
-        "xfce"
-      ],
-      "effects_preset": "moderate",
-      "recommendation_thresholds": "TBD_AFTER_BENCHMARKS"
-    },
-    {
       "id": "normal",
       "name": "Normal",
       "desktop": "kde",
       "intent": "full-experience",
-      "description": "Full desktop experience using KDE Plasma.",
+      "description": "The only supported Ready OS beta desktop, based on KDE Plasma 6.",
       "components": [
         "kde-plasma"
       ],
-      "effects_preset": "full",
-      "recommendation_thresholds": "TBD_AFTER_BENCHMARKS"
+      "effects_preset": "minimal-gel",
+      "recommendation_thresholds": "NOT_APPLICABLE_FOR_CURRENT_BETA"
     }
   ],
   "desktop_adapters": [
     {
-      "id": "openbox",
-      "name": "Openbox",
-      "kind": "window-manager"
-    },
-    {
-      "id": "xfce",
-      "name": "XFCE",
-      "kind": "desktop-environment"
-    },
-    {
       "id": "kde",
-      "name": "KDE Plasma",
+      "name": "KDE Plasma 6",
       "kind": "desktop-environment"
     }
   ],
@@ -72,8 +34,6 @@
       "description": "A familiar, Windows-like workflow with clear navigation and simplified defaults.",
       "ui_family": "beginner",
       "supported_desktops": [
-        "openbox",
-        "xfce",
         "kde"
       ],
       "customization_levels": [
@@ -93,8 +53,6 @@
       "description": "A modern, highly configurable Ready OS interface composed from desktop-specific adapters.",
       "ui_family": "regular",
       "supported_desktops": [
-        "openbox",
-        "xfce",
         "kde"
       ],
       "customization_levels": [
@@ -128,8 +86,6 @@
       "description": "A task-oriented experience with optional specialist software bundles.",
       "ui_family": "producer",
       "supported_desktops": [
-        "openbox",
-        "xfce",
         "kde"
       ],
       "customization_levels": [
@@ -156,8 +112,6 @@
       "description": "Gaming-focused shortcuts and optional gaming software, while preserving essential system services.",
       "ui_family": "gamer",
       "supported_desktops": [
-        "openbox",
-        "xfce",
         "kde"
       ],
       "customization_levels": [
@@ -178,8 +132,6 @@
       "description": "Streaming-focused workspace with optional capture, audio and broadcast tools.",
       "ui_family": "streamer",
       "supported_desktops": [
-        "openbox",
-        "xfce",
         "kde"
       ],
       "customization_levels": [
@@ -301,19 +253,19 @@
       "id": "simple",
       "name": "Simple",
       "status": "planned",
-      "description": "Familiar, clear layout with original Ready OS artwork."
+      "description": "A restrained, familiar layout using original Ready OS artwork."
     },
     {
       "id": "regular",
       "name": "Regular",
       "status": "preview",
-      "description": "Ready OS dark visual identity; first preview uses upstream KDE Plasma with Breeze Dark and ReadyOS icons, not the finished two-panel shell."
+      "description": "The signature KDE Plasma layout: compact top panel, centered small clock, separate bottom dock and palette-aware monochrome icons."
     },
     {
       "id": "custom",
       "name": "Custom",
       "status": "planned",
-      "description": "Advanced user-composed desktop layout. Final scope remains subject to product approval."
+      "description": "A later user-configurable KDE Plasma layout editor."
     }
   ]
 }
