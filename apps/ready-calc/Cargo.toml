@@ -1,0 +1,14 @@
+[package]
+name = "ready-calc"
+version = "0.1.0"
+edition = "2024"
+license = "LicenseRef-ReadyOS-Proprietary"
+description = "Ready OS native calculator"
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.11.5" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,54 @@
+window, .ready-window {
+  background: #0c1728;
+  color: #edf5ff;
+}
+.ready-eyebrow {
+  color: #8ce9df;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+.ready-display {
+  background: linear-gradient(180deg, #1d3858, #10243d);
+  border: 1px solid #47718c;
+  border-radius: 20px;
+  box-shadow: inset 0 2px 0 rgba(220, 251, 255, .18), 0 10px 24px rgba(0,0,0,.24);
+  color: #f2fbff;
+  font-size: 34px;
+  font-weight: 600;
+  padding: 18px;
+}
+.ready-status {
+  color: #9db5ca;
+  font-size: 11px;
+}
+button.ready-key, button.ready-secondary {
+  background: linear-gradient(180deg, #233e5d, #172c48);
+  border: 1px solid #365a78;
+  border-radius: 16px;
+  color: #edf5ff;
+  font-size: 20px;
+  font-weight: 650;
+  min-height: 54px;
+  box-shadow: inset 0 1px 0 rgba(225, 247, 255, .14), 0 4px 10px rgba(0,0,0,.18);
+}
+button.ready-key:hover, button.ready-secondary:hover {
+  background: linear-gradient(180deg, #2d5273, #1b3857);
+}
+button.ready-operator {
+  background: linear-gradient(180deg, #265b73, #17425e);
+  border-color: #3b91a8;
+  color: #b7fbf0;
+}
+button.ready-equals {
+  background: linear-gradient(135deg, #79ebd8, #71aaff);
+  border-color: #a4fff2;
+  color: #0b1c2c;
+}
+button.ready-clear {
+  color: #ffc2ba;
+}
+button.ready-secondary {
+  font-size: 14px;
+  min-height: 42px;
+}
