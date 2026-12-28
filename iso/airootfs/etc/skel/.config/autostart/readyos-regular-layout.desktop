@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ready OS Regular Layout
+Comment=Apply the Ready OS top bar and bottom dock to the temporary live session
+Exec=/usr/local/lib/readyos/apply-plasma-layout
+Icon=preferences-desktop
+Terminal=false
+OnlyShowIn=KDE;
+X-KDE-autostart-after=panel
