@@ -425,3 +425,8 @@ Begin the system-utility layer requested by the project owner while preparing th
 - After correcting the permission insertion and touching the package manifest to request a fresh build, GitHub Actions reported Ready OS CI run 144 (ID `52326032880`) queued/in progress and Ready OS Live Beta Build run 37 (ID `52326032777`) pending at the time of this log update.
 - These runs have not yet returned a final conclusion. The earlier run 31 failure remains the last completed live-image build result for this phase.
 - The package-manifest follow-up commit is `4076f9c50723d2436bb4856cebd2efb2be27249f`.
+
+
+### Validation update — GitHub Actions run 144
+- The validation job's substantive steps completed successfully: shell syntax, profile checks and ShellCheck all passed. The job was still finishing post-job cleanup when checked.
+- The separate live ISO build run 37 remained queued; no successful rebuilt ISO is claimed yet.
