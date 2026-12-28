@@ -38,14 +38,15 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 - [ ] Test all profile and experience combinations.
 
 ## Milestone 5 — Visual system and utilities
-- [x] Create initial original ReadyOS SVG application icon theme (16 icons, v0.1).
-- [x] Add an initial Arch PKGBUILD recipe for the icon theme (shell syntax and package-function smoke test; full package build pending).
+- [x] Create the original ReadyOS SVG icon family for apps, status, actions, devices and places (visual QA pending).
+- [x] Expand the icon PKGBUILD to package all icon contexts (Arch package build and visual QA pending).
 - [ ] Build the icon package with makepkg in an Arch build environment.
 - [ ] Visually test icon lookup in KDE Plasma, XFCE and Openbox.
-- [ ] Create the complete visual theme package (panels, colors, widgets and wallpapers).
-- [x] Add initial GTK 4 Welcome utility prototype (runtime validation pending).
+- [x] Add the first Ready OS visual package sources: rounded Plasma theme, teal color scheme, clock plasmoid and three original wallpapers (runtime polish pending).
+- [x] Replace the HTML-launched welcome page with a native GTK 4 Live Preview window (runtime validation pending).
 - [x] Add initial read-only Hardware/Diagnostics and Optimizer utility prototypes (runtime validation pending).
-- [ ] Add desktop-specific Regular GUI adapters (XFCE adapter is documented; custom panel layout remains pending).
+- [x] Add KDE Regular layout v2 with a responsive desktop clock, wallpaper selection and Icons-Only Task Manager (VM validation pending).
+- [x] Add the first Plymouth splash theme and initramfs integration logic (boot test pending).
 
 ## Milestone 6 — Updates and distribution
 - [x] Add a manual GitHub Actions Arch-container workflow for building and uploading the live ISO artifact (workflow execution and artifact verification pending).
