@@ -2,7 +2,7 @@
 
 **Ready OS** is an experimental Arch Linux-based distribution focused on adaptable desktop experiences, sensible resource usage, useful preinstalled software, and maintainable updates.
 
- > Project status: **experimental Archiso live preview**. CI has built the image and the owner has reported a first VM start; complete desktop, hardware, installer and recovery validation remain pending. It is not yet an installable distribution.
+ Project status: **experimental Archiso live preview**. CI has built the image and the owner has reported a first VM start; complete desktop, hardware, installer and recovery validation remain pending. It is not yet an installable distribution.
 
 ## Project goals
 
@@ -33,6 +33,10 @@ These choices are related, but they are not the same setting.
 - `profiles/` — hardware, experience and visual-layout catalog.
 - `iso/` — Archiso baseline overlay, KDE package selection and live Welcome page.
 - `docs/BETA_TESTING.md` — required VM verification checklist.
+- `docs/GETTING_STARTED.md` — how to test the live preview.
+- `docs/INSTALLATION.md` — current installer limitations and release gates.
+- `docs/SYSTEM_APPS.md` — first system-utility prototypes.
+- `docs/XFCE_ADAPTER.md` — Oh My PC/XFCE integration status.
 - `packaging/readyos-icons/` — initial Arch PKGBUILD recipe for the icon theme; a binary package has not yet been built.
 - `installer/` — planned installer configuration and implementation.
 - `branding/icons/ReadyOS/` — 16 original SVG app icons and freedesktop theme metadata, included by the live image build.
