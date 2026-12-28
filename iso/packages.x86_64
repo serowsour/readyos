@@ -1,4 +1,4 @@
-# Ready OS Live Preview 0.2 — additional packages layered onto Archiso baseline.
+# Ready OS Live Preview 0.2 — KDE Plasma-only preview packages layered onto Archiso baseline.
 # All package names resolve from the official Arch Linux repositories.
 # Do not add AUR, third-party repositories or proprietary application packages here.
 # Firmware and CPU microcode bundles are deliberately not requested in this FOSS-first preview.
@@ -86,18 +86,5 @@ gtk4
 python
 python-gobject
 
-# XFCE desktop stack — Oh My PC profile (KDE remains the default)
-xfce4-session
-xfce4-panel
-xfdesktop
-xfwm4
-xfce4-settings
-xfce4-terminal
-xfce4-appfinder
-xfconf
-xfce4-notifyd
-xfce4-power-manager
-thunar
-tumbler
+# Shared file integration for desktop applications
 gvfs
-network-manager-applet
