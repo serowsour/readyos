@@ -224,8 +224,12 @@
       "id": "gaming-tools",
       "name": "Gaming tools",
       "selection": "optional",
-      "packages": [],
-      "note": "GPU-specific support and multilib requirements must be handled explicitly."
+      "packages": [
+        "lutris",
+        "mangohud",
+        "gamemode"
+      ],
+      "note": "Optional candidate bundle from official Arch repositories where available. Hardware-specific dependencies and exact package provenance require review; Steam is not part of the FOSS default."
     },
     {
       "id": "streaming-tools",
