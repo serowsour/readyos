@@ -47,7 +47,7 @@ Assets require their own review; a software package's license does not automatic
 - Do not copy another operating system's icons, wallpapers, sounds, logos or distinctive interface artwork.
 - Keep upstream project logos separate from Ready OS branding and follow each project's brand/trademark policy.
 
-The initial ReadyOS SVG application icons are marked CC0-1.0 in their files. That declaration applies only to those original SVG assets.
+The ReadyOS icon artwork and wallpaper collection are declared CC0-1.0 in their asset documentation and package metadata. That dedication applies only to those original visual assets; it does not set the license for GTK/QML application source or the repository as a whole.
 
 ## 5. Trademarks and project names
 
