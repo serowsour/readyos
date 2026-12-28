@@ -33,6 +33,17 @@ command -v mkarchiso >/dev/null 2>&1 || fail "mkarchiso is missing. Install the 
 
 bash "$ROOT_DIR/scripts/check-profile.sh"
 
+EXTRA_PACKAGE_NAMES=()
+while IFS= read -r package || [[ -n "$package" ]]; do
+  package="${package%%#*}"
+  package="${package//[[:space:]]/}"
+  [[ -z "$package" ]] && continue
+  EXTRA_PACKAGE_NAMES+=("$package")
+done < "$EXTRA_PACKAGES"
+(("${#EXTRA_PACKAGE_NAMES[@]}" > 0)) || fail "Ready OS package list is empty."
+pacman --config "$ARCHISO_PROFILE/pacman.conf" -Sp --print -- "${EXTRA_PACKAGE_NAMES[@]}" >/dev/null \
+  || fail "One or more Ready OS packages could not be resolved from the selected Arch repositories."
+
 mkdir -p -- "$BUILD_ROOT" "$OUT_DIR" "$WORK_DIR"
 PROFILE_DIR="$(mktemp -d "$BUILD_ROOT/profile.XXXXXX")"
 trap 'rm -rf -- "$PROFILE_DIR"' EXIT
