@@ -87,3 +87,9 @@ A generated visual concept sheet was created before this planned entry was added
 
 ### Scope boundary
 This phase does not implement a desktop shell, installer, package manager, ISO, update client or full OS. No performance, security or bootability claims are made.
+
+
+### Planned packaging extension (recorded before package-recipe implementation)
+- Add a small Arch PKGBUILD for the ReadyOS icon theme, installing the theme metadata and the 16 standalone SVGs under `/usr/share/icons/ReadyOS`.
+- Check the recipe's shell syntax.
+- Do not claim a package archive was built unless `makepkg` is available and the build succeeds.
