@@ -137,10 +137,18 @@ def main() -> None:
             fail(f"Missing original Ready OS brand asset: {filename}")
         parse_svg(brand_file)
 
+    # The complete Ready OS icon set is symbolic, transparent and palette-adaptive.
+    # Hard-coded colors and gradients make the same glyph unreadable on one of the
+    # supported light/dark Plasma palettes, so reject them in every icon context.
     for path in ICON_ROOT.rglob("*.svg"):
-        content = path.read_text(encoding="utf-8").lower()
-        if 'fill="#000000"' in content or 'stroke="#000000"' in content:
-            fail(f"Black-only icon may be invisible on dark surfaces: {path.relative_to(ROOT)}")
+        content = path.read_text(encoding="utf-8")
+        relative = path.relative_to(ROOT)
+        if "currentColor" not in content:
+            fail(f"Icon is not palette-adaptive: {relative}")
+        if "linearGradient" in content or "radialGradient" in content:
+            fail(f"Icon must not use decorative gradients: {relative}")
+        if re.search(r'(?:fill|stroke)="#[0-9a-fA-F]{3,8}"', content):
+            fail(f"Icon has a hard-coded color instead of currentColor: {relative}")
 
     wallpaper_files = sorted(WALLPAPER_ROOT.glob("*.svg"))
     if len(wallpaper_files) < 3:
