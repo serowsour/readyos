@@ -39,7 +39,7 @@ required_packages=(
   konsole
   systemsettings
   plasma-systemmonitor
-  qt6-tools
+  glib2
 )
 for package in "${required_packages[@]}"; do
   grep -Fxq -- "$package" "$PACKAGE_LIST" || fail "Required beta package is missing: $package"
@@ -67,7 +67,7 @@ grep -Fq 'User=readyos' "$OVERLAY/etc/sddm.conf.d/10-readyos-live.conf" || fail 
 grep -Fq 'Session=plasma' "$OVERLAY/etc/sddm.conf.d/10-readyos-live.conf" || fail "SDDM must start the Plasma session."
 grep -Fq 'Theme=ReadyOS' "$OVERLAY/etc/skel/.config/kdeglobals" || fail "New live users must receive the ReadyOS icon theme."
 grep -Fq 'X-KDE-autostart-after=panel' "$OVERLAY/etc/skel/.config/autostart/readyos-regular-layout.desktop" || fail "ReadyOS layout must run after the Plasma panel."
-grep -Fq 'qdbus6' "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fail "ReadyOS layout applier must use qdbus6."
+grep -Fq 'gdbus call' "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fail "ReadyOS layout applier must use gdbus."
 grep -Fq 'org.kde.plasma.kickoff' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must include the KDE launcher."
 grep -Fq 'org.kde.plasma.taskmanager' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS bottom dock must include the task manager."
 if grep -Eq '\\.(floating|opacity)[[:space:]]*=' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"; then
