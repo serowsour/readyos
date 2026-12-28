@@ -47,26 +47,28 @@ BASE_SYSTEMD_DIR="$PROFILE_DIR/airootfs/etc/systemd/system"
 # The upstream baseline profile enables sshd with password/root login allowed.
 # Remove SSH from this desktop preview and remove its permissive Archiso drop-in.
 # It also enables systemd-networkd/resolved; Ready OS uses NetworkManager instead.
-find "$BASE_SYSTEMD_DIR" -type l \\
-  \\( -name 'sshd.service' -o -name 'sshd.socket' \\
-  -o -name 'systemd-networkd.service' -o -name 'systemd-networkd.socket' \\
-  -o -name 'systemd-networkd-wait-online.service' -o -name 'systemd-resolved.service' \\
-  \\) -delete
-rm -rf -- \\
-  "$BASE_SYSTEMD_DIR/cloud-init.target.wants" \\
-  "$BASE_SYSTEMD_DIR/systemd-networkd-wait-online.service.d"
+BASELINE_UNIT_LINKS=(
+  "$BASE_SYSTEMD_DIR/multi-user.target.wants/sshd.service"
+  "$BASE_SYSTEMD_DIR/multi-user.target.wants/sshd.socket"
+  "$BASE_SYSTEMD_DIR/multi-user.target.wants/systemd-networkd.service"
+  "$BASE_SYSTEMD_DIR/multi-user.target.wants/systemd-resolved.service"
+  "$BASE_SYSTEMD_DIR/network-online.target.wants/systemd-networkd-wait-online.service"
+  "$BASE_SYSTEMD_DIR/sockets.target.wants/systemd-networkd.socket"
+)
+for link in "${BASELINE_UNIT_LINKS[@]}"; do
+  rm -f -- "$link"
+done
+rm -rf -- "$BASE_SYSTEMD_DIR/cloud-init.target.wants" "$BASE_SYSTEMD_DIR/systemd-networkd-wait-online.service.d"
 rm -f -- "$PROFILE_DIR/airootfs/etc/ssh/sshd_config.d/10-archiso.conf"
 
 if grep -Fxq 'openssh' "$PROFILE_DIR/packages.x86_64"; then
   fail "OpenSSH must not be included in the Ready OS desktop preview."
 fi
-if find "$BASE_SYSTEMD_DIR" -type l \\
-  \\( -name 'sshd.service' -o -name 'sshd.socket' \\
-  -o -name 'systemd-networkd.service' -o -name 'systemd-networkd.socket' \\
-  -o -name 'systemd-networkd-wait-online.service' -o -name 'systemd-resolved.service' \\
-  \\) -print -quit | grep -q .; then
-  fail "Conflicting SSH/networkd service enablement remains in the upstream profile."
-fi
+for link in "${BASELINE_UNIT_LINKS[@]}"; do
+  if [[ -L "$link" ]]; then
+    fail "Conflicting SSH/networkd service enablement remains: $link"
+  fi
+done
 
 info "Adding Ready OS packages from official Arch repositories"
 while IFS= read -r package || [[ -n "$package" ]]; do
