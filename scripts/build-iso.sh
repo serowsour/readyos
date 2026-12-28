@@ -135,10 +135,13 @@ sed -i \
   -e 's|^iso_application=.*|iso_application="Ready OS KDE Live Beta 0.1"|' \
   "$PROFILE_DIR/profiledef.sh"
 
-sed -i '/^)/i\  ["/etc/sudoers.d/10-readyos-live"]="0:0:440"\n  ["/usr/local/lib/readyos/prepare-live-user"]="0:0:755"\n  ["/usr/local/lib/readyos/apply-plasma-layout"]="0:0:755"
-  ["/usr/bin/readyos-welcome"]="0:0:755"
-  ["/usr/bin/readyos-hardware"]="0:0:755"
-  ["/usr/bin/readyos-optimizer"]="0:0:755"' \
+sed -i '/^)/i\\
+  ["/etc/sudoers.d/10-readyos-live"]="0:0:440"\\
+  ["/usr/local/lib/readyos/prepare-live-user"]="0:0:755"\\
+  ["/usr/local/lib/readyos/apply-plasma-layout"]="0:0:755"\\
+  ["/usr/bin/readyos-welcome"]="0:0:755"\\
+  ["/usr/bin/readyos-hardware"]="0:0:755"\\
+  ["/usr/bin/readyos-optimizer"]="0:0:755"' \\
   "$PROFILE_DIR/profiledef.sh"
 
 info "Building the Ready OS Live Beta ISO with mkarchiso"
