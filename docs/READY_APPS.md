@@ -152,3 +152,29 @@ The Help entry can exist now as a shell, but FAQ articles remain **Available soo
 10. Package-size, startup-RSS, touch, accessibility, licensing and VM acceptance tests.
 
 Do not remove upstream fallbacks until replacements pass.
+
+
+## Phase 6 implementation status — 2026-12-28
+
+This section records source-code work currently present in the phase5-installer-recovery branch. It does not imply that these apps are packaged, installed by default, signed, included in a published ISO, or ready for general use.
+
+### Initial Rust/GTK 4 app implementations
+
+| App | Current source status | Remaining release gate |
+| --- | --- | --- |
+| Ready Settings | Navigation and delegated KDE settings links have an initial Rust/GTK 4 implementation. | Compile/test the latest UI, verify the installed logo asset and visually test the window at multiple sizes. |
+| Ready Calc | Initial Rust/GTK 4 calculator with a dedicated arithmetic parser and unit tests. | Verify CI, add keyboard input/accessibility polish, package and run on Plasma. |
+| Ready Gallery | Initial Rust/GTK 4 image viewer using the native file chooser and GTK image display. | Verify CI, test supported image formats, very large images and file errors, then package. |
+| Ready Notes | Initial Rust/GTK 4 text/Markdown editor with explicit Open and Save As actions and a 5 MiB read limit. | Verify CI, add dirty-document protection and keyboard shortcuts, then package. |
+| Ready Clock | Initial Rust/GTK 4 local clock and stopwatch. | Verify CI, add a countdown timer and accessibility testing, then package. |
+| Ready Update Agent | Initial Rust/StatusNotifierItem user-session update discovery service. | Verify CI and DBus behavior, create a reproducible package, install its user unit, and validate on a Plasma session. |
+
+### Still planned or not functionally implemented
+
+Ready Capture, Ready Recorder, Ready Touch, Ready Input Recovery, Ready Layout Studio, Ready Credits, Ready Help, Ready Chess, Ready Cards and Infinite Stories are not complete functional implementations in this branch. Their existing icons or roadmap entries must not be presented as proof that the applications are implemented. Infinite Stories remains a coming-soon item until original content exists.
+
+### Integration boundary
+
+The new Rust app sources are not yet installed by the live ISO or the installed-system package transaction. The first-party Ready app repository and signed package publication workflow must be completed before these apps are treated as predefined installed system applications. Upstream Dolphin, Konsole, Spectacle, Gwenview and VLC remain available as the dependable desktop tools until Ready OS replacements reach tested feature parity.
+
+The Update Agent currently discovers Arch package updates using pacman-contrib. It does not yet consume a signed Ready OS major/minor release feed, and it does not install updates automatically. The tray's manual fallback opens an explicit full system upgrade in Konsole; Ready CLI and the graphical Update Center are still planned.
