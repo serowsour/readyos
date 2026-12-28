@@ -86,9 +86,9 @@ A mode distinct from Gamer:
 
 | Profile | Desktop/window manager | Intended use |
 |---|---|---|
-| Potato | Openbox plus lightweight desktop components | Low-resource hardware |
-| Oh My PC | XFCE | Balanced hardware |
-| Normal | KDE Plasma | Full desktop experience |
+| Normal | KDE Plasma | Flagship desktop and current implementation target |
+| Potato | Openbox plus lightweight desktop components | Deferred; not included in the current preview |
+| Oh My PC | XFCE | Deferred; not included in the current preview |
 
 Openbox is a window manager, not a complete desktop environment. Potato must include a panel, launcher, file manager, settings tools, notifications and session integration.
 
@@ -144,7 +144,7 @@ Candidate components: XFCE session and XFWM, XFCE Panel, Thunar, XFCE settings a
 ### Normal / KDE Plasma
 Candidate components: KDE Plasma and KWin, Dolphin, Konsole, KDE System Settings, Ready OS panel/widget/theme integration.
 
-KDE is the first target for the full Regular visual experience. This is a development priority, not a reason to abandon the other profiles.
+KDE Plasma is the sole desktop target for the current preview and next implementation cycle. Openbox and XFCE are deferred, not removed from the long-term product vision.
 
 ## 4. Ready OS applications and utilities
 
