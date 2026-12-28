@@ -7,6 +7,8 @@ on:
     paths:
       - "apps/ready-settings/**"
       - "apps/readyos-update-agent/**"
+      - "apps/ready-calc/**"
+      - "apps/ready-calc/**"
       - "branding/icons/ReadyOS/**"
       - "scripts/validate-visual-assets.py"
       - ".github/workflows/rust-apps.yml"
@@ -58,6 +60,18 @@ jobs:
 
       - name: Lint update agent
         run: cargo clippy --manifest-path apps/readyos-update-agent/Cargo.toml --all-targets -- -D warnings
+
+      - name: Check Ready Calc formatting
+        run: cargo fmt --manifest-path apps/ready-calc/Cargo.toml -- --check
+
+      - name: Run Ready Calc tests
+        run: cargo test --manifest-path apps/ready-calc/Cargo.toml --all-targets
+
+      - name: Check Ready Calc compilation
+        run: cargo check --manifest-path apps/ready-calc/Cargo.toml --all-targets
+
+      - name: Lint Ready Calc
+        run: cargo clippy --manifest-path apps/ready-calc/Cargo.toml --all-targets -- -D warnings
 
       - name: Validate Ready OS SVG assets
         run: python scripts/validate-visual-assets.py
