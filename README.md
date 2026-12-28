@@ -38,10 +38,10 @@ These choices are related, but they are not the same setting.
 - `branding/icons/ReadyOS/` — 16 original SVG app icons and freedesktop theme metadata, included by the live image build.
 - `branding/plasma/ReadyOS-Regular/` — initial two-panel Plasma layout template built from upstream KDE widgets; visual test pending.
 - `docs/LICENSING_POLICY.md` — FOSS-first package, asset and trademark review policy.
-- `apps/` — planned Ready OS applications and utilities.
+- `apps/readyos-center/` — initial GTK 4 system-utility source (Welcome, Hardware/Diagnostics and read-only Optimizer).
 - `.github/workflows/` — CI checks and manual Arch-container live ISO build workflow.
 
-The first live desktop preview is being assembled by layering official Arch packages and Ready OS configuration over the upstream Archiso `baseline` profile. The custom two-panel shell, installer and full desktop application suite are not implemented.
+The live preview layers official Arch packages and Ready OS configuration over upstream Archiso `baseline`. The first GTK 4 utilities and XFCE session packages are now included in the source/build configuration; graphical runtime verification is pending. The installer, custom two-panel shell and full desktop suite are not implemented.
 
 ## Development principles
 
@@ -54,4 +54,4 @@ The first live desktop preview is being assembled by layering official Arch pack
 
 ## Status
 
-The repository contains an Archiso KDE live-preview build scaffold, a 16-icon ReadyOS SVG theme included by the live image build configuration, an icon PKGBUILD recipe, a FOSS-first licensing policy, a beta test plan and a manual GitHub Actions build workflow. The ISO and icon package have not yet been built; no VM boot test has passed. There is no Ready OS installer, custom two-panel shell, signed Ready OS repository or Update Center yet.
+The repository contains an Archiso KDE live-preview build scaffold, a 16-icon ReadyOS SVG theme, an icon PKGBUILD recipe, GTK 4 system utility prototypes, XFCE session packages, a FOSS-first licensing policy, VM test documentation and GitHub Actions workflows. The live ISO build has succeeded in CI and the owner has reported a first VM start; full runtime verification is pending. There is no Ready OS installer, signed Ready OS repository or Update Center yet.
