@@ -192,6 +192,11 @@ ln -sfn /usr/lib/systemd/system/graphical.target "$SYSTEMD_DIR/default.target"
 ln -sfn /usr/lib/systemd/system/sddm.service "$SYSTEMD_DIR/display-manager.service"
 ln -sfn /usr/lib/systemd/system/NetworkManager.service \
   "$SYSTEMD_DIR/multi-user.target.wants/NetworkManager.service"
+# BlueZ is started only when the Bluetooth management stack is included.
+if [[ -f "$PROFILE_DIR/airootfs/usr/lib/systemd/system/bluetooth.service" ]]; then
+  ln -sfn /usr/lib/systemd/system/bluetooth.service \
+    "$SYSTEMD_DIR/multi-user.target.wants/bluetooth.service"
+fi
 ln -sfn /etc/systemd/system/readyos-live-user.service \
   "$SYSTEMD_DIR/graphical.target.wants/readyos-live-user.service"
 
