@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3035" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#0d1d23" stop-opacity=".92"/>
+    </linearGradient>
+  </defs>
+  <rect id="center" x="12" y="12" width="40" height="40" rx="14" fill="url(#surface)" stroke="#4c887e" stroke-opacity=".42" stroke-width="1"/>
+  <rect id="topleft" x="0" y="0" width="16" height="16" rx="8" fill="#15272d"/>
+  <rect id="top" x="16" y="0" width="32" height="16" fill="#15272d"/>
+  <rect id="topright" x="48" y="0" width="16" height="16" rx="8" fill="#15272d"/>
+  <rect id="left" x="0" y="16" width="16" height="32" fill="#15272d"/>
+  <rect id="right" x="48" y="16" width="16" height="32" fill="#15272d"/>
+  <rect id="bottomleft" x="0" y="48" width="16" height="16" rx="8" fill="#15272d"/>
+  <rect id="bottom" x="16" y="48" width="32" height="16" fill="#15272d"/>
+  <rect id="bottomright" x="48" y="48" width="16" height="16" rx="8" fill="#15272d"/>
+</svg>
