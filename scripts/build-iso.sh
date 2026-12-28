@@ -124,6 +124,12 @@ info "Installing the Ready OS wallpaper collection"
 install -d -- "$PROFILE_DIR/airootfs/usr/share/backgrounds/ReadyOS"
 install -m 0644 -- "$WALLPAPER_DIR"/*.svg "$PROFILE_DIR/airootfs/usr/share/backgrounds/ReadyOS/"
 
+info "Installing original Ready OS brand artwork for desktop applications"
+BRAND_DEST="$PROFILE_DIR/airootfs/usr/share/readyos/branding"
+install -d -- "$BRAND_DEST"
+install -m 0644 -- "$BRAND_DIR/readyos-mark.svg" "$BRAND_DEST/"
+install -m 0644 -- "$BRAND_DIR/readyos-wordmark.svg" "$BRAND_DEST/"
+
 info "Installing the Ready OS Plasma clock widget and rounded desktop theme"
 CLOCK_DEST="$PROFILE_DIR/airootfs/usr/share/plasma/plasmoids/org.readyos.clock"
 install -d -- "$CLOCK_DEST"
