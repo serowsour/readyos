@@ -10,6 +10,7 @@ on:
       - 'scripts/check-profile.sh'
       - 'scripts/validate-catalog.py'
       - 'scripts/validate-visual-assets.py'
+      - 'scripts/normalize_icons.py'
       - 'profiles/catalog.json'
       - 'branding/icons/ReadyOS/**'
       - 'branding/plasma/**'
