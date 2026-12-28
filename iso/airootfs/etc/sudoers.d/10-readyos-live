@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: 0BSD
+# This rule is part of the temporary live image only.
+# Do not install or copy this file into an installed Ready OS system.
+%wheel ALL=(ALL:ALL) NOPASSWD: ALL
