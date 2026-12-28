@@ -79,6 +79,7 @@ required_files=(
   "$ROOT_DIR/branding/plasma/ReadyOS-Clock/contents/ui/main.qml"
   "$ROOT_DIR/branding/plasma/ReadyOS-Theme/metadata.json"
   "$ROOT_DIR/branding/plasma/ReadyOS-Theme/widgets/panel-background.svg"
+  "$ROOT_DIR/branding/plasma/ReadyOS-Theme/solid/widgets/panel-background.svg"
   "$ROOT_DIR/branding/wallpapers/ReadyOS/misted-ridges.svg"
   "$ROOT_DIR/branding/plymouth/ReadyOS/readyos.script"
   "$ROOT_DIR/branding/logos/ReadyOS/readyos-logo-night.svg"
