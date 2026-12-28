@@ -6,6 +6,7 @@ on:
       - "**"
     paths:
       - "apps/ready-settings/**"
+      - "apps/readyos-update-agent/**"
       - "branding/icons/ReadyOS/**"
       - "scripts/validate-visual-assets.py"
       - ".github/workflows/rust-apps.yml"
@@ -45,6 +46,18 @@ jobs:
 
       - name: Run Clippy
         run: cargo clippy --manifest-path apps/ready-settings/Cargo.toml --all-targets -- -D warnings
+
+      - name: Check update agent formatting
+        run: cargo fmt --manifest-path apps/readyos-update-agent/Cargo.toml -- --check
+
+      - name: Run update agent tests
+        run: cargo test --manifest-path apps/readyos-update-agent/Cargo.toml --all-targets
+
+      - name: Check update agent compilation
+        run: cargo check --manifest-path apps/readyos-update-agent/Cargo.toml --all-targets
+
+      - name: Lint update agent
+        run: cargo clippy --manifest-path apps/readyos-update-agent/Cargo.toml --all-targets -- -D warnings
 
       - name: Validate Ready OS SVG assets
         run: python scripts/validate-visual-assets.py
