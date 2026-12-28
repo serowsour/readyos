@@ -11,7 +11,7 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 
 ## Milestone 1 — Bootable base
 - [x] Add a repeatable x86_64 build script that layers Ready OS over the upstream Archiso `baseline` profile.
-- [x] Build the first KDE live ISO in an Arch build environment (GitHub Actions run 18 succeeded; the visual Preview 0.2 rebuild is still pending).
+- [x] Build the initial KDE live ISO and the visual Preview 0.2 ISO (GitHub Actions run 156 succeeded and uploaded the artifact; graphical VM validation remains pending).
 - [x] Confirm a first VM start (reported by the project owner; the complete UEFI and desktop test checklist remains pending).
 - [ ] Verify networking, storage detection and shutdown/reboot.
 - [x] Document build requirements, beta scope and limitations.
@@ -49,7 +49,7 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 - [x] Add the first Plymouth splash theme and initramfs integration logic (boot test pending).
 
 ## Milestone 6 — Updates and distribution
-- [x] Add a manual GitHub Actions Arch-container workflow and successfully build/upload the first live ISO artifact (run 18; the visual Preview 0.2 rebuild remains pending).
+- [x] Build and upload the visual Preview 0.2 ISO using GitHub Actions run 156; checksum and disposable-VM boot verification remain required.
 - [ ] Define signing-key handling and repository trust.
 - [ ] Publish a test package repository.
 - [ ] Implement a safe Update Center frontend.
