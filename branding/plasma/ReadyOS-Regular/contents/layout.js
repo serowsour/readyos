@@ -63,7 +63,6 @@ try {
     topBar.lengthMode = "fill";
     topBar.height = 44;
     topBar.hiding = "none";
-    topBar.floating = true;
 
     topBar.addWidget("org.kde.plasma.kickoff");
     topBar.addWidget("org.kde.plasma.panelspacer");
@@ -86,7 +85,6 @@ try {
     dock.lengthMode = "fit";
     dock.height = 66;
     dock.hiding = "none";
-    dock.floating = true;
 
     const tasks = dock.addWidget("org.kde.plasma.icontasks");
     tasks.currentConfigGroup = ["General"];
@@ -97,7 +95,7 @@ try {
     tasks.writeConfig("showOnlyCurrentScreen", false);
     tasks.writeConfig(
         "launchers",
-        "applications:readyos-welcome.desktop,applications:readyos-calc.desktop,applications:readyos-gallery.desktop,applications:readyos-notes.desktop,applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:systemsettings.desktop"
+        "applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:org.kde.gwenview.desktop,applications:org.kde.spectacle.desktop,applications:systemsettings.desktop"
     );
     tasks.reloadConfig();
 
