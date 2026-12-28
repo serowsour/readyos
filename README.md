@@ -31,7 +31,7 @@ These choices are related, but they are not the same setting.
 - `docs/ROADMAP.md` — staged development plan.
 - `docs/DECISIONS.md` — important technical decisions and their rationale.
 - `profiles/` — planned hardware and experience profile definitions.
-- `packaging/` — planned package recipes and repository metadata tooling.
+- `packaging/readyos-icons/` — initial Arch PKGBUILD recipe for the icon theme; a binary package has not yet been built.
 - `installer/` — planned installer configuration and implementation.
 - `branding/icons/ReadyOS/` — initial set of 16 original SVG app icons and freedesktop theme metadata; not yet integrated into a desktop image.
 - `docs/LICENSING_POLICY.md` — FOSS-first package, asset and trademark review policy.
@@ -51,4 +51,4 @@ Some planned directories and applications do not exist yet. The initial icon the
 
 ## Status
 
-The repository now includes an initial 16-icon ReadyOS SVG theme and a draft FOSS-first licensing policy. These assets have not yet been packaged or tested in KDE/XFCE/Openbox. No installer, custom desktop shell, signed package repository, or update client is implemented yet.
+The repository now includes an initial 16-icon ReadyOS SVG theme, an Arch PKGBUILD recipe (not yet built), and a draft FOSS-first licensing policy. A PKGBUILD recipe exists, but no binary package has been built and the icons have not yet been visually tested in KDE/XFCE/Openbox. No installer, custom desktop shell, signed package repository, or update client is implemented yet.
