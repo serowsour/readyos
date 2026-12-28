@@ -2,7 +2,7 @@
 pkgname=readyos-wallpapers
 pkgver=0.1.0
 pkgrel=1
-pkgdesc='Original subdued teal and graphite wallpapers for Ready OS'
+pkgdesc='Original near-black forest-green wallpapers for Ready OS'
 arch=('any')
 url='https://github.com/serowsour/readyos'
 license=('CC0-1.0')
