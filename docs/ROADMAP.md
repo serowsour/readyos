@@ -4,7 +4,8 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 
 ## Milestone 0 — Project foundation
 - [x] Create repository and initial architecture documentation.
-- [ ] Decide project license and contribution policy.
+- [ ] Decide project source-code license and contribution policy (separate from asset licenses).
+- [x] Record FOSS-first component intake and redistribution policy.
 - [ ] Define naming, versioning and supported hardware policy.
 - [ ] Add issue templates and contribution guidance.
 
@@ -36,7 +37,9 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 - [ ] Test all profile and experience combinations.
 
 ## Milestone 5 — Visual system and utilities
-- [ ] Create original icon and theme packages.
+- [x] Create initial original ReadyOS SVG application icon theme (16 icons, v0.1).
+- [ ] Package and visually test icon lookup in KDE Plasma, XFCE and Openbox.
+- [ ] Create the complete visual theme package (panels, colors, widgets and wallpapers).
 - [ ] Implement Welcome Center and About/Credits.
 - [ ] Implement System Information and useful utilities.
 - [ ] Add desktop-specific Regular GUI adapters.
@@ -53,7 +56,8 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 - [ ] Select and integrate an installer strategy.
 - [ ] Implement language, disk, user, encryption and profile screens.
 - [ ] Test destructive disk flows in disposable VMs only.
-- [ ] Complete licensing and credits review.
+- [ ] Generate an SPDX SBOM and third-party notice inventory from the exact shipped package manifest.
+- [ ] Complete package, firmware, asset and trademark review; publish all required source and license notices.
 - [ ] Publish release notes, checksums and installation documentation.
 - [ ] Produce a clearly labelled alpha release.
 
