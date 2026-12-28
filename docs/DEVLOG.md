@@ -632,3 +632,26 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 3. Boot the ISO in a disposable UEFI VM on a host with QEMU/KVM; capture the boot splash, live desktop, panel/system tray, application windows and installer.
 4. Test installer partition discovery and all destructive paths only against disposable virtual disks.
 5. Keep the image labelled as a preview until runtime, installer, update and recovery tests pass.
+
+
+## 2026-12-28 — KDE-only preview scope and documentation reconciliation
+
+**Work type:** Desktop-scope cleanup and product-documentation correction  
+**Status:** Source changes committed; validation workflows were running at the time of this entry
+
+### Changes
+- Deferred XFCE and Openbox from the current preview, as requested. KDE Plasma is the only desktop target in the current preview.
+- Removed XFCE session packages and the XFCE network applet from `iso/packages.x86_64`; retained `gvfs` for shared file integration.
+- Updated `scripts/check-profile.sh` so its required package checks match the KDE-only preview and refer to the compact clock widget.
+- Updated `README.md`, `docs/INSTALLATION.md`, `docs/GETTING_STARTED.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` and `READY_OS_MASTER_PLAN.md` to distinguish current KDE scope from deferred desktop profiles.
+- Corrected the documentation to record that Preview 0.2 was successfully built and uploaded by GitHub Actions run 156, while keeping VM boot validation explicitly pending.
+- Updated `docs/READY_APPS.md` and `READY_OS_MASTER_PLAN.md`: the Ready OS first-party app family is the intended default system bundle; implementation and inclusion are staged behind functional, accessibility, packaging and runtime test gates. External/specialist software remains optional.
+
+### Validation status observed
+- Ready OS CI run 305 was in progress after the package/check-profile changes.
+- Ready OS Live Beta Build run 198 was in progress after the package changes.
+- Ready Apps CI run 18 was in progress after the workspace lint cleanup; formatting, catalog validation, desktop-entry validation and unit tests had passed, while workspace compilation and Clippy had not yet completed.
+- These are in-progress statuses, not passing results. Recheck all three workflows before treating this session's changes as validated.
+
+### Runtime limitation
+- No VM or KVM device is available in this execution environment. No graphical boot, installer test or genuine desktop screenshot was captured.
