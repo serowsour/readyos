@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: CC0-1.0
+# Original Ready OS Plymouth script theme.
+# Escape switches to verbose boot messages; no boot output is discarded.
+
+Window.SetBackgroundTopColor(0.035, 0.070, 0.080);
+Window.SetBackgroundBottomColor(0.035, 0.070, 0.080);
+
+screen_width = Window.GetWidth();
+screen_height = Window.GetHeight();
+center_x = screen_width / 2;
+center_y = screen_height / 2;
+
+logo_source = Image.Text("R", 0.91, 0.97, 0.94);
+logo_image = logo_source.Scale(132, 132);
+logo_sprite = Sprite(logo_image);
+logo_sprite.SetX(center_x - logo_image.GetWidth() / 2);
+logo_sprite.SetY(center_y - 122);
+
+word_source = Image.Text("READY OS", 0.78, 0.91, 0.86);
+word_image = word_source.Scale(250, 42);
+word_sprite = Sprite(word_image);
+word_sprite.SetX(center_x - word_image.GetWidth() / 2);
+word_sprite.SetY(center_y + 22);
+
+caption_source = Image.Text("Preparing your desktop", 0.49, 0.65, 0.62);
+caption_image = caption_source.Scale(250, 24);
+caption_sprite = Sprite(caption_image);
+caption_sprite.SetX(center_x - caption_image.GetWidth() / 2);
+caption_sprite.SetY(center_y + 70);
+
+dot_source = Image.Text("•", 0.43, 0.82, 0.72);
+dot_image = dot_source.Scale(18, 18);
+dot_sprites = [];
+for (i = 0; i < 5; i++)
+{
+    dot_sprites[i] = Sprite(dot_image);
+    dot_sprites[i].SetX(center_x - 36 + (i * 18));
+    dot_sprites[i].SetY(center_y + 116);
+    dot_sprites[i].SetOpacity(0.22);
+}
+
+tick = 0;
+boot_progress = 0.0;
+
+fun refresh_callback ()
+{
+    tick++;
+    active_dot = Math.Int(tick / 7) % 5;
+
+    for (i = 0; i < 5; i++)
+    {
+        if (i == active_dot)
+            dot_sprites[i].SetOpacity(1.0);
+        else
+            dot_sprites[i].SetOpacity(0.24);
+    }
+
+    pulse = (Math.Sin(tick / 18.0) + 1.0) / 2.0;
+    logo_sprite.SetOpacity(0.88 + (pulse * 0.12));
+}
+
+fun boot_progress_callback (duration, progress)
+{
+    boot_progress = progress;
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+Plymouth.SetBootProgressFunction(boot_progress_callback);
