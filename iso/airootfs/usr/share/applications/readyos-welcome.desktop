@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ready OS Welcome
+Comment=Read about the Ready OS Live Beta preview
+Exec=firefox --new-window file:///usr/share/readyos/welcome.html
+Icon=readyos-welcome
+Terminal=false
+Categories=System;Documentation;
