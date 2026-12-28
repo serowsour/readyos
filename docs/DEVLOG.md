@@ -655,3 +655,12 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 
 ### Runtime limitation
 - No VM or KVM device is available in this execution environment. No graphical boot, installer test or genuine desktop screenshot was captured.
+
+
+### Follow-up audit note — Ready Apps Clippy findings
+
+- Ready Apps CI run 18 passed formatting, catalog validation, desktop-entry validation, unit tests and workspace compilation, then failed Clippy.
+- Additional findings were `collapsible_if` in Ready Gallery and Ready Notes file-chooser callbacks, plus a redundant `PathBuf::from(std::env::temp_dir())` in a Notes test.
+- Updated the Gallery and Notes callbacks to use explicit accepted-file handling and removed the redundant conversion.
+- Commits: Ready Gallery `7acb338e7d395e085f79b904c6a4157e7be40d89`; Ready Notes `57d4fbd9ad1811c45590e08e8783285251d52f9e`.
+- Ready Apps CI run 20 was queued/in progress for the follow-up changes when this note was written. Do not claim the lint fixes are verified until that run completes successfully.
