@@ -122,11 +122,11 @@ The visual layout is separate from user mode and hardware profile.
 
 ### 2.4 Application selection
 
-The base installation must be minimal. Apart from essential system and desktop tools, applications are selected during installation or through the first-run Welcome Guide.
+The base installation must remain lean, but Ready OS's own predefined system-application bundle is part of the intended default experience. These first-party utilities are implemented and released in stages; an unfinished application must not be shipped as a fake or nonfunctional placeholder. External and specialist applications remain optional.
 
-- Install only the minimum required for a usable system.
-- Present clear application categories and bundle descriptions.
-- Allow individual application or bundle selection.
+- Install the validated Ready OS system-application bundle by default.
+- Present clear categories and bundle descriptions for external and specialist software.
+- Allow individual application or bundle selection for optional software.
 - Allow users to skip optional applications.
 - Keep the App Center available after installation.
 - Do not install every Producer, Gamer or Streamer application by default.
