@@ -2,25 +2,30 @@
 
 Ready OS is a desktop Linux project built on Arch. The aim is simple: a system that feels considered from the first boot, stays understandable, and lets people choose the tools and desktop that suit their computer.
 
-The project is being built in small, testable steps. This repository contains the live preview, the original visual assets and the system tools we are developing around KDE Plasma and XFCE.
+The project is being built in small, testable steps. This repository contains the live preview, original visual assets and the system tools we are developing around KDE Plasma and XFCE.
 
-## What is in this preview
+## The current live base
 
 - Arch Linux and the upstream Archiso live environment.
 - KDE Plasma as the main desktop, with Dolphin and Konsole kept close at hand.
-- An XFCE session prepared for the **Oh My PC** profile.
-- A native GTK 4 Ready OS Live Preview window. The live session no longer opens the HTML welcome page.
-- A growing original SVG icon family for applications, volume, battery, network, Bluetooth, power, devices and folders.
-- Three quiet desktop wallpapers, a dark teal color scheme, a large localized clock widget and a rounded Plasma theme.
-- A Plymouth startup animation, with the upstream Archiso bootloader configuration retained (GRUB for UEFI; Syslinux for BIOS).
+- NetworkManager and PipeWire for networking and audio.
+- XFCE session packages prepared for the **Oh My PC** profile; the XFCE session still needs its own VM test.
+- A temporary live account. This is not an installed user profile.
 
-The new visual layer is in the source tree now. It still needs a successful rebuilt ISO and a fresh VM test before it can be considered part of a verified preview.
+## The next visual preview, in source
+
+- A native GTK 4 Ready OS Live Preview window. The live session is being changed so it no longer opens the HTML welcome page.
+- A larger original SVG icon family for applications, volume, battery, network, Bluetooth, power, devices and folders.
+- Three quiet desktop wallpapers, a dark teal color scheme, a large localized clock widget and a rounded Plasma theme.
+- A Plymouth startup animation, with the upstream Archiso bootloader configuration retained (GRUB for UEFI; the upstream BIOS path).
+
+These visual changes are in the source tree. They are **not yet verified in a rebuilt ISO** and still need a fresh VM test.
 
 ## What is not ready yet
 
 This is live media, not an installer. There is no supported disk installation, Update Center, signed Ready OS package repository or recovery system yet.
 
-Firefox has been removed from the live package set. Brave is the intended browser, but its Arch packaging path uses the community AUR rather than an official Arch repository package. We are keeping the base image free of unreviewed AUR build scripts; the optional Brave and AUR-helper route is documented separately and is not installed yet.
+Firefox has been removed from the live package set. Brave is the intended browser, but its Arch packaging path uses the community AUR rather than an official Arch repository package. We are keeping the base image free of unreviewed AUR build scripts; the optional Brave and AUR-helper route is described in [Brave and AUR support](docs/BRAVE_AND_AUR.md), and is not installed yet.
 
 The Optimizer currently reports system information and offers read-only suggestions. It does not kill processes, disable services or change kernel settings.
 
