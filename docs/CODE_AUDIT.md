@@ -1,0 +1,81 @@
+# Ready OS — Distribution and Integration Code Audit
+
+**Audit date:** 2026-12-28  
+**Repository:** [serowsour/readyos](https://github.com/serowsour/readyos)  
+**Related source:** [ready_apps](https://github.com/serowsour/ready_apps), [readyupdates](https://github.com/serowsour/readyupdates)  
+**Scope:** Current Archiso profile, ISO build and validation scripts, package selection, product/install documentation and integration boundaries.  
+**Result:** Experimental live-media foundation. Not an installable or release-ready distribution.
+
+## Findings by source area
+
+### 1. `scripts/build-iso.sh`
+
+- The script deliberately builds from a copy of the upstream Archiso baseline, keeps upstream boot infrastructure, adds Ready OS packages and overlays, and does not replace pacman. This is the correct architectural boundary.
+- The script requires an Arch Linux x86_64 host, root, pacman and mkarchiso. It is not a portable build script for Ubuntu/macOS/Windows.
+- It modifies initramfs hooks and boot arguments in the copied profile, then invokes mkarchiso. Shell syntax and profile checks do not prove that the resulting image boots on both UEFI and BIOS.
+- The script writes a SHA-256 sidecar, but a checksum is not a cryptographic signature. Production publication still needs a detached signature and a protected signing process.
+- It labels the image as Live Preview 0.2. It must not be relabelled as an installable release until an installer and installed-system boot path exist.
+- Required work: build from a pinned/reviewed Archiso baseline; record the exact Arch package manifest and source commit; verify the ISO hash and signature; boot in disposable UEFI/BIOS VMs; test both live boot paths.
+
+### 2. `scripts/check-profile.sh`
+
+- It checks shell syntax, duplicate/invalid package names, required package names and expected overlay files.
+- These are useful static checks, but they do not prove package resolution, service startup, Plasma layout behavior, hardware handling, app launch behavior or update safety.
+- It requires the Python live-preview scripts and several overlay assets; the build job must keep those files and permissions synchronized with the profile.
+- Required work: add tests for generated profile output and boot configuration, verify package resolution on Arch, and add VM smoke tests after the ISO artifact is built.
+
+### 3. `iso/packages.x86_64`
+
+- The current live list contains the KDE Plasma desktop and upstream tools such as Dolphin, Konsole, Spectacle, Gwenview, VLC and KCalc.
+- It does not contain the compiled Rust Ready Apps packages or a graphical installer package. Source code in a separate repository does not make an application available in the ISO.
+- The comment describing an “Oh My PC XFCE session” is stale; XFCE and Openbox are deferred from the current KDE-only preview.
+- The update agent requires `checkupdates` from `pacman-contrib`, but `pacman-contrib` is not present in the current live package list. The agent is not packaged or installed by this profile either.
+- Required work: remove stale XFCE wording; only add first-party packages after package recipes, signatures and runtime checks exist; add dependencies and service/autostart integration together rather than listing source-only features.
+
+### 4. Live-session overlay
+
+- The image creates a temporary `readyos` account and a live-only passwordless sudo policy. This is an explicitly isolated live-media convenience and must never leak into an installed user account.
+- SDDM autologin and the temporary account should be tested from a freshly built ISO. Static file existence checks cannot prove the systemd ordering or graphical session works.
+- Ready OS branding, icons, Plasma assets and Plymouth are copied into the image; no real screenshot or Plasma runtime test is recorded by the current audit.
+- Required work: test fresh live-user creation, reboot persistence expectations, session startup, logout/login, screen scaling, multiple monitors and failure behavior.
+
+### 5. Installer and installed system
+
+- `docs/INSTALLATION.md` correctly states that no supported Ready OS graphical installer exists.
+- No tested partitioning, formatting, account creation, encryption setup, installed-system GRUB configuration, recovery or rollback path is available.
+- The ISO bootloader is not the installed-system bootloader. The upstream Archiso UEFI GRUB menu does not prove that an installed Ready OS system has GRUB configured correctly.
+- Product documentation contains decisions that need reconciliation before implementation: the master plan still describes UFW as the firewall direction while the later product addendum records firewalld/Plasma Firewall as the current candidate; the installer section must also be aligned with the later decision to evaluate Archinstall as an engine with a Ready OS front end, rather than treating older Calamares wording as current.
+- Required work: settle these architecture decisions in one authoritative ADR; then implement a minimal, safe installer and test every partition action only against disposable virtual disks.
+
+### 6. Updates, package repository and recovery
+
+- The underlying package manager remains pacman, as it should for an Arch-based distribution. Complete transactions are required; partial upgrades must not be introduced.
+- `readyupdates` does not yet provide a production signed package database, package archive publication, channel metadata or rollback-tested packages.
+- The current Ready Apps update agent only checks Arch package updates. It is not a Ready OS release manager and is not integrated into this ISO.
+- A checksum file is not a package signature, and Git commit signing does not sign pacman package payloads or repository metadata.
+- No protected signing key, signed Ready OS repository, update transaction frontend, tested snapshots or restore workflow is available.
+- Required work: implement package recipes and reproducible builds; configure protected offline/restricted signing; sign packages and repository metadata; validate signature rejection; implement update transaction and recovery tests.
+
+## Verified artifacts and test boundaries
+
+The repository's current development log records a successful Live Beta Build run 156 and an uploaded Preview 0.2 artifact:
+- Artifact: `readyos-live-preview-0.2`
+- Artifact ID: `18072960297`
+- Size: `1,602,389,114` bytes
+- Recorded SHA-256: `b9cec3e8a8ce30544bd711100f9762269d30ae487ba01cdc62dbfa5a833b1481`
+
+This proves that CI produced and uploaded an ISO artifact. It does **not** prove a successful live boot, correct graphics, working controls, installation or recovery.
+
+The audit environment had no Rust/Cargo toolchain, GTK 4 development files, QEMU or KVM device. No local compile, VM boot or genuine desktop screenshot was performed during this session.
+
+## Release gate
+
+Ready OS must remain labelled as a beta/live preview until all of these are true:
+1. the ISO is built from a documented source commit and its package manifest is reviewed;
+2. UEFI and BIOS boot are tested in disposable VMs;
+3. a graphical installer safely handles blank disks, existing EFI/Windows partitions, encryption, multiple disks, cancellation and errors;
+4. installed-system boot through the selected bootloader is tested;
+5. the predefined Ready Apps bundle has built, signed packages and runtime tests;
+6. update signatures, full-upgrade transactions, interrupted updates, snapshots and recovery are tested;
+7. a real VM screenshot documents the exact tested build.
+
