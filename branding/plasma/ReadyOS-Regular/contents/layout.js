@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Ready OS Regular preview layout for KDE Plasma 6.
 // All widgets are upstream KDE Plasma applets.
+// This scripting API configures panel geometry and widgets; translucent glass styling
+// will be supplied by a separate Plasma Style package, not by unsupported panel fields.
 const requiredWidgets = [
     "org.kde.plasma.kickoff",
     "org.kde.plasma.panelspacer",
@@ -28,8 +30,6 @@ try {
     topBar.alignment = "left";
     topBar.lengthMode = "fill";
     topBar.height = 38;
-    topBar.floating = true;
-    topBar.opacity = "translucent";
     topBar.hiding = "none";
     topBar.addWidget("org.kde.plasma.kickoff");
     topBar.addWidget("org.kde.plasma.panelspacer");
@@ -43,8 +43,6 @@ try {
     dock.alignment = "center";
     dock.lengthMode = "fit";
     dock.height = 62;
-    dock.floating = true;
-    dock.opacity = "translucent";
     dock.hiding = "none";
     dock.addWidget("org.kde.plasma.taskmanager");
 
