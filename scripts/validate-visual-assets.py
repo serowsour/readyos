@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import configparser
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -64,21 +65,71 @@ def main() -> None:
     if icon_count < 70:
         fail(f"Expected a complete icon family, found only {icon_count} icons")
 
+    status_root = ICON_ROOT / "scalable/status"
     must_have_status = {
         "audio-volume-high.svg",
+        "audio-volume-medium.svg",
+        "audio-volume-low.svg",
+        "audio-volume-muted.svg",
+        "battery-level-000.svg",
+        "battery-level-010.svg",
+        "battery-level-020.svg",
+        "battery-level-040.svg",
+        "battery-level-060.svg",
+        "battery-level-080.svg",
         "battery-level-100.svg",
-        "network-wireless.svg",
-        "preferences-system-bluetooth.svg",
+        "battery-charging.svg",
+        "battery-alert.svg",
+        "network-wireless-signal-none.svg",
+        "network-wireless-signal-weak.svg",
+        "network-wireless-signal-ok.svg",
+        "network-wireless-signal-good.svg",
+        "network-wireless-signal-excellent.svg",
+        "network-wired.svg",
+        "bluetooth-active.svg",
+        "bluetooth-disabled.svg",
         "brightness-high.svg",
         "brightness-low.svg",
-        "battery-alert.svg",
+        "brightness-auto.svg",
+        "audio-input-microphone.svg",
         "microphone-muted.svg",
+        "notification-new.svg",
         "software-update-urgent.svg",
     }
-    status_files = {path.name for path in (ICON_ROOT / "scalable/status").glob("*.svg")}
+    status_files = {path.name for path in status_root.glob("*.svg")}
     missing_status = must_have_status - status_files
     if missing_status:
         fail(f"Missing essential status icons: {sorted(missing_status)}")
+
+    for icon_name in must_have_status:
+        content = (status_root / icon_name).read_text(encoding="utf-8")
+        if "currentColor" not in content:
+            fail(f"Status icon is not palette-adaptive: {icon_name}")
+        if "linearGradient" in content or "radialGradient" in content:
+            fail(f"Status icon must remain monochrome: {icon_name}")
+
+    expected_battery_widths = {
+        "battery-level-000.svg": 0,
+        "battery-level-010.svg": 4,
+        "battery-level-020.svg": 7,
+        "battery-level-040.svg": 15,
+        "battery-level-060.svg": 23,
+        "battery-level-080.svg": 30,
+        "battery-level-100.svg": 37,
+    }
+    actual_battery_widths = []
+    for icon_name, expected_width in expected_battery_widths.items():
+        content = (status_root / icon_name).read_text(encoding="utf-8")
+        match = re.search(
+            r'<rect x="12" y="23" width="([0-9]+)" height="18"[^>]*fill="currentColor"',
+            content,
+        )
+        actual_width = int(match.group(1)) if match else 0
+        if actual_width != expected_width:
+            fail(f"{icon_name} fill width is {actual_width}, expected {expected_width}")
+        actual_battery_widths.append(actual_width)
+    if actual_battery_widths != sorted(actual_battery_widths):
+        fail("Battery level icon fill widths are not monotonically increasing")
 
     for filename in ("readyos-mark.svg", "readyos-wordmark.svg"):
         brand_file = BRAND_ROOT / filename
@@ -127,14 +178,20 @@ def main() -> None:
     required_panel_ids = {
         "topleft", "top", "topright", "left", "center",
         "right", "bottomleft", "bottom", "bottomright",
-        "floating-topleft", "floating-top", "floating-topright",
-        "floating-left", "floating-center", "floating-right",
-        "floating-bottomleft", "floating-bottom", "floating-bottomright",
-        "floating-hint-top-margin", "floating-hint-bottom-margin",
-        "floating-hint-left-margin", "floating-hint-right-margin",
+        "hint-top-margin", "hint-bottom-margin",
+        "hint-left-margin", "hint-right-margin",
+        "hint-apply-color-scheme",
     }
     if not required_panel_ids <= panel_ids:
-        fail(f"Plasma panel SVG is missing slices: {sorted(required_panel_ids - panel_ids)}")
+        fail(f"Plasma panel SVG is missing standard slices or hints: {sorted(required_panel_ids - panel_ids)}")
+    if any(str(item).startswith("floating-") for item in panel_ids if item):
+        fail("Plasma panel SVG contains non-standard floating-* element IDs")
+
+    for variant in ("solid", "translucent"):
+        variant_svg = plasma_theme / variant / "widgets/panel-background.svg"
+        if not variant_svg.is_file():
+            fail(f"Missing Plasma panel background variant: {variant}")
+        parse_svg(variant_svg)
 
     if not (ROOT / "branding/colors/ReadyOS.colors").is_file():
         fail("Ready OS KDE color scheme is missing")
