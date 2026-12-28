@@ -5,12 +5,14 @@ This Arch PKGBUILD packages the complete ReadyOS icon theme, not just the origin
 ## Included icon groups
 
 - Applications and Ready OS tools.
-- Actions such as volume, search, power, notifications and launcher actions.
+- Actions such as volume, search, power, notifications and launcher actions, including the standalone Ready `R`.
 - Status icons for battery, network, Bluetooth and microphone.
 - Devices such as speakers, headphones, display, keyboard, mouse and camera.
 - Places such as home, folders and trash.
 
-The artwork uses transparent SVGs, rounded strokes and pale/teal accents so it remains visible on the dark Ready OS desktop. The SVG artwork is CC0-1.0; the PKGBUILD source is 0BSD. The project-wide license for Ready OS software source remains a separate decision.
+During package assembly the Ready OS-owned SVGs are passed through `scripts/normalize_icons.py`. Fixed fill/stroke colours, including the former teal and violet details, become `currentColor`, so the active desktop palette controls the icon foreground. The transformation preserves transparent/none paths and is not applied to upstream application logos.
+
+The source artwork is CC0-1.0; the PKGBUILD and normalization script are 0BSD. The project-wide license for Ready OS software source remains a separate decision.
 
 ## Build
 
@@ -18,4 +20,4 @@ Run `makepkg -f` from this directory in a complete Ready OS repository checkout.
 
 ## Status
 
-The recipe has been updated for all five icon contexts. The actual Arch package build and visual lookup test in KDE/XFCE/Openbox remain pending.
+The recipe applies theme normalization during packaging. An actual Arch package build and visual lookup test in KDE remain pending.

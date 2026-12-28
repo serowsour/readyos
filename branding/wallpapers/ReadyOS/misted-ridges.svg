@@ -1,21 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-<defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111b24"/><stop offset=".55" stop-color="#25383d"/><stop offset="1" stop-color="#6c8c84"/></linearGradient>
- <radialGradient id="dawn"><stop stop-color="#d2c9ac" stop-opacity=".42"/><stop offset="1" stop-color="#d2c9ac" stop-opacity="0"/></radialGradient>
- <linearGradient id="ridge1" x2="0" y2="1"><stop stop-color="#3b5557"/><stop offset="1" stop-color="#192e36"/></linearGradient>
- <linearGradient id="ridge2" x2="0" y2="1"><stop stop-color="#213d41"/><stop offset="1" stop-color="#0b2028"/></linearGradient>
- <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#315956"/><stop offset="1" stop-color="#0a1a21"/></linearGradient>
-</defs>
-<rect width="1920" height="1080" fill="url(#sky)"/>
-<ellipse cx="960" cy="570" rx="700" ry="300" fill="url(#dawn)"/>
-<path d="M0 585 210 430 365 520 570 350 735 530 930 370 1100 525 1325 355 1510 510 1735 380 1920 525V850H0Z" fill="#293e45"/>
-<path d="M0 665 160 560 310 625 500 465 700 645 890 505 1060 665 1260 485 1450 645 1650 500 1820 625 1920 560V900H0Z" fill="url(#ridge1)"/>
-<path d="M0 730 180 665 365 710 580 585 760 735 960 630 1140 725 1335 590 1510 740 1710 620 1920 735V940H0Z" fill="url(#ridge2)"/>
-<path d="M0 780 Q260 730 480 780T920 790T1370 775T1920 785V1080H0Z" fill="url(#lake)"/>
-<path d="M130 790Q400 770 650 795T1160 795T1780 792" fill="none" stroke="#afc7b5" stroke-opacity=".22" stroke-width="3"/>
-<path d="M420 850Q720 830 940 850T1440 850" fill="none" stroke="#b7cdbb" stroke-opacity=".14" stroke-width="2"/>
-<path d="M200 930Q520 910 760 932T1240 930T1710 925" fill="none" stroke="#b7cdbb" stroke-opacity=".12" stroke-width="2"/>
-<path d="M0 640Q480 600 900 635T1920 620" fill="none" stroke="#c4d2c1" stroke-opacity=".12" stroke-width="32"/>
-<path d="M0 680Q480 640 900 670T1920 660" fill="none" stroke="#d4d7c6" stroke-opacity=".07" stroke-width="18"/>
+  <defs>
+    <linearGradient id="base" x2="0" y2="1"><stop stop-color="#080A08"/><stop offset=".62" stop-color="#0D120C"/><stop offset="1" stop-color="#141B11"/></linearGradient>
+    <linearGradient id="back" x2="0" y2="1"><stop stop-color="#1A2116"/><stop offset="1" stop-color="#0E130D"/></linearGradient>
+    <linearGradient id="front" x2="0" y2="1"><stop stop-color="#131A11"/><stop offset="1" stop-color="#080B08"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#base)"/>
+  <path d="M0 610 170 480 315 550 500 390 670 550 820 430 980 565 1140 410 1320 565 1510 395 1680 535 1840 430 1920 490V1080H0Z" fill="#10160F"/>
+  <path d="M0 720 210 585 390 670 590 515 780 685 990 520 1170 690 1370 530 1550 680 1740 545 1920 665V1080H0Z" fill="url(#back)"/>
+  <path d="M0 850 Q280 690 520 800T1000 800T1480 760T1920 820V1080H0Z" fill="url(#front)"/>
+  <path d="M0 885 Q270 760 520 850T1020 850T1490 815T1920 860" fill="none" stroke="#718167" stroke-opacity=".10" stroke-width="3"/>
+  <path d="M100 960 Q390 850 650 930T1190 925T1800 935" fill="none" stroke="#718167" stroke-opacity=".06" stroke-width="2"/>
 </svg>

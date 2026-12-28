@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: 0BSD
 pkgname=readyos-icons
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Original scalable Ready OS application and system status icons'
 arch=('any')
 url='https://github.com/serowsour/readyos'
 license=('CC0-1.0')
+makedepends=('python')
 depends=()
 
 package() {
@@ -27,4 +28,7 @@ package() {
     install -m644 "${source_dir}"/*.svg \
       "${pkgdir}/usr/share/icons/ReadyOS/scalable/${context}/"
   done
+
+  python "${startdir}/../../scripts/normalize_icons.py" \
+    "${pkgdir}/usr/share/icons/ReadyOS"
 }

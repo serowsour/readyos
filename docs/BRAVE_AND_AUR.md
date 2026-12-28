@@ -1,23 +1,31 @@
-# Brave and AUR support
+# Brave browser and Arch packaging
 
-**Status:** Planned optional component; not included in the live image yet.
+**Status:** Brave is the selected default-browser target for Ready OS and is intended to be preinstalled in the ISO. It is not included in the current image yet.
 
-Brave is the intended Ready OS browser. Its current Linux installation documentation directs Arch users to an AUR helper and the `brave-bin` package. That is different from installing a package from an official Arch repository.
+Brave's current Linux installation guide says that the Arch path requires an AUR helper and points users to the community `brave-bin` package. This is not an official Arch repository package. The ArchWiki describes AUR build files as unofficial, not thoroughly vetted and requiring manual inspection before building. See the [Brave installation guide](https://brave.com/linux/) and the [ArchWiki AUR guidance](https://wiki.archlinux.org/title/Arch_User_Repository).
 
-The Arch User Repository contains community-maintained build recipes (PKGBUILDs), not official Arch binary packages. Arch warns that AUR build files are unofficial, are not thoroughly vetted and must be inspected before use. AUR helpers such as yay automate parts of this process, but they do not make a PKGBUILD trustworthy or turn an AUR package into an officially supported Arch package.
+## Recommended Ready OS approach
 
-## Ready OS decision
+Do **not** put `yay`, `paru` or another general AUR helper in the live ISO merely to install the browser.
+
+Instead, maintain a narrow Ready OS-owned package recipe for the exact stable Brave release:
+1. Pin the reviewed packaging source and its revision. Inspect every build/install script and every downloaded source.
+2. Fetch only from the vendor's official distribution endpoint. Verify the vendor's cryptographic signature where supplied; otherwise pin and verify a SHA-256 value obtained through a trusted, separately verified release process.
+3. Review the browser's component licences, trademarks, redistribution rights and required notices before placing its binaries inside the ISO. The existence of an AUR recipe does not grant Ready OS redistribution rights.
+4. Build the package in a clean Arch container as an unprivileged build user, with no signing key or release secret available to the build script.
+5. Publish the resulting package through the future signed Ready OS package repository and integrate it into the ISO only after signature verification, upgrade tests and the redistribution review pass.
+
+If redistribution is not clearly permitted, the safe fallback is a first-boot installer that fetches the browser directly from Brave after the user approves it. That is less convenient than preinstallation, so the redistribution check is a release blocker rather than something to assume.
+
+## Current implementation boundary
 
 - Firefox has been removed from the live package selection.
-- Brave is not silently substituted with an unreviewed binary or third-party repository.
-- The base live image remains built from reviewed official Arch packages.
-- A future **Optional / Non-free applications** component may provide Brave after its exact packaging recipe, upstream source, checksum/signature path, license notices and update lifecycle have been reviewed.
-- AUR support (including yay) must be explicit, user-controlled and must show the PKGBUILD/source review step. It must not bypass full system upgrades or run package build scripts as root.
+- Brave is not silently replaced by an arbitrary AUR binary.
+- No AUR helper is installed in the ISO.
+- This document is a packaging recommendation, not an implemented browser package or an assertion that Brave is already present.
 
 ## Upstream references
 
-- Brave installation guide: https://brave.com/linux/
-- Arch Wiki — Arch User Repository: https://wiki.archlinux.org/title/Arch_User_Repository
-- Arch Wiki — AUR helpers: https://wiki.archlinux.org/title/AUR_helpers
-
-This document describes project policy and does not provide a blanket endorsement of arbitrary AUR packages.
+- Brave: https://brave.com/linux/
+- ArchWiki — Arch User Repository: https://wiki.archlinux.org/title/Arch_User_Repository
+- ArchWiki — AUR helpers: https://wiki.archlinux.org/title/AUR_helpers

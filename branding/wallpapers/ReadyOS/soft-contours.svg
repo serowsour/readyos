@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-<defs>
- <linearGradient id="base" x2="1" y2="1"><stop stop-color="#0a171d"/><stop offset=".55" stop-color="#122d32"/><stop offset="1" stop-color="#1b3439"/></linearGradient>
- <radialGradient id="soft"><stop stop-color="#508c7d" stop-opacity=".36"/><stop offset="1" stop-color="#508c7d" stop-opacity="0"/></radialGradient>
- <linearGradient id="wave" x2="0" y2="1"><stop stop-color="#315a55" stop-opacity=".62"/><stop offset="1" stop-color="#07151b" stop-opacity=".06"/></linearGradient>
-</defs>
-<rect width="1920" height="1080" fill="url(#base)"/>
-<ellipse cx="1200" cy="180" rx="750" ry="500" fill="url(#soft)"/>
-<path d="M0 750C270 630 420 610 660 690S1050 870 1320 700 1640 510 1920 620V1080H0Z" fill="url(#wave)"/>
-<path d="M0 820C270 700 460 690 690 770S1100 930 1360 770 1660 620 1920 700" fill="none" stroke="#6da895" stroke-opacity=".23" stroke-width="3"/>
-<path d="M0 875C280 760 470 760 700 840S1110 990 1380 830 1660 690 1920 760" fill="none" stroke="#8ab7a2" stroke-opacity=".13" stroke-width="2"/>
-<path d="M0 930C300 820 490 825 720 900S1140 1050 1400 900 1680 760 1920 825" fill="none" stroke="#8ab7a2" stroke-opacity=".11" stroke-width="2"/>
-<path d="M0 310C250 210 440 210 660 270S1030 420 1270 300 1600 130 1920 200" fill="none" stroke="#72a994" stroke-opacity=".11" stroke-width="2"/>
-<path d="M0 370C260 270 450 270 675 330S1040 480 1290 360 1610 190 1920 260" fill="none" stroke="#72a994" stroke-opacity=".08" stroke-width="2"/>
-<path d="M0 0h1920v1080H0z" fill="none" stroke="#aecfc0" stroke-opacity=".04" stroke-width="2"/>
+  <defs>
+    <linearGradient id="base" x2="1" y2="1"><stop stop-color="#070907"/><stop offset=".58" stop-color="#0B100A"/><stop offset="1" stop-color="#12170F"/></linearGradient>
+    <linearGradient id="band" x2="0" y2="1"><stop stop-color="#1A2416" stop-opacity=".42"/><stop offset="1" stop-color="#0A0D09" stop-opacity=".03"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#base)"/>
+  <path d="M0 720C270 600 420 590 660 660S1050 840 1320 680 1640 500 1920 590V1080H0Z" fill="url(#band)"/>
+  <path d="M0 785C270 665 460 650 690 735S1100 890 1360 745 1660 585 1920 665" fill="none" stroke="#788A66" stroke-opacity=".16" stroke-width="3"/>
+  <path d="M0 850C280 735 470 725 700 800S1110 950 1380 800 1660 655 1920 730" fill="none" stroke="#788A66" stroke-opacity=".09" stroke-width="2"/>
+  <path d="M0 915C300 805 490 800 720 865S1140 1010 1400 870 1680 730 1920 795" fill="none" stroke="#788A66" stroke-opacity=".07" stroke-width="2"/>
+  <path d="M0 310C250 245 440 250 660 295S1030 420 1270 330 1600 205 1920 250" fill="none" stroke="#788A66" stroke-opacity=".07" stroke-width="2"/>
 </svg>

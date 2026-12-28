@@ -1,6 +1,6 @@
 # Ready OS — Distribution and Integration Code Audit
 
-**Audit date:** 2026-12-28  
+**Audit date:** 2026-12-29  
 **Repository:** [serowsour/readyos](https://github.com/serowsour/readyos)  
 **Related source:** [ready_apps](https://github.com/serowsour/ready_apps), [readyupdates](https://github.com/serowsour/readyupdates)  
 **Scope:** Current Archiso profile, ISO build and validation scripts, package selection, product/install documentation and integration boundaries.  
@@ -61,14 +61,14 @@
 
 ## Verified artifacts and test boundaries
 
-The latest completed Live Beta Build during this audit was run 200:
+The latest completed Live Beta Build is run 202:
 - Artifact: `readyos-live-preview-0.2`
-- Artifact ID: `18088264945`
-- Size: `1,569,758,514` bytes
-- SHA-256: `dc7e7ba73b366d4213ffede8e8cc75b490762aca921cd2600cfb7110ea6b9577`
-- Source commit: `a336d4493649f5053cb071726871e6cdc02abbd7`
+- Artifact ID: `18091552009`
+- Size: `1,569,767,206` bytes
+- SHA-256 of the uploaded artifact archive: `c65fb828178ddd86c691e916289da533ce6ba6d578f0be5b0288f81c92d1d04b`
+- Source commit: `434c003fd28c991f159c3c76a5ad9d492a6d3b68`
 
-This proves that CI produced and uploaded an ISO artifact. It does **not** prove a successful live boot, correct graphics, working controls, installation or recovery. It also predates the later Plasma clock/panel source merge `79bc09f4b9b8d03461eef044a786ef5e74bd5464`; the latest main source therefore still needs its own ISO rebuild before screenshots or runtime claims.
+This proves that CI produced and uploaded an ISO artifact. It does **not** prove a successful live boot, correct graphics, working controls, installation or recovery. The black/forest visual refresh is a separate feature branch and has not been built into this artifact.
 
 The initial Plasma clock/panel PR #3 passed Ready OS CI run 331. The follow-up PR #4 corrected a duplicate digital clock and a broken property validator; its run 338 also passed shell syntax, profile checks and ShellCheck. Neither workflow executes Plasma QML or renders the desktop. The audit environment had no Rust/Cargo toolchain, GTK 4 development files, QEMU or KVM device. No local compile, VM boot or genuine desktop screenshot was performed during this session.
 
@@ -83,3 +83,8 @@ Ready OS must remain labelled as a beta/live preview until all of these are true
 6. update signatures, full-upgrade transactions, interrupted updates, snapshots and recovery are tested;
 7. a real VM screenshot documents the exact tested build.
 
+
+
+## Visual identity follow-up under review
+
+Feature branch `visual/black-botanical-branding` adds flat transparent day/night logos, a white-wordmark Plymouth source, four near-black forest wallpapers, a monochrome SVG icon-normalization step and a simplified near-black KDE palette. Its Plasma layout changes Kickoff to the standalone Ready `R` mark and sets the lower dock to dodge windows. These are source changes only until the pull request CI, Archiso build and a disposable VM graphical test pass. The previous ISO artifact does not contain them.

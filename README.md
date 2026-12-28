@@ -11,20 +11,30 @@ The project is being built in small, testable steps. This repository contains th
 - NetworkManager and PipeWire for networking and audio.
 - A temporary live account. This is not an installed user profile.
 
-## The next visual preview, in source
+## Visual identity in the current development branch
 
-- A native GTK 4 Ready OS Live Preview window. The live session is being changed so it no longer opens the HTML welcome page.
-- An original SVG icon family for applications, volume, battery, network, Bluetooth, power, devices and folders.
-- Three quiet desktop wallpapers, a dark teal color scheme, and a compact, background-free desktop clock positioned near the upper centre. The latest source also requests separate floating top and bottom panels; actual Plasma runtime behavior still needs VM validation.
-- A Plymouth startup animation, with the upstream Archiso bootloader configuration retained (GRUB for UEFI; the upstream BIOS path).
+The current branding direction is intentionally restrained: near-black graphite, almost-black forest green and muted sage accents. Blue tones, neon effects, heavy blur, glossy 3D marks and decorative glow are excluded.
 
-GitHub Actions Live Beta Build run 200 successfully built and uploaded `readyos-live-preview-0.2` (artifact ID `18088264945`, 1,569,758,514 bytes, SHA-256 `dc7e7ba73b366d4213ffede8e8cc75b490762aca921cd2600cfb7110ea6b9577`). It was built from source commit `a336d4493649f5053cb071726871e6cdc02abbd7`. The current `main` branch contains a later compact-clock and panel-layout correction (merge commit `79bc09f4b9b8d03461eef044a786ef5e74bd5464`), so the run-200 ISO does **not** contain that latest change. Rebuild and boot the latest main commit before treating the new clock/panels as part of the ISO. No VM boot or graphical runtime test is claimed.
+The source branch `visual/black-botanical-branding` contains:
+- Four original 1920×1080 dark wallpapers: Quiet Fjord, Misted Ridges, Soft Contours and Still Forest.
+- Flat, transparent SVG logo variants: a white night wordmark, a black day wordmark and matching standalone marks.
+- A standalone Ready `R` icon for KDE Kickoff; the full wordmark is reserved for brand surfaces such as the Plymouth splash.
+- A monochrome icon normalizer that converts Ready OS-owned SVG paint colours to `currentColor` during package/image staging. Third-party app marks are not recoloured.
+- A near-black KDE color scheme and a much more subdued panel surface.
+
+The Plasma layout keeps the top launcher and system tray inside one floating panel. Plasma's adaptive opacity/floating behavior is configured so that a window touching the panel makes it opaque and removes its floating margin; the lower dock uses the dodge-windows mode. The precise fullscreen interaction still needs a VM test. KDE's current panel source describes the adaptive state changes and floating margin behavior in its panel implementation. See [KDE Plasma Panel.qml](https://github.com/KDE/plasma-desktop/blob/master/desktoppackage/contents/views/Panel.qml).
+
+## Latest verified ISO build
+
+GitHub Actions Live Beta Build run 202 completed successfully on 2026-12-28 from source commit `434c003fd28c991f159c3c76a5ad9d492a6d3b68`. It uploaded `readyos-live-preview-0.2` (artifact ID `18091552009`, 1,569,767,206 bytes; artifact archive SHA-256 `c65fb828178ddd86c691e916289da533ce6ba6d578f0be5b0288f81c92d1d04b`). This confirms an ISO build and artifact upload only; no VM boot or graphical runtime test is claimed.
+
+The black/forest branding changes described above are on a feature branch and have not yet been included in that ISO. The branch CI and a new ISO build must pass before these assets can be called part of the preview image.
 
 ## What is not ready yet
 
 This is live media, not an installer. There is no supported disk installation, Update Center, signed Ready OS package repository or recovery system yet.
 
-Firefox has been removed from the live package set. Brave is the intended browser, but its Arch packaging path uses the community AUR rather than an official Arch repository package. We are keeping the base image free of unreviewed AUR build scripts; the optional Brave and AUR-helper route is described in [Brave and AUR support](docs/BRAVE_AND_AUR.md), and is not installed yet.
+Brave is the intended default browser and the target is to have it preinstalled in the ISO, but it is deliberately not added in this branding change. Arch's official guidance currently points Arch users to the AUR for Brave; the recommended Ready OS path is to own and review a pinned package recipe, build it in an isolated Arch environment, validate its vendor source/signature and licensing, then include it only after the redistribution path is approved. No AUR helper is being added to the live image. See [Brave and AUR support](docs/BRAVE_AND_AUR.md).
 
 The Optimizer currently reports system information and offers read-only suggestions. It does not kill processes, disable services or change kernel settings.
 
@@ -32,11 +42,12 @@ The Optimizer currently reports system information and offers read-only suggesti
 
 - `apps/readyos-center/` — source for the current Python GTK Welcome, Hardware and Optimizer prototype.
 - `apps/ready-settings/` — first Rust/GTK 4 Ready Settings prototype (not yet packaged in the ISO).
+- `branding/logos/ReadyOS/` — original flat day/night logo variants.
 - `branding/icons/ReadyOS/` — scalable application and system icons.
 - `branding/wallpapers/ReadyOS/` — original desktop backgrounds.
 - `branding/plasma/` and `branding/colors/` — Plasma clock, theme, layout and color scheme.
-- `branding/plymouth/ReadyOS/` — animated startup theme.
-- `iso/` and `scripts/` — Archiso overlay, package selection and build checks.
+- `branding/plymouth/ReadyOS/` — startup theme using the white night logo.
+- `iso/` and `scripts/` — Archiso overlay, package selection, icon normalization and build checks.
 - `packaging/` — Arch PKGBUILD recipes for the Ready OS visual packages.
 - `docs/` — architecture, first-party app design, testing, licensing and contributor notes.
 
@@ -45,7 +56,6 @@ The Optimizer currently reports system information and offers read-only suggesti
 Use a disposable virtual machine. Do not attach a host disk containing personal data to installation experiments. See [Getting Started](docs/GETTING_STARTED.md), [Beta Testing](docs/BETA_TESTING.md) and [Installation Status](docs/INSTALLATION.md).
 
 The build status and known limitations are recorded in [the Development Log](docs/DEVLOG.md). No graphical feature is marked as verified until it has been tested in a VM.
-
 
 ## The next product direction
 
