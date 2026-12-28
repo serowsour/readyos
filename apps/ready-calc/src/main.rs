@@ -1,9 +1,9 @@
+use gtk::gdk;
 use gtk::prelude::*;
 use gtk::{
     Application, ApplicationWindow, Box as GtkBox, Button, CssProvider, Entry, Grid, Label,
     Orientation, STYLE_PROVIDER_PRIORITY_APPLICATION,
 };
-use gtk::gdk;
 use std::{cell::RefCell, rc::Rc};
 
 const APP_ID: &str = "org.readyos.calc";
@@ -55,11 +55,26 @@ fn build_ui(app: &Application) {
 
     let expression = Rc::new(RefCell::new(String::new()));
     let keys = [
-        ("C", 0, 0), ("(", 1, 0), (")", 2, 0), ("÷", 3, 0),
-        ("7", 0, 1), ("8", 1, 1), ("9", 2, 1), ("×", 3, 1),
-        ("4", 0, 2), ("5", 1, 2), ("6", 2, 2), ("−", 3, 2),
-        ("1", 0, 3), ("2", 1, 3), ("3", 2, 3), ("+", 3, 3),
-        ("±", 0, 4), ("0", 1, 4), (".", 2, 4), ("=", 3, 4),
+        ("C", 0, 0),
+        ("(", 1, 0),
+        (")", 2, 0),
+        ("÷", 3, 0),
+        ("7", 0, 1),
+        ("8", 1, 1),
+        ("9", 2, 1),
+        ("×", 3, 1),
+        ("4", 0, 2),
+        ("5", 1, 2),
+        ("6", 2, 2),
+        ("−", 3, 2),
+        ("1", 0, 3),
+        ("2", 1, 3),
+        ("3", 2, 3),
+        ("+", 3, 3),
+        ("±", 0, 4),
+        ("0", 1, 4),
+        (".", 2, 4),
+        ("=", 3, 4),
     ];
 
     for (label, column, row) in keys {
@@ -193,7 +208,11 @@ impl Parser {
     }
 
     fn skip_whitespace(&mut self) {
-        while self.input.get(self.position).is_some_and(|ch| ch.is_whitespace()) {
+        while self
+            .input
+            .get(self.position)
+            .is_some_and(|ch| ch.is_whitespace())
+        {
             self.position += 1;
         }
     }
@@ -284,8 +303,7 @@ impl Parser {
         if text == "." {
             return Err("A decimal point must be part of a number".to_owned());
         }
-        text.parse::<f64>()
-            .map_err(|_| "Invalid number".to_owned())
+        text.parse::<f64>().map_err(|_| "Invalid number".to_owned())
     }
 }
 
