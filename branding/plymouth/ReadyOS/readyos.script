@@ -27,6 +27,7 @@ for (i = 0; i < 3; i++)
 }
 
 tick = 0;
+boot_progress = 0.0;
 
 fun refresh_callback ()
 {
@@ -44,8 +45,7 @@ fun refresh_callback ()
 
 fun boot_progress_callback (duration, progress)
 {
-    # Plymouth owns the actual boot progress; the dots remain an indeterminate
-    # activity indicator because the desktop startup stages are not linear.
+    boot_progress = progress;
 }
 
 Plymouth.SetRefreshFunction(refresh_callback);
