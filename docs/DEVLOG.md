@@ -223,3 +223,11 @@ Turn the current command-line/rescue ISO scaffold into a bootable, FOSS-first Re
 - Validate JSON and XML/desktop-entry text structures locally where possible.
 - Run ShellCheck if available.
 - Do not claim an Arch ISO was built or booted unless the actual build/VM test succeeds.
+
+
+### Planned visual extension: KDE Regular two-panel preview
+- Use KDE's documented Plasma Desktop scripting API, not an external dock/shell, to provide an initial top information bar and bottom centered task dock.
+- Add a reusable Plasma Layout Template so the same arrangement can be manually recreated from Plasma's Add Panels UI.
+- Apply the layout automatically only in the ephemeral live user's first session, after Plasma has started.
+- Check every required built-in widget exists before changing any existing panel; retain the upstream layout if a required widget is unavailable.
+- Do not claim visual correctness until a VM screenshot and interaction test are performed.
