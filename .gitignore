@@ -1,0 +1,7 @@
+.build/
+out/
+work/
+*.iso
+*.iso.sig
+*.pkg.tar.zst
+*.pkg.tar.zst.sig
