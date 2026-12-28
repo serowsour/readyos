@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: 0BSD
+pkgname=readyos-wallpapers
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Original subdued teal and graphite wallpapers for Ready OS'
+arch=('any')
+url='https://github.com/serowsour/readyos'
+license=('CC0-1.0')
+depends=()
+
+package() {
+  local source_dir="${startdir}/../../branding/wallpapers/ReadyOS"
+  install -d "${pkgdir}/usr/share/backgrounds/ReadyOS"
+  install -m644 "${source_dir}"/*.svg "${pkgdir}/usr/share/backgrounds/ReadyOS/"
+  install -Dm644 "${source_dir}/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+}
