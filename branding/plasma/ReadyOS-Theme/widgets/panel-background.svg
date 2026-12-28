@@ -2,17 +2,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1b3035" stop-opacity=".94"/>
-      <stop offset="1" stop-color="#0d1d23" stop-opacity=".92"/>
+      <stop offset="0" stop-color="#1b3035" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#0d1d23" stop-opacity=".94"/>
     </linearGradient>
   </defs>
-  <rect id="center" x="12" y="12" width="40" height="40" rx="14" fill="url(#surface)" stroke="#4c887e" stroke-opacity=".42" stroke-width="1"/>
-  <rect id="topleft" x="0" y="0" width="16" height="16" rx="8" fill="#15272d"/>
-  <rect id="top" x="16" y="0" width="32" height="16" fill="#15272d"/>
-  <rect id="topright" x="48" y="0" width="16" height="16" rx="8" fill="#15272d"/>
-  <rect id="left" x="0" y="16" width="16" height="32" fill="#15272d"/>
-  <rect id="right" x="48" y="16" width="16" height="32" fill="#15272d"/>
-  <rect id="bottomleft" x="0" y="48" width="16" height="16" rx="8" fill="#15272d"/>
-  <rect id="bottom" x="16" y="48" width="32" height="16" fill="#15272d"/>
-  <rect id="bottomright" x="48" y="48" width="16" height="16" rx="8" fill="#15272d"/>
+  <path id="topleft" d="M16 16H0V14C0 6.268 6.268 0 14 0h2z" fill="url(#surface)"/>
+  <rect id="top" x="16" y="0" width="32" height="16" fill="url(#surface)"/>
+  <path id="topright" d="M48 0h2c7.732 0 14 6.268 14 14v2H48z" fill="url(#surface)"/>
+  <rect id="left" x="0" y="16" width="16" height="32" fill="url(#surface)"/>
+  <rect id="center" x="16" y="16" width="32" height="32" fill="url(#surface)"/>
+  <rect id="right" x="48" y="16" width="16" height="32" fill="url(#surface)"/>
+  <path id="bottomleft" d="M0 48h16v16h-2C6.268 64 0 57.732 0 50z" fill="url(#surface)"/>
+  <rect id="bottom" x="16" y="48" width="32" height="16" fill="url(#surface)"/>
+  <path id="bottomright" d="M48 48h16v2c0 7.732-6.268 14-14 14h-2z" fill="url(#surface)"/>
 </svg>
