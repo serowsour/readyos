@@ -215,6 +215,7 @@ sed -i '/^)/i\
   ["/etc/sudoers.d/10-readyos-live"]="0:0:440"\
   ["/usr/local/lib/readyos/prepare-live-user"]="0:0:755"\
   ["/usr/local/lib/readyos/apply-plasma-layout"]="0:0:755"\
+  ["/usr/local/lib/readyos/optimizer-scan"]="0:0:755"\
   ["/usr/bin/readyos-welcome"]="0:0:755"\
   ["/usr/bin/readyos-hardware"]="0:0:755"\
   ["/usr/bin/readyos-optimizer"]="0:0:755"' \
