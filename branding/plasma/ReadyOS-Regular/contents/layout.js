@@ -5,9 +5,7 @@
 
 const requiredWidgets = [
     "org.kde.plasma.kickoff",
-    "org.kde.plasma.panelspacer",
     "org.kde.plasma.systemtray",
-    "org.kde.plasma.digitalclock",
     "org.kde.plasma.icontasks",
     "org.readyos.clock"
 ];
@@ -26,16 +24,22 @@ const createdDesktopWidgets = [];
 const wallpaperPath = "file:///usr/share/backgrounds/ReadyOS/quiet-fjord.svg";
 
 try {
-    // Top bar: application menu, flexible space, system tray and a compact clock.
+    // Top bar: a compact floating launcher/tray surface. The desktop clock
+    // sits separately in the upper centre, so there is no duplicate clock.
     const topBar = new Panel();
     createdPanels.push(topBar);
     topBar.location = "top";
-    topBar.alignment = "left";
-    topBar.lengthMode = "fill";
-    topBar.height = 42;
+    topBar.alignment = "center";
+    topBar.lengthMode = "fit";
+    topBar.height = 40;
     topBar.hiding = "none";
+    try {
+        topBar.floating = true;
+        topBar.opacity = "adaptive";
+    } catch (panelStyleError) {
+        print("Ready OS: floating top-panel styling is unavailable on this Plasma version: " + panelStyleError);
+    }
     topBar.addWidget("org.kde.plasma.kickoff");
-    topBar.addWidget("org.kde.plasma.panelspacer");
     topBar.addWidget("org.kde.plasma.systemtray");
     topBar.addWidget("org.kde.plasma.digitalclock");
 
@@ -45,8 +49,14 @@ try {
     dock.location = "bottom";
     dock.alignment = "center";
     dock.lengthMode = "fit";
-    dock.height = 62;
+    dock.height = 56;
     dock.hiding = "none";
+    try {
+        dock.floating = true;
+        dock.opacity = "adaptive";
+    } catch (panelStyleError) {
+        print("Ready OS: floating dock styling is unavailable on this Plasma version: " + panelStyleError);
+    }
 
     const tasks = dock.addWidget("org.kde.plasma.icontasks");
     tasks.currentConfigGroup = ["General"];
@@ -61,22 +71,29 @@ try {
     );
     tasks.reloadConfig();
 
-    // Put the large localized clock near the upper third, centered per monitor.
-    // The positions are based on the real screen geometry rather than fixed coordinates.
+    // A compact, background-free clock sits just below the top panel.
+    // Update existing instances too: the old preview used a 640 x 188 card.
     desktops().forEach(function (desk) {
         desk.wallpaperPlugin = "org.kde.image";
         desk.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
         desk.writeConfig("Image", wallpaperPath);
         desk.reloadConfig();
 
-        if (desk.widgets("org.readyos.clock").length === 0) {
-            const screen = screenGeometry(desk.screen);
-            const width = Math.min(640, Math.round(screen.width * 0.62));
-            const height = 188;
-            const x = Math.round(screen.x + (screen.width - width) / 2);
-            const y = Math.round(screen.y + screen.height * 0.18);
+        const screen = screenGeometry(desk.screen);
+        const width = 268;
+        const height = 76;
+        const x = Math.round(screen.x + (screen.width - width) / 2);
+        const y = Math.round(screen.y + 50);
+        const clocks = desk.widgets("org.readyos.clock");
+
+        if (clocks.length === 0) {
             const clock = desk.addWidget("org.readyos.clock", x, y, width, height);
             createdDesktopWidgets.push(clock);
+        } else {
+            clocks[0].geometry = new QRectF(x, y, width, height);
+            for (let index = 1; index < clocks.length; index += 1) {
+                clocks[index].remove();
+            }
         }
     });
 
