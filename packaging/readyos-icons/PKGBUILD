@@ -20,7 +20,7 @@ package() {
 
   for icon in "${icon_dir}"/scalable/apps/*.svg; do
     [[ -f "${icon}" ]] || {
-      printf 'No SVG application icons found in %s\\n' "${icon_dir}" >&2
+      printf 'No SVG application icons found in %s\n' "${icon_dir}" >&2
       return 1
     }
     install -Dm644 "${icon}" \
