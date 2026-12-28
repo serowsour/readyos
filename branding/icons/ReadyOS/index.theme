@@ -1,0 +1,12 @@
+[Icon Theme]
+Name=ReadyOS
+Comment=Original Ready OS dark cyan and violet application icons
+Inherits=hicolor
+Directories=scalable/apps
+
+[scalable/apps]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Applications
