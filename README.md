@@ -2,7 +2,7 @@
 
 **Ready OS** is an experimental Arch Linux-based distribution focused on adaptable desktop experiences, sensible resource usage, useful preinstalled software, and maintainable updates.
 
-> Project status: **Archiso KDE live-preview scaffold in development**. No ISO build or VM boot test has been completed yet. It is not an installable distribution; do not install it on production hardware.
+ > Project status: **experimental Archiso live preview**. CI has built the image and the owner has reported a first VM start; complete desktop, hardware, installer and recovery validation remain pending. It is not yet an installable distribution.
 
 ## Project goals
 
