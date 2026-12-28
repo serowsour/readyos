@@ -1,220 +1,198 @@
 # Ready OS Architecture
 
-**Status:** Proposed baseline, version 0.1  
-**Base:** Arch Linux, x86_64 initially
+**Status:** Active architecture, version 0.2-draft  
+**Base:** Arch Linux x86_64  
+**Current desktop target:** KDE Plasma 6 only  
+**Last reviewed:** 2026-12-28
+
+> This document separates current source code, planned behavior and release-ready functionality. A source file or passing syntax check is not proof of a working installed feature.
+
+## 1. Current product scope
+
+Ready OS is an Arch-based Linux distribution with an original desktop experience and a first-party application family.
+
+The current beta scope is deliberately narrow:
+
+- Arch Linux x86_64.
+- KDE Plasma 6 and KWin as the only supported desktop for this beta.
+- Dolphin, Konsole, Spectacle, Gwenview and VLC remain the dependable upstream applications.
+- NetworkManager manages networking; BlueZ/Bluedevil manage Bluetooth; PipeWire/WirePlumber manage audio; KScreen manages display layouts.
+- pacman/libalpm remains the package transaction engine.
+- GRUB is the requested installed-system bootloader; the live ISO boot menu is a separate concern.
+
+**XFCE / Oh My PC and Openbox / Potato are deferred.** They are not active choices in the current installer, package manifest or release acceptance matrix. They may be reconsidered later as separately tested desktop adapters. GNOME and LXQt are also deferred proposals, not current product options.
+
+## 2. System layers
+
+1. **Arch Linux upstream:** kernel, systemd, pacman, libraries, drivers, desktop dependencies and official packages.
+2. **Ready OS platform:** Archiso profile, boot splash, Plasma theme/layout, default configuration, base packages, first-run integration, branding and diagnostics.
+3. **Ready OS applications:** independently versioned first-party applications and their shared Rust/GTK components.
+4. **Package distribution:** signed Arch-compatible Ready OS packages and repository metadata.
+5. **Product releases:** signed ISO assets, version manifests, release notes, screenshots and public project website.
+6. **Installed-system services:** safe update discovery, Ready CLI, backup/recovery integration and narrow privileged operations.
+
+Do not reimplement pacman, the kernel, input drivers, NetworkManager, PipeWire, KWin or mature KDE settings modules.
+
+## 3. GitHub repositories and their exact responsibilities
+
+The repositories are related, but each has one clear source of truth.
+
+| Repository | Owns | Must not become |
+|---|---|---|
+| `serowsour/readyos` | Distribution core, architecture and development docs, Archiso/ISO build, desktop integration, themes, icons, installer source, PKGBUILDs and CI | Binary package mirror or website release catalogue |
+| `serowsour/ready_apps` | Source for Ready OS first-party apps, shared UI components, app tests and app package recipes | General Arch package repository |
+| `serowsour/readyupdates` | Pacman repository database, signed Ready OS package archives, repository channels and publication metadata | Git source-of-truth for app code or the website |
+| `serowsour/ready` | Public website under `site/`, site devlogs, release manifests under `releases/`, release notes and pointers to GitHub/mirror assets | The installed-system package manager |
 
-## 1. Product model
+### Development and publication order
+
+1. Change platform code in `readyos` or app code in `ready_apps`.
+2. Run formatting, unit tests, static checks, license checks and package build tests.
+3. Build the first-party Arch packages in CI. Produce an SBOM/provenance record for the exact build.
+4. Review package names, conflicts, dependencies, licenses, migrations and upgrade/downgrade behavior.
+5. Sign package archives and repository metadata using the protected Ready OS signing key. Never store private keys in Git.
+6. Publish packages and the updated repository database to `readyupdates`.
+7. Build the ISO from the reviewed platform commit and tested package set. Generate SHA-256 and a detached ISO signature.
+8. Publish the ISO as a GitHub Release asset and, when configured, copy the exact same bytes to the configured mirror.
+9. Update the JSON release manifest in `ready`. Only manifests marked `published` may appear as public releases.
+10. The site reads the manifests and links to the verified GitHub asset and mirror. It does not invent download URLs or treat drafts as releases.
+
+### Version model
+
+The public release catalogue in `ready` uses semantic versions and a folder hierarchy such as:
+
+```text
+ready/
+├── site/
+│   ├── src/                 # Rust site server/catalogue reader
+│   ├── static/              # HTML, CSS, JS and original site assets
+│   ├── config/site.json     # GitHub and mirror configuration
+│   ├── gallery/             # Screenshot index and images
+│   └── devlogs/
+└── releases/
+    ├── os/
+    │   ├── v0.1.0/
+    │   │   ├── release.json
+    │   │   └── updates/v0.1.1/update.json
+    │   └── v0.2.0/
+    │       ├── release.json
+    │       └── updates/v0.2.1/update.json
+    └── apps/
+        └── ready-calc/
+            └── v0.1.0/
+                ├── app.json
+                └── updates/v0.1.1/update.json
+```
 
-Ready OS composes an installation from three independent dimensions:
+The website compares versions numerically using Semantic Versioning and ignores `draft`, invalid or folder/manifest-mismatched entries. A higher draft must never replace a lower published release.
 
-- **Experience profile:** Beginner, Regular GUI, or Producer specialization.
-- **Hardware profile:** Potato, Oh My PC, or Normal.
-- **Software selection:** core applications plus optional bundles.
+This hierarchy is for product release metadata. A pacman repository is different: pacman consumes a repository database and signed package archives. Package versions use the package's `pkgver` and `pkgrel`; they are not nested in the website's `v0.1.0/updates/v0.1.1` directory layout. Do not make pacman clients parse website manifests.
 
-The installer must explain the effect of each choice and allow manual overrides. Hardware detection must never silently remove user choice.
+## 4. Desktop design
 
-### Experience profiles
+The supplied desktop reference defines the visual direction: restrained Plasma styling, a dark graphite file manager, simple clear icons, compact top panel, small centered clock, and a separate bottom dock.
 
-#### Beginner
-A familiar, Windows-like workflow for people new to Linux:
-- clear application launcher and taskbar;
-- discoverable settings and file management;
-- friendly first-run guidance;
-- conservative defaults and clear terminology.
+Rules:
 
-#### Regular GUI
-The standard Ready OS visual experience. It is not a separate desktop environment. It is a configurable composition of panels, launcher, dock, widgets, window behavior, theme, icons, and effects.
+- Prefer solid palette-derived surfaces with a fine edge and soft corner radius.
+- Gel is a subtle material cue, not neon, strong blur, glass balloons or large gradients.
+- Avoid oversized text, repeated marketing slogans and decorative cards around ordinary controls.
+- The clock is medium/small text in the top panel, centered; no desktop clock card.
+- The top panel and bottom dock are visually separated from the screen edge and from each other.
+- The bottom dock is icon-first. Window titles must not collide with application content.
+- Status icons use transparent SVG canvases and `currentColor`, so Plasma can render light glyphs on dark surfaces and dark glyphs on light surfaces.
+- Battery state is represented by real, monotonically increasing fill levels; charging and critical states are distinct.
+- The icon set is original and must be tested at 16, 22, 24 and 32 px.
+- Device state and system settings are delegated to native Plasma/KDE components unless a Ready OS control has been implemented and runtime-tested.
 
-Customization levels:
-- **Simple:** layout presets, accent color, wallpaper, dock position.
-- **Advanced:** panel contents, widgets, shortcuts, animations, window behavior.
-- **Expert:** supported component settings and advanced desktop configuration.
+Plasma theme files must follow the Plasma 6 theme SVG format and official nine-slice IDs/hints. Do not invent panel scripting properties. Layout scripts must use the documented Plasma scripting API. References:
+- https://develop.kde.org/docs/plasma/theme/theme-elements/
+- https://develop.kde.org/docs/plasma/theme/background-svg/
+- https://develop.kde.org/docs/plasma/theme/theme-colors/
+- https://develop.kde.org/docs/plasma/scripting/api/
 
-Regular GUI must use desktop-specific adapters. A KDE implementation must not assume that Openbox or XFCE exposes the same APIs.
+## 5. First-party applications
 
-#### Producer
-A task-oriented experience with selectable specializations:
-- **Developer:** editors/IDEs, Git, language toolchains, SDKs, containers/VM tools where selected.
-- **Artist:** image, vector, 3D, video, and audio applications, chosen as separate bundles.
-- Future specializations can be added without changing the base system.
+The planned installed-system Ready OS application family is specified in `docs/READY_APPS.md`. It includes Settings, Capture, Gallery, Calc, Notes, Clock, Recorder, Touch, Input Recovery, Layout Studio, Credits, Help, Chess and Cards. Infinite Stories stays a Coming Soon entry until it has original content.
 
-Producer is an experience and software composition, not necessarily a new desktop environment. The initial implementation should reuse the selected desktop stack.
+New first-party apps default to stable Rust and GTK 4 Rust bindings. Shared components live in `ready_apps`. Every app needs real file/system integration, accessibility and tests before packaging.
 
-### Hardware profiles
+Upstream fallbacks stay installed until the Ready OS replacement has feature parity and passes runtime tests. Existing early sources for Calc, Gallery, Notes, Clock and Settings are prototypes, not a complete application suite. The update agent currently discovers Arch package updates only; it is not the signed Ready OS release updater.
 
-| Profile | Default desktop stack | Intent |
-| --- | --- | --- |
-| Potato | Openbox plus a minimal panel, launcher, file manager and settings tools | Low-resource hardware |
-| Oh My PC | XFCE | Balanced hardware |
-| Normal | KDE Plasma | Full desktop experience |
+## 6. Package and update architecture
 
-Openbox is a window manager, not a complete desktop environment. The Potato profile must explicitly supply the missing desktop components.
+- Arch packages: official Arch repositories and signatures.
+- Ready OS packages: `readyupdates`, signed package files and signed repository database.
+- Application code: `ready_apps`.
+- Product releases: `ready` manifests and GitHub Release/mirror assets.
+- Client package transactions: pacman/libalpm.
+- User-facing command: the planned Rust `ready` CLI and graphical Update Center.
+- System update checks: lightweight user-session discovery; no automatic transaction.
+- System upgrades: complete transactions only, never partial upgrades.
+- Authentication: polkit or an audited authorization flow; never store or pipe user passwords.
 
-Hardware recommendations should consider CPU, memory, graphics capability, storage and detected driver support. Exact thresholds must be established through testing, not guessed. Users can choose a different profile.
+A notification disappearing must not clear the pending update state. A tray indicator remains until a fresh successful check confirms that no updates remain or the user completes and verifies the update.
 
-## 2. Installation and live environment
+The current Update Agent source uses `checkupdates` for Arch packages. It is not a production updater and does not consume signed Ready OS package metadata yet.
 
-The current ISO is an experimental live preview, not an installed user profile. Its scope is deliberately limited to:
-- a live desktop for testing hardware, connectivity and the Ready OS visual layer;
-- a native Live Preview application and read-only system diagnostics;
-- a safe path to verbose boot messages and troubleshooting.
+## 7. Installer architecture
 
-There is no installer entry point in the current preview. Disk installation, recovery and update infrastructure are future milestones and must not be implied by the live image.
+The supported graphical installer does not exist yet. The current Python module under `apps/readyos-installer/` is a read-only storage planner and must not run partitioning or formatting commands.
 
-The installer flow should cover:
-1. language and locale;
-2. keyboard layout;
-3. network status;
-4. experience profile;
-5. hardware profile (recommended and manually overridable);
-6. application bundles and optional components;
-7. disk and filesystem configuration;
-8. bootloader and encryption choices;
-9. user account and security settings;
-10. review, install, and completion.
+The intended installer is a Rust/GTK 4 wizard with these pages:
 
-Destructive disk operations must show the target disk and planned changes clearly and require explicit confirmation.
+1. Welcome and language.
+2. Keyboard, locale and time zone.
+3. Network readiness.
+4. Hardware and firmware compatibility report.
+5. User account and host name.
+6. Disk selection and layout proposal.
+7. Filesystem, Btrfs subvolumes and optional LUKS2 encryption.
+8. Installed desktop (KDE Plasma only in this beta) and Ready OS system applications.
+9. Bootloader: GRUB.
+10. Review of every disk/partition change.
+11. Explicit final confirmation.
+12. Install progress, completion and first boot.
 
-## 3. Desktop and visual architecture
+The installer must show disk model, serial, device path, capacity, partition table, existing EFI System Partition, free ranges and proposed changes. Reuse an existing EFI System Partition without formatting by default. Never silently resize, reformat or delete Windows/data partitions. Refuse ambiguous, unsupported or insufficient-space layouts.
 
-Create a shared design system for typography, spacing, colors, iconography, sounds and motion. Implement desktop-specific integration layers for Openbox, XFCE and KDE Plasma.
+Use Archinstall as an engine only through a pinned and tested CLI/config contract. Current Arch Linux package metadata lists archinstall 4.5-1; its upstream CLI accepts separate general configuration and credentials files. Credentials files must be short-lived, mode 0600 on tmpfs, never logged, never written to Git, and cleaned up on completion/failure. Validate the exact 4.5 schema and configuration output before enabling the destructive action. References:
+- https://archlinux.org/packages/extra/any/archinstall/
+- https://github.com/archlinux/archinstall
 
-Do not attempt to control all desktop environments through one brittle universal script. Prefer:
-- declarative profile configuration;
-- per-desktop packages and adapters;
-- upstream settings tools where possible;
-- reversible configuration changes;
-- user-level settings unless a system-level change is genuinely required.
+No disk-writing code may be enabled before disposable VM tests cover blank UEFI disks, existing EFI/Windows dual-boot disks, multiple disks, encryption, power/network interruption, insufficient space, GRUB fallback and recovery. No real-disk install is approved while these tests are absent.
 
-Original icon assets should use open formats such as SVG where practical. Include attribution and license records for all third-party assets.
+## 8. Security, signing and provenance
 
-## 4. Services and performance
+Git repositories, pacman packages and ISO artifacts use distinct signing mechanisms:
 
-The target is not the smallest possible process count. The target is a system with no unnecessary services or autostart applications.
+- Sign maintainer commits/tags where the owner's GPG or SSH signing key is configured.
+- Sign package archives and repository metadata with a dedicated Ready OS package key.
+- Sign ISO artifacts separately and publish SHA-256 plus a detached signature.
+- Publish public fingerprints and key-rotation/revocation instructions.
+- Use protected CI identity and signing permissions; private keys never enter a public repository or ordinary logs.
+- Generate credits from the exact shipped package manifest.
 
-Classify components as:
-- required system services;
-- hardware- or feature-dependent services;
-- user-session services;
-- optional services, disabled until requested.
+GitHub Actions success is not a signature. A public Git repository is not automatically cryptographically signed. No repository or release may be labelled signed until clients can verify its signature.
 
-Examples:
-- NetworkManager is available for network management.
-- PipeWire and its session manager are enabled for graphical audio sessions.
-- Printing services are optional and can be activated when printing is needed.
-- SSH server is not enabled by default.
-- Bluetooth support is installed/enabled according to the selected hardware and user choice.
+## 9. Current implementation boundary
 
-Never disable a service without checking dependencies and user-facing consequences. Measure boot time, idle memory, CPU wakeups and session startup on representative hardware.
+Current sources include an Archiso live-preview scaffold, early Plasma layout/theme files, original branding, a Python GTK live preview and read-only storage planner, plus early Rust prototypes. The GUI installer, complete first-party application set, production update transaction path, signed Ready OS package repository, signed releases and VM-validated installed-system GRUB are not complete.
 
-## 5. Applications and utilities
+The beta is KDE-only. XFCE and Openbox packages/profile choices are deferred until the KDE release path, installer, updates and application library are stable.
 
-Use curated bundles rather than forcing every application onto every installation.
+## 10. Validation
 
-Initial bundle candidates:
-- **Core:** file manager, terminal, browser, archive manager, text editor, image viewer, calculator, settings and screenshot tool.
-- **Developer:** Git, editor/IDE, selected language runtimes and toolchains.
-- **Artist:** separately selectable graphics, photo, 3D, video and audio tools.
-- **Gaming:** Steam and related components as opt-in packages; GPU/Vulkan support selected for detected hardware.
-- **Multimedia:** media player and optional capture/streaming tools.
+Every change must pass the relevant code and package tests. Before a release candidate:
 
-The exact package list must be reviewed for licensing, size, maintenance and upstream availability before inclusion.
+- SVG parsing, icon lookup and light/dark contrast checks.
+- Plasma layout script execution and visual screenshots at two resolutions and scaling levels.
+- Runtime control tests against the actual NetworkManager, BlueZ, PipeWire and KScreen services.
+- Rust formatting, tests, compilation and Clippy per crate.
+- Arch package build, dependency/conflict and signature verification.
+- ISO build and live-boot VM tests.
+- Installer storage-plan vs actual partition-table diff in disposable VMs.
+- GRUB boot/recovery tests in UEFI and legacy BIOS where supported.
+- Update discovery, notification persistence, package transaction, interruption and rollback tests.
 
-Planned Ready OS utilities:
-- Welcome Center;
-- Profile Manager;
-- Update Center;
-- Application Center;
-- System Information/Monitor;
-- Security and Firewall settings;
-- About and Credits.
-
-## 6. Updates and package distribution
-
-Use pacman/libalpm rather than inventing a package manager.
-
-Proposed distribution pipeline:
-1. maintain package recipes and source code in Git;
-2. build packages in GitHub Actions;
-3. run lint, reproducibility/integrity checks where feasible, and VM tests;
-4. sign repository databases and packages with a dedicated offline-controlled signing key;
-5. publish repository artifacts to static object storage or another suitable static host;
-6. publish ISO images and release notes as GitHub Releases assets;
-7. have the client check signed repository metadata and use pacman for complete system transactions.
-
-GitHub Actions is CI/CD, not the package manager. GitHub Releases can distribute ISO images and early prototype artifacts. A dedicated package repository is preferable for routine package updates. Cloud object storage is a later deployment option, not a prerequisite for the first prototype.
-
-Important safety rules:
-- never perform partial Arch upgrades;
-- never trust unsigned repository metadata;
-- do not embed signing private keys in the repository or CI logs;
-- use a privileged backend with a narrow interface; the GUI must not run as root;
-- show transaction details and ask for confirmation;
-- handle interrupted transactions and recovery carefully;
-- provide update history and useful error messages.
-
-The update client should initially be a thin, safe frontend over pacman/libalpm, not a replacement for it.
-
-## 7. Security baseline
-
-- Use upstream security updates.
-- Enable a firewall policy with sensible defaults and explicit user controls.
-- Do not enable inbound remote-access services by default.
-- Keep privileged operations in a small, auditable backend.
-- Verify package signatures.
-- Avoid unnecessary background daemons.
-- Document the threat model and recovery behavior before public releases.
-
-## 8. Credits and licensing
-
-The About/Credits experience must identify:
-- Ready OS contributors;
-- upstream projects and their contributors where required;
-- third-party applications and assets;
-- licenses and links to source projects.
-
-Do not imply that Arch Linux, KDE, XFCE, Openbox or other upstream projects are developed by Ready OS. Follow each project's trademark and redistribution requirements.
-
-## 9. Initial implementation boundary
-
-The first prototype now targets a live desktop preview assembled from the installed upstream Archiso `baseline` profile:
-- x86_64 Archiso boot infrastructure retained from Arch;
-- one desktop profile (Normal/KDE) initially;
-- official Arch repository packages with pacman and package-signature policy retained;
-- NetworkManager and PipeWire for the live desktop;
-- a temporary `readyos` live account, SDDM autologin and Ready OS Welcome page;
-- an original ReadyOS icon theme;
-- a reproducible profile-overlay build script and CI workflow.
-
-The first Archiso live image was built successfully in GitHub Actions (run 18), and the project owner subsequently reported a first VM start. The current source tree adds a native GTK Live Preview app, an expanded SVG icon family, three wallpapers, a Plasma 6 clock widget and theme, XFCE session packages, and a Plymouth splash integration. The updated visual preview ISO has not yet been rebuilt and tested; those new features remain unverified.
-
-The upstream baseline's remote-access, cloud-init and systemd-networkd/resolved startup presets are removed by the Ready OS build script before enabling NetworkManager. The temporary passwordless live account is not an installed-user template. Do not copy it to a future installed system.
-
-
-## 10. First-party Rust applications and touch integration
-
-New Ready OS-owned utilities use stable Rust and GTK 4 Rust bindings by default. Keep each application unprivileged and small. Use KDE's own settings modules for KDE-owned configuration; Ready Settings is a Ready OS entry point, not a second implementation of every desktop setting.
-
-The current Rust Ready Settings source is a UI prototype only. It can launch KDE System Settings as the current user, but its navigation, privacy, input recovery and system-changing actions are not implemented. Do not ship it as a complete settings manager until it passes the Rust CI workflow and Plasma VM tests.
-
-Use GTK 4 gesture/event controllers and the existing libinput/KWin input stack for touch. Add original press feedback, large touch targets, keyboard focus, screen-reader labels and reduced-motion behavior. Never implement a replacement pointer/touchscreen driver. A keyboard-only recovery path must be tested before Ready OS exposes controls that can disable a mouse or touchpad.
-
-## 11. Camera, microphone and input privacy
-
-Use PipeWire/desktop-portal information where it reliably exposes active capture. Display a visible activity indicator and a direct link to settings; when device activity cannot be determined, show an unknown state instead of claiming the device is inactive. A software notification does not guarantee protection from privileged malware or firmware-level access. Hardware shutters and hardware LEDs remain valuable.
-
-The on-screen keyboard should initially reuse the supported Plasma keyboard package. Input recovery should use a keyboard shortcut to open a safe, keyboard-navigable recovery panel and should not rely on X11-only tools under Wayland.
-
-## 12. Desktop adapters
-
-The current profile targets remain Openbox, XFCE and KDE Plasma. GNOME is proposed as an additional touch-oriented desktop and LXQt as an additional lightweight desktop. They are proposals only; each requires its own settings/session adapter, startup, panel, network, Bluetooth, audio, input, accessibility and theming validation.
-
-## 13. Application trust and installation
-
-The Ready OS App Center should distinguish official Arch-signed packages, signed Ready OS packages, publisher-verified Flatpaks, community/AUR recipes and proprietary add-ons. “Verified” must be based on documented source and signature criteria. Use pacman/libalpm for official system package transactions and polkit for narrow authorization; do not capture passwords or pipe them into a terminal process.
-
-Wine, LibreOffice and the Rust toolchain belong in the installed-system package selection, not automatically in the live ISO. The live image should remain a lean try-before-install experience. Steam, Discord and Minecraft are optional catalogue recommendations and must be clearly labelled by source and licence.
-
-## 14. Firewall and malware scanning
-
-Evaluate firewalld with KDE Plasma Firewall as the default firewall experience, but do not enable a default firewall service until DHCP, DNS, NetworkManager, Bluetooth, VPN and local discovery behavior pass regression tests. ClamAV may be offered as a file scanner with clear coverage limits; it is not marketed as a complete endpoint suite. Do not bundle discontinued consumer Linux antivirus software or imply that an antivirus package guarantees system safety.
+Do not claim a feature is complete because its source file exists or CI compiles it.
