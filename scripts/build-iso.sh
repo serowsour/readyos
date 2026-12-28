@@ -11,6 +11,11 @@ OUT_DIR="$BUILD_ROOT/out"
 EXTRA_PACKAGES="$ROOT_DIR/iso/packages.x86_64"
 OVERLAY_DIR="$ROOT_DIR/iso/airootfs"
 ICON_THEME_DIR="$ROOT_DIR/branding/icons/ReadyOS"
+WALLPAPER_DIR="$ROOT_DIR/branding/wallpapers/ReadyOS"
+CLOCK_PLASMOID_DIR="$ROOT_DIR/branding/plasma/ReadyOS-Clock"
+PLASMA_THEME_DIR="$ROOT_DIR/branding/plasma/ReadyOS-Theme"
+COLOR_SCHEME_FILE="$ROOT_DIR/branding/colors/ReadyOS.colors"
+PLYMOUTH_THEME_DIR="$ROOT_DIR/branding/plymouth/ReadyOS"
 
 fail() {
   printf 'ERROR: %s\n' "$*" >&2
@@ -31,6 +36,13 @@ command -v mkarchiso >/dev/null 2>&1 || fail "mkarchiso is missing. Install the 
 [[ -f "$EXTRA_PACKAGES" ]] || fail "Missing package list: $EXTRA_PACKAGES"
 [[ -d "$OVERLAY_DIR" ]] || fail "Missing Ready OS root filesystem overlay: $OVERLAY_DIR"
 [[ -d "$ICON_THEME_DIR" ]] || fail "Missing ReadyOS icon theme: $ICON_THEME_DIR"
+[[ -d "$WALLPAPER_DIR" ]] || fail "Missing Ready OS wallpapers: $WALLPAPER_DIR"
+[[ -f "$CLOCK_PLASMOID_DIR/metadata.json" ]] || fail "Missing Ready OS clock metadata."
+[[ -f "$CLOCK_PLASMOID_DIR/contents/ui/main.qml" ]] || fail "Missing Ready OS clock QML."
+[[ -f "$PLASMA_THEME_DIR/metadata.json" ]] || fail "Missing Ready OS Plasma theme metadata."
+[[ -f "$COLOR_SCHEME_FILE" ]] || fail "Missing Ready OS color scheme."
+[[ -f "$PLYMOUTH_THEME_DIR/readyos.plymouth" ]] || fail "Missing Ready OS Plymouth theme."
+[[ -f "$PLYMOUTH_THEME_DIR/readyos.script" ]] || fail "Missing Ready OS Plymouth script."
 
 bash "$ROOT_DIR/scripts/check-profile.sh"
 
@@ -104,12 +116,61 @@ info "Installing the original ReadyOS icon theme into the live image"
 install -d -- "$PROFILE_DIR/airootfs/usr/share/icons"
 cp -a -- "$ICON_THEME_DIR" "$PROFILE_DIR/airootfs/usr/share/icons/ReadyOS"
 
+info "Installing the Ready OS wallpaper collection"
+install -d -- "$PROFILE_DIR/airootfs/usr/share/backgrounds/ReadyOS"
+install -m 0644 -- "$WALLPAPER_DIR"/*.svg "$PROFILE_DIR/airootfs/usr/share/backgrounds/ReadyOS/"
+
+info "Installing the Ready OS Plasma clock widget and rounded desktop theme"
+CLOCK_DEST="$PROFILE_DIR/airootfs/usr/share/plasma/plasmoids/org.readyos.clock"
+install -d -- "$CLOCK_DEST"
+cp -a -- "$CLOCK_PLASMOID_DIR/." "$CLOCK_DEST/"
+PLASMA_THEME_DEST="$PROFILE_DIR/airootfs/usr/share/plasma/desktoptheme/ReadyOS"
+install -d -- "$PLASMA_THEME_DEST"
+cp -a -- "$PLASMA_THEME_DIR/." "$PLASMA_THEME_DEST/"
+install -D -m 0644 -- "$COLOR_SCHEME_FILE" \
+  "$PROFILE_DIR/airootfs/usr/share/color-schemes/ReadyOS.colors"
+
+info "Installing the Ready OS Plymouth boot animation"
+PLYMOUTH_DEST="$PROFILE_DIR/airootfs/usr/share/plymouth/themes/ReadyOS"
+install -d -- "$PLYMOUTH_DEST"
+cp -a -- "$PLYMOUTH_THEME_DIR/." "$PLYMOUTH_DEST/"
+
 info "Installing the Ready OS Regular Plasma layout template"
 PLASMA_LAYOUT_DIR="$ROOT_DIR/branding/plasma/ReadyOS-Regular"
 [[ -f "$PLASMA_LAYOUT_DIR/metadata.json" ]] || fail "Missing Ready OS Plasma layout metadata."
 [[ -f "$PLASMA_LAYOUT_DIR/contents/layout.js" ]] || fail "Missing Ready OS Plasma layout script."
 install -d -- "$PROFILE_DIR/airootfs/usr/share/plasma/layout-templates"
 cp -a -- "$PLASMA_LAYOUT_DIR" "$PROFILE_DIR/airootfs/usr/share/plasma/layout-templates/org.readyos.regular"
+
+info "Configuring Plymouth in the Archiso initramfs"
+MKINITCPIO_CONF="$PROFILE_DIR/airootfs/etc/mkinitcpio.conf.d/archiso.conf"
+[[ -f "$MKINITCPIO_CONF" ]] || fail "Archiso mkinitcpio configuration was not found at $MKINITCPIO_CONF."
+if ! grep -Eq '(^|[[:space:]])plymouth([[:space:]]|$)' "$MKINITCPIO_CONF"; then
+  if grep -Eq '(^|[[:space:]])archiso_kms([[:space:]]|$)' "$MKINITCPIO_CONF"; then
+    sed -i 's/archiso_kms/archiso_kms plymouth/' "$MKINITCPIO_CONF"
+  elif grep -Eq '(^|[[:space:]])kms([[:space:]]|$)' "$MKINITCPIO_CONF"; then
+    sed -i -E 's/(^|[[:space:]])kms([[:space:]]|$)/\1kms plymouth\2/' "$MKINITCPIO_CONF"
+  else
+    fail "Could not safely position the Plymouth hook after the Archiso graphics/KMS hook."
+  fi
+fi
+grep -Eq '(^|[[:space:]])plymouth([[:space:]]|$)' "$MKINITCPIO_CONF" \
+  || fail "Plymouth hook was not added to the Archiso initramfs configuration."
+
+info "Enabling quiet animated splash in GRUB and Syslinux boot entries"
+if ! grep -q 'uefi.*grub' "$PROFILE_DIR/profiledef.sh"; then
+  fail "The selected Archiso baseline does not define GRUB for UEFI boot."
+fi
+for bootloader_dir in "$PROFILE_DIR/grub" "$PROFILE_DIR/syslinux"; do
+  [[ -d "$bootloader_dir" ]] || continue
+  while IFS= read -r -d '' boot_cfg; do
+    sed -i -E '/^[[:space:]]*(linux[[:space:]]|APPEND[[:space:]])/ {
+      /(^|[[:space:]])quiet([[:space:]]|$)/! s/$/ quiet/
+      /(^|[[:space:]])splash([[:space:]]|$)/! s/$/ splash/
+      /(^|[[:space:]])vt\.global_cursor_default=0([[:space:]]|$)/! s/$/ vt.global_cursor_default=0/
+    }' "$boot_cfg"
+  done < <(find "$bootloader_dir" -type f -name '*.cfg' -print0)
+done
 
 info "Enabling the live desktop services in the image"
 SYSTEMD_DIR="$PROFILE_DIR/airootfs/etc/systemd/system"
