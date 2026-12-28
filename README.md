@@ -6,10 +6,11 @@
 
 ## Project goals
 
-- Offer distinct user experiences: **Beginner**, **Regular GUI**, and **Producer**.
+- Offer distinct user experiences: **Beginner**, **Regular GUI**, **Producer**, **Gamer**, and **Streamer**.
 - Adapt the desktop stack to hardware capability: **Potato** (Openbox), **Oh My PC** (XFCE), and **Normal** (KDE Plasma).
 - Keep background services intentional and avoid unnecessary autostart processes.
 - Provide a polished, consistent visual identity, including original icons and themes.
+- Keep the default software set FOSS-first; every shipped package and asset must pass a documented license review.
 - Ship curated application bundles and useful system utilities.
 - Build a signed package repository and a safe update workflow.
 - Test installation images in virtual machines before recommending real hardware.
@@ -32,11 +33,12 @@ These choices are related, but they are not the same setting.
 - `profiles/` — planned hardware and experience profile definitions.
 - `packaging/` — planned package recipes and repository metadata tooling.
 - `installer/` — planned installer configuration and implementation.
-- `branding/` — planned icons, themes, wallpapers, and identity assets.
+- `branding/icons/ReadyOS/` — initial set of 16 original SVG app icons and freedesktop theme metadata; not yet integrated into a desktop image.
+- `docs/LICENSING_POLICY.md` — FOSS-first package, asset and trademark review policy.
 - `apps/` — planned Ready OS applications and utilities.
 - `.github/workflows/` — planned CI and release automation.
 
-Directories will be added when their first real files are implemented; this repository intentionally starts documentation-first.
+Some planned directories and applications do not exist yet. The initial icon theme is the first implemented visual asset set; the full desktop experience is still not implemented.
 
 ## Development principles
 
@@ -49,4 +51,4 @@ Directories will be added when their first real files are implemented; this repo
 
 ## Status
 
-The first milestone is a reviewed architecture and a minimal bootable Archiso prototype. No installer, custom desktop shell, package repository, or update client is implemented yet.
+The repository now includes an initial 16-icon ReadyOS SVG theme and a draft FOSS-first licensing policy. These assets have not yet been packaged or tested in KDE/XFCE/Openbox. No installer, custom desktop shell, signed package repository, or update client is implemented yet.
