@@ -118,7 +118,7 @@ Keep the ISO lean and let the installer download larger applications after insta
 - Wine is a compatibility layer for running some Windows applications, not a guarantee that every Windows app or game works.
 - Steam, Discord and Minecraft are optional catalogue recommendations with clear proprietary/licensing and account requirements; they are not silently included in the FOSS base.
 - The owner requested Rust to be installed by default. Include the official Arch Rust toolchain package in the installed-system package set, then measure installed size.
-- Avoid putting LibreOffice and Wine in the live ISO merely to make the ISO appear feature-rich. Current Arch package records list LibreOffice Fresh at about 424.5 MB installed and Wine at about 592.9 MB installed; these numbers change with package versions.
+- Avoid putting LibreOffice and Wine in the live ISO merely to make the ISO appear feature-rich. Current Arch package records list LibreOffice Fresh at about 424.5 MB installed, its Italian language pack at about 36.3 MB, Wine at about 592.9 MB and Rust at about 409.9 MB. Together these main packages are roughly 1.46 GB installed before considering the rest of the system; package versions and dependency totals change.
 
 ## 10. Art and games
 
