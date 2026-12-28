@@ -133,7 +133,7 @@ The base installation must remain lean, but Ready OS's own predefined system-app
 
 ## 3. Desktop implementations
 
-All desktop profiles should support experience modes and visual presets as far as their capabilities allow. Use desktop-specific adapters; do not assume KDE, XFCE and Openbox share settings interfaces.
+The long-term product retains the named desktop profiles, but the current implementation cycle is **KDE Plasma only**. Openbox/Potato and XFCE/Oh My PC are deferred and must not appear as installed or selectable profiles in the current preview or installer prototype. Future adapters require separate packaging and validation; do not assume KDE, XFCE and Openbox share settings interfaces.
 
 ### Potato / Openbox
 Candidate components: Openbox, Tint2 or another lightweight panel, Rofi or comparable launcher, PCManFM, lightweight terminal and text editor, notification daemon, optional compositor configured conservatively.
@@ -229,10 +229,15 @@ Proposed package families:
 - readyos-themes
 - readyos-wallpapers
 
-**Applications**
-- readyos-welcome
-- readyos-settings
-- readyos-profile-manager
+**First-party application library**
+- The current implementation source of first-party desktop utilities is the separate `serowsour/ready_apps` repository.
+- Its intended system bundle is defined by `apps/catalog.json` and `docs/READY_APPS.md`: Ready Settings, Capture, Gallery, Calc, Notes, Clock, Recorder, Touch, Input Recovery, Layout Studio, Credits, Help, Chess and Cards.
+- The application catalog is still marked `planned`; implemented source folders are prototypes, not installable signed Arch packages.
+- Each first-party application will have its own PKGBUILD and package version, plus a shared application API version and minimum supported Ready OS version.
+- Do not claim or install the complete default app bundle until every included package has built, passed runtime/accessibility tests and been signed.
+
+**Platform services and future application shells**
+- readyos-base
 - readyos-app-center
 - readyos-update-center
 - readyos-security-center
@@ -241,8 +246,9 @@ Proposed package families:
 - readyos-gaming-panel
 - readyos-streamer-panel
 - readyos-backup
-- readyos-about
 - readyos-diagnostics
+
+These service/UI package names remain provisional. Avoid duplicating first-party app names from `ready_apps`; a Ready OS front end must use the shared Rust/GTK design system and call supported upstream/system interfaces.
 
 **Desktop profiles**
 - readyos-desktop-potato
@@ -353,7 +359,7 @@ Proposed installer flow:
 3. network;
 4. hardware detection and profile recommendation;
 5. user mode selection (Beginner, Regular, Producer, Gamer, Streamer);
-6. desktop/hardware profile selection (Potato, Oh My PC, Normal);
+6. desktop/hardware profile selection (Normal/KDE Plasma in the current implementation; Potato/Openbox and Oh My PC/XFCE are deferred);
 7. visual layout selection (Simple, Regular, Custom);
 8. application and bundle selection;
 9. disk, filesystem and encryption choices;
@@ -497,7 +503,18 @@ A milestone is complete only when acceptance criteria and tests are documented.
 
 ## 17. Current implementation status
 
-The repository contains an Archiso KDE live-preview scaffold and a successful first live ISO build (GitHub Actions run 18). The project owner has reported that the first image started in VirtualBox; the complete VM test checklist was not yet recorded as passed. The source now also contains GTK 4 native Live Preview, Hardware and read-only Optimizer pages; an expanded SVG icon theme and package recipe; three original SVG wallpapers; a Plasma 6 clock plasmoid, dark teal color scheme, rounded desktop theme and updated Regular layout using the Icons-Only Task Manager; XFCE session packages for Oh My PC; and a Plymouth startup theme with initramfs/boot-argument integration logic. The new visual source set has not yet passed a complete updated ISO build and VM test. Firefox has been removed. Brave is the intended browser but is not bundled yet because its Arch packaging route uses community AUR packaging; it is being kept separate as an optional non-free component until reviewed. There is still no Ready OS installer, Update Center, signed Ready OS repository, finished Gamer/Streamer integration, Openbox/Potato profile or release-grade SBOM/legal audit. Do not call the project installable or the new visual preview validated until the new build and test checklist pass.
+Current state as of 2026-12-28:
+- The project has a KDE Plasma-only Archiso live-preview source tree. XFCE/Oh My PC and Openbox/Potato remain long-term profiles but are deferred and are not part of the current preview.
+- GitHub Actions Live Beta Build run 200 succeeded on source commit `a336d4493649f5053cb071726871e6cdc02abbd7` and uploaded artifact `readyos-live-preview-0.2` (artifact ID `18088264945`, 1,569,758,514 bytes). The recorded artifact SHA-256 is `dc7e7ba73b366d4213ffede8e8cc75b490762aca921cd2600cfb7110ea6b9577`.
+- **Important source boundary:** run 200 was built before the later Plasma clock/panel change merged as `79bc09f4b9b8d03461eef044a786ef5e74bd5464`. The built ISO therefore does not contain that latest compact-clock/floating-panel source update. No VM boot or graphical runtime test has been recorded for artifact run 200.
+- Root source includes the GTK 4 native Live Preview, Hardware and read-only Optimizer prototype, original SVG icon/theme/wallpaper assets, Plasma layout and clock, Plymouth source, Archiso profile and build scripts. CI validates shell syntax, profile checks and ShellCheck; this is not a desktop runtime test.
+- The first-party Rust/GTK sources live in `serowsour/ready_apps`. Calc, Notes and Clock fixes have been merged after full workspace CI. Gallery and Update Agent have source-level fixes under CI/review; neither is yet packaged into the ISO or a signed Ready OS repository.
+- `serowsour/readyupdates` contains the operational contract only. It has no published packages, pacman repository database or signing keys. No production package/repository signing has been configured.
+- There is **no supported graphical installer**, no tested installed-system GRUB configuration, no disk partitioning/encryption flow, and no tested recovery/rollback system. The live Archiso boot menu is not evidence that an installed system boots correctly.
+- Brave remains unbundled; its AUR/community packaging route must stay clearly separate from official Arch and Ready OS packages.
+- Gamer/Streamer integration, Ready CLI, signed Ready OS major/minor update channels, App Center, backup/recovery, full first-party system app bundle, and release-grade SBOM/licensing audit remain incomplete.
+
+Do not describe the project as installable, signed, VM-validated, or release-ready. The Preview 0.2 ISO artifact is a verified CI build, not a verified working installation.
 
 This remains an active working specification with provisional decisions.
 
@@ -527,10 +544,10 @@ New first-party apps may be proprietary under an explicit licence decision. Thir
 - Offer an on-screen keyboard entry point and validate it across login, Plasma Wayland and applications.
 
 ### Desktop choices
-Retain Openbox/Potato, XFCE/Oh My PC and KDE/Normal. Proposed additional desktop adapters:
+Retain the profile names in the long-term product vision, but keep the active implementation cycle limited to **KDE Plasma / Normal**. Openbox/Potato and XFCE/Oh My PC are deferred, excluded from the current preview, and should not receive packages or installer choices during this cycle. Proposed future adapters:
 - GNOME as a touch-oriented option.
-- LXQt as an ultra-light option.
-They remain proposals until each adapter has packaging, first-login, network, Bluetooth, audio, accessibility, theme and VM validation.
+- LXQt as a lightweight option.
+All deferred/proposed adapters require their own packaging, first-login, network, Bluetooth, audio, accessibility, theme and VM validation before they can be enabled.
 
 ### Installed-system and live-image separation
 - Target installed root filesystem size: 10–15 GB, measured on a named package manifest and test configuration. It is not a guaranteed size.
