@@ -688,3 +688,35 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 - Inspect the exact existing Plasma SVG/QML assets, Archiso build configuration, boot arguments, icon PKGBUILD, Rust CI and installer planner before implementation.
 - Use official KDE Plasma 6 theme and applet APIs, Arch bootloader/Archinstall documentation, GTK Rust bindings and pacman-contrib documentation as technical references.
 - Record exact source commits, CI run IDs, commands and VM test results after implementation. Re-read this DEVLOG after recording actual results.
+
+
+## 2026-12-28 — Phase 6 initial implementation tranche
+
+**Status:** Source changes applied on phase5-installer-recovery; final CI and live-image validation pending.
+
+### Implemented in source
+
+- Added original Ready OS mark and wordmark SVGs under branding/brand, dedicated under CC0-1.0.
+- Reworked the Plymouth script to place the Ready OS mark and wordmark above a compact animated progress indicator, with a truthful “Based on Arch Linux” credit below. Added an Escape-to-verbose comment and build-time SVG-to-PNG conversion using librsvg.
+- Updated the build script to stage the mark and wordmark for the installed desktop and the Plymouth theme, and updated the build workflow to install librsvg.
+- Reworked the Plasma panel background SVG with opaque normal/floating nine-slice variants, floating margin hints and bounded shadow hints.
+- Reworked the Regular Plasma layout into two independent floating panels. The top panel uses a compact native Plasma digital clock and a System Tray configured for Plasma volume, NetworkManager, Bluetooth, battery/brightness and notifications. The lower panel is an independent icon-only task dock.
+- Added original SVG status/action icons for brightness states, battery alert, microphone mute, aircraft/VPN status, update attention, notifications, night-light, power profiles, display layouts, quick settings and the control centre.
+- Added a Rust update-discovery/tray service prototype. It uses checkupdates, checks NetworkManager's metered status before automatic checks, keeps a StatusNotifierItem while packages are pending, sends a desktop notification, and only opens a user-confirmed full pacman -Syu terminal action. It never performs an automatic package transaction or handles user passwords.
+- Added initial Rust/GTK 4 sources for Ready Calc, Ready Gallery, Ready Notes and Ready Clock. Ready Calc has an arithmetic parser with unit tests; Gallery uses the native file chooser and GTK image preview; Notes uses explicit Open/Save As and a 5 MiB input limit; Clock includes a local clock and stopwatch.
+- Updated Ready Settings with functional section selection, honest Coming soon states, native KDE System Settings delegation, the original project mark and an opaque gel-style stylesheet.
+- Extended the Rust app CI to format, test, check and lint the new crates.
+- Added pacman-contrib, libnotify, brightnessctl and kscreen to the live image package list where missing.
+
+### Not yet completed or verified
+
+- The Update Agent source has not yet been packaged or enabled in the live/installed image. Its update discovery currently covers Arch packages only; the signed Ready OS major/minor release channel is not integrated.
+- Ready CLI, a graphical Ready Update Center transaction flow, signed package metadata and signing-key distribution are not implemented.
+- Ready Capture, Ready Recorder, Ready Touch, Ready Input Recovery, Ready Layout Studio, Ready Credits, Ready Help, Ready Chess, Ready Cards and Infinite Stories remain unimplemented or planned. Icons are not functional apps.
+- The installer remains a read-only Python storage planner/prototype. No destructive install path was added. GRUB remains the requested installed-system bootloader choice, but installed-system GRUB boot has not been validated in disposable UEFI/BIOS VMs.
+- The revised Plasma layout and theme have not yet been visually inspected in a running Plasma 6 VM. The new ISO has not yet been boot-tested. The latest CI run must pass before this tranche is called compile-verified.
+- No production ISO, package release, mirror, domain or public hosting is claimed.
+
+### Validation plan
+
+Wait for the latest branch CI to complete all Rust formatter/test/check/Clippy tasks and the SVG validator. Then inspect the Archiso build result, verify the generated Plymouth PNG is present, and run a disposable Plasma 6 VM at more than one resolution. Record the exact workflow run, ISO checksum and any visual/runtime issues in a subsequent DEVLOG entry. Do not copy planned outcomes into the completed-work section.
