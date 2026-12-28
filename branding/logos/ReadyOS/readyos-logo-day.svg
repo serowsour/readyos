@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="144" viewBox="0 0 640 144">
+  <g fill="#151915">
+    <path fill-rule="evenodd" d="M22 18h34c18 0 29 11 29 28 0 13-7 22-20 25l22 31H67L46 74h-8v28H22V18zm16 15v26h17c9 0 14-4 14-13s-5-13-14-13H38z"/>
+    <text x="116" y="101" font-family="DejaVu Sans, sans-serif" font-size="76" font-weight="600" letter-spacing="-3">Ready OS</text>
+  </g>
+</svg>
