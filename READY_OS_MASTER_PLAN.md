@@ -1,7 +1,7 @@
 # READY OS — Master Product Plan
 
 **Status:** Active working specification; implementation authorized; unresolved product decisions remain provisional  
-**Version:** 0.2-draft  
+**Version:** 0.3-draft  
 **Base:** Arch Linux, initially x86_64  
 **Repository:** https://github.com/serowsour/readyos
 
@@ -372,7 +372,7 @@ Default theme: dark.
 
 Ready OS must create an original identity rather than directly recreating Windows or macOS. General desktop conventions such as taskbars, docks, top bars and launchers can be used, but Ready OS must create its own:
 - logo and brand assets;
-- icon set;
+- icon set (initial v0.1 includes 16 original SVG application icons; see branding/icons/ReadyOS/README.md; desktop integration is pending);
 - panel geometry and behavior;
 - typography and spacing;
 - colors and accent system;
