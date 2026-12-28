@@ -346,3 +346,76 @@ Begin the system-utility layer requested by the project owner while preparing th
 - Validate desktop-entry files and package-list resolution through the existing CI workflow.
 - Validate GTK application imports in an Arch build environment if possible; a source-level compile check alone does not prove GUI runtime behavior.
 - Do not claim XFCE boot/session or GUI runtime success without a VM test.
+
+
+## 2026-12-28 — Phase 3 implementation: system utility prototypes and XFCE preparation
+
+**Work type:** GTK 4 system applications, Archiso package integration, XFCE session preparation and tester documentation  
+**Status:** Source and package integration committed; CI rebuild required after a packaging-script correction; GUI runtime not yet verified
+
+### What changed
+- Added a shared GTK 4 system utility module with three entry points:
+  - Ready OS Welcome;
+  - Ready OS Hardware & Diagnostics;
+  - Ready OS Optimizer.
+- The Hardware page reports OS, kernel, architecture, processor string, memory, root filesystem capacity and failed systemd units.
+- The Optimizer is deliberately read-only. It reports load average, memory and storage observations and gives conservative recommendations. It does not kill processes, disable services, edit kernel parameters, change power profiles, clear caches or delete files.
+- Added desktop launchers for the three utilities and wired them to the shared module.
+- Added GTK 4, Python/GObject and the initial XFCE/Oh My PC session components to the Archiso package list. KDE remains the default; XFCE is intended to be selected explicitly from SDDM.
+- Extended profile checks to require the GTK/XFCE packages and utility files.
+- Extended the live build workflow to byte-compile the Python utility sources.
+- Added documentation for the system apps, XFCE adapter, live-preview testing and current installation status.
+- Updated the README and roadmap to describe the actual prototype scope and limitations.
+
+### Files created
+- `apps/readyos-center/readyos_center.py`
+- `apps/readyos-center/README.md`
+- `iso/airootfs/usr/bin/readyos-welcome`
+- `iso/airootfs/usr/bin/readyos-hardware`
+- `iso/airootfs/usr/bin/readyos-optimizer`
+- `iso/airootfs/usr/lib/readyos/readyos_center.py`
+- `iso/airootfs/usr/share/applications/readyos-hardware.desktop`
+- `iso/airootfs/usr/share/applications/readyos-optimizer.desktop`
+- `docs/SYSTEM_APPS.md`
+- `docs/XFCE_ADAPTER.md`
+- `docs/GETTING_STARTED.md`
+- `docs/INSTALLATION.md`
+
+### Files updated
+- `iso/packages.x86_64`
+- `scripts/build-iso.sh`
+- `scripts/check-profile.sh`
+- `.github/workflows/build-beta.yml`
+- `README.md`
+- `docs/ROADMAP.md`
+- `docs/DEVLOG.md`
+
+### Validation actually performed
+- GitHub Actions run 30 / build run ID `52325743525` was cancelled as a superseded build.
+- GitHub Actions Ready OS Live Beta Build run 31 / run ID `52325759179` failed in `scripts/build-iso.sh` while applying Archiso file permissions. The failure was caused by incorrectly escaped line continuations in the newly extended `sed` insertion block.
+- Corrected the sed block and confirmed by fetching the script back from GitHub that each inserted line now has a single continuation backslash. This is a source inspection, not yet a successful rerun.
+- The same failed build log confirms that the package preflight, `check-profile.sh`, catalog validation and desktop-file validation completed before the packaging-script failure.
+- The build log emitted desktop category warnings for the two new launchers; those entries were corrected to use a single main category after that run.
+- A fresh build after the correction and a Python byte-compilation result are still pending. No new ISO build success is claimed here.
+- No graphical launch test, XFCE session test, performance benchmark or installer test has been performed.
+
+### Limitations and next work
+- Re-run the live ISO build and confirm the corrected file-permission block.
+- Confirm the Python compilation step and package resolution for GTK 4, Python/GObject and XFCE.
+- Boot the rebuilt image in a disposable VM and test all three Ready OS utilities under Plasma.
+- Select XFCE from SDDM and test its session, panel, file manager, terminal, notifications and network applet.
+- Build an original XFCE panel preset only after the stock XFCE session is stable.
+- The first Optimizer is advisory only. Any future system-changing optimization requires a separate threat/safety review, explicit user confirmation and recovery design.
+- There is still no Ready OS installer. The installation guide explicitly describes this limitation rather than presenting live media as installable.
+
+### Key commit references
+- Phase 3 planned entry: `9b7ec3b464fd53a9b89f3bbea20649c5a415198b`
+- Shared utility source and GTK prototype correction: `a58fdd51078e8d7b774a7de7f8326211adbbeaee`
+- Installed utility module: `257674b5f55f2b91032d19e6011ed2cd433b2cc2`
+- Utility launchers: `edd07a12e2d1149ed2b9b5fb613ab09cf276fe02`, `5452942864abaecbb7c546d444421fb2f29f151b`, `edead214a9512837c472d11cb97038476e647336`
+- GTK and XFCE package set: `b859f034d4a22f0d9696d480d70262a7592a78ec`
+- System utility and XFCE docs: `3f55bf2341488da5dfba23696e7d345368c461de`, `bed4c44501aeaa9e8dd9e0d745e9a67718b1cff4`
+- Build executable-mode correction: `32f8be58878b710a113301817d7ec0b49b6b9a21`
+- Profile validation extension: `391cfe615bb271532116b20390c941ad88444514`
+- Build-script sed correction: `47dc15cdcb7cd12dae0be95b5b93306d793d4d09`
+- Getting Started and Installation guides: `8f8ef74a6383ad709e8e2d2367847e58d5f23890`, `0ea0627d5c757ab43e3d3dcd9f0e8a9cd5dbc9fd`
