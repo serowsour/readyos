@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ICON_ROOT = ROOT / "branding" / "icons" / "ReadyOS"
 WALLPAPER_ROOT = ROOT / "branding" / "wallpapers" / "ReadyOS"
+BRAND_ROOT = ROOT / "branding" / "brand"
 
 
 def fail(message: str) -> None:
@@ -68,11 +69,22 @@ def main() -> None:
         "battery-level-100.svg",
         "network-wireless.svg",
         "preferences-system-bluetooth.svg",
+        "brightness-high.svg",
+        "brightness-low.svg",
+        "battery-alert.svg",
+        "microphone-muted.svg",
+        "software-update-urgent.svg",
     }
     status_files = {path.name for path in (ICON_ROOT / "scalable/status").glob("*.svg")}
     missing_status = must_have_status - status_files
     if missing_status:
         fail(f"Missing essential status icons: {sorted(missing_status)}")
+
+    for filename in ("readyos-mark.svg", "readyos-wordmark.svg"):
+        brand_file = BRAND_ROOT / filename
+        if not brand_file.is_file():
+            fail(f"Missing original Ready OS brand asset: {filename}")
+        parse_svg(brand_file)
 
     for path in ICON_ROOT.rglob("*.svg"):
         content = path.read_text(encoding="utf-8").lower()
@@ -115,6 +127,11 @@ def main() -> None:
     required_panel_ids = {
         "topleft", "top", "topright", "left", "center",
         "right", "bottomleft", "bottom", "bottomright",
+        "floating-topleft", "floating-top", "floating-topright",
+        "floating-left", "floating-center", "floating-right",
+        "floating-bottomleft", "floating-bottom", "floating-bottomright",
+        "floating-hint-top-margin", "floating-hint-bottom-margin",
+        "floating-hint-left-margin", "floating-hint-right-margin",
     }
     if not required_panel_ids <= panel_ids:
         fail(f"Plasma panel SVG is missing slices: {sorted(required_panel_ids - panel_ids)}")
@@ -128,7 +145,13 @@ def main() -> None:
     if not theme_file.is_file() or not script_file.is_file():
         fail("Ready OS Plymouth theme files are incomplete")
     script = script_file.read_text(encoding="utf-8")
-    for required in ("Plymouth.SetRefreshFunction", "Plymouth.SetBootProgressFunction", "Image.Text"):
+    for required in (
+        'Image("readyos-mark.png")',
+        "READY OS",
+        "BASED ON ARCH LINUX",
+        "Plymouth.SetRefreshFunction",
+        "Plymouth.SetBootProgressFunction",
+    ):
         if required not in script:
             fail(f"Plymouth script is missing expected component: {required}")
 
