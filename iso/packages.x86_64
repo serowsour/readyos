@@ -1,0 +1,29 @@
+# Additional packages layered onto the upstream Archiso releng profile.
+# Keep this list focused; the releng profile supplies the live boot infrastructure.
+# One package name per line.
+
+# Network and diagnostics
+networkmanager
+iwd
+pciutils
+usbutils
+lshw
+ethtool
+
+# Storage and filesystem tools
+btrfs-progs
+dosfstools
+e2fsprogs
+exfatprogs
+f2fs-tools
+gptfdisk
+ntfs-3g
+parted
+
+# Everyday command-line tools
+git
+less
+man-db
+man-pages
+nano
+sudo
