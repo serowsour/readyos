@@ -142,7 +142,11 @@ fn build_ui(app: &Application) {
 
 fn install_styles() {
     let provider = CssProvider::new();
-    provider.load_from_string(include_str!("style.css"));
+    // gtk4-rs 0.11.5 exposes load_from_data in the default GTK 4.0 API
+    // set. Keep this compatibility call local instead of requiring a newer
+    // system GTK solely for CSS loading.
+    #[allow(deprecated)]
+    provider.load_from_data(include_str!("style.css"));
 
     if let Some(display) = gdk::Display::default() {
         gtk::style_context_add_provider_for_display(
