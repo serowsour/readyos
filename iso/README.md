@@ -77,7 +77,7 @@ The upstream baseline enables SSH by default and includes a permissive Archiso S
 - This image is a live desktop preview, not a Ready OS installer.
 - Do not use it to repartition, format or install to a physical disk.
 - No Ready OS installer, Update Center, Security Center, signed Ready OS repository or recovery system is present.
-- The custom Ready OS two-panel shell and final glass theme are not implemented; this preview uses the upstream Plasma workspace with ReadyOS icons and dark Breeze defaults.
+- An initial Ready OS Regular layout template creates a top information panel and a centered bottom task dock using upstream Plasma widgets. It is applied only to the ephemeral live user. The finished translucent/glass Plasma Style, custom panel artwork and full shell integration are not implemented; this preview still uses upstream Plasma styling and Breeze Dark defaults.
 - Beginner, Producer, Gamer and Streamer experiences are not yet integrated into the booted desktop.
 - XFCE/Oh My PC and Openbox/Potato profiles are not included yet.
 - Hardware support is not universal; firmware has not been bundled.
