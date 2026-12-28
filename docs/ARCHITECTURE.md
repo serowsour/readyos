@@ -54,10 +54,12 @@ Hardware recommendations should consider CPU, memory, graphics capability, stora
 
 ## 2. Installation and live environment
 
-The live ISO is a boot environment, not an installed user profile. It should provide:
-- a live desktop for testing hardware and connectivity;
-- an installer entry point;
-- a recovery/troubleshooting path where practical.
+The current ISO is an experimental live preview, not an installed user profile. Its scope is deliberately limited to:
+- a live desktop for testing hardware, connectivity and the Ready OS visual layer;
+- a native Live Preview application and read-only system diagnostics;
+- a safe path to verbose boot messages and troubleshooting.
+
+There is no installer entry point in the current preview. Disk installation, recovery and update infrastructure are future milestones and must not be implied by the live image.
 
 The installer flow should cover:
 1. language and locale;
@@ -184,6 +186,6 @@ The first prototype now targets a live desktop preview assembled from the instal
 - an original ReadyOS icon theme;
 - a reproducible profile-overlay build script and CI workflow.
 
-This is still a live preview, not an installer. No ISO build or VM boot test has been completed yet. The upstream baseline's remote-access, cloud-init and systemd-networkd/resolved startup presets are removed by the Ready OS build script before enabling NetworkManager. The temporary passwordless live account is not an installed-user template.
+The first Archiso live image was built successfully in GitHub Actions (run 18), and the project owner subsequently reported a first VM start. The current source tree adds a native GTK Live Preview app, an expanded SVG icon family, three wallpapers, a Plasma 6 clock widget and theme, XFCE session packages, and a Plymouth splash integration. The updated visual preview ISO has not yet been rebuilt and tested; those new features remain unverified.
 
-Do not start by implementing three desktop stacks, a custom shell, a full installer and an update client simultaneously. Expand only after the base image boots reliably in a VM.
+The upstream baseline's remote-access, cloud-init and systemd-networkd/resolved startup presets are removed by the Ready OS build script before enabling NetworkManager. The temporary passwordless live account is not an installed-user template. Do not copy it to a future installed system.
