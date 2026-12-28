@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "project": "Ready OS",
+  "architecture": "x86_64",
+  "defaults": {
+    "experience_profile": "regular-gui",
+    "hardware_profile": "normal"
+  },
+  "hardware_profiles": [
+    {
+      "id": "potato",
+      "name": "Potato",
+      "desktop": "openbox",
+      "intent": "low-resource",
+      "description": "Minimal session for older or resource-constrained computers.",
+      "components": [
+        "openbox",
+        "panel",
+        "application-launcher",
+        "file-manager",
+        "settings-tools"
+      ],
+      "effects_preset": "minimal",
+      "recommendation_thresholds": "TBD_AFTER_BENCHMARKS"
+    },
+    {
+      "id": "oh-my-pc",
+      "name": "Oh My PC",
+      "desktop": "xfce",
+      "intent": "balanced",
+      "description": "Balanced desktop experience using XFCE.",
+      "components": [
+        "xfce"
+      ],
+      "effects_preset": "moderate",
+      "recommendation_thresholds": "TBD_AFTER_BENCHMARKS"
+    },
+    {
+      "id": "normal",
+      "name": "Normal",
+      "desktop": "kde",
+      "intent": "full-experience",
+      "description": "Full desktop experience using KDE Plasma.",
+      "components": [
+        "kde-plasma"
+      ],
+      "effects_preset": "full",
+      "recommendation_thresholds": "TBD_AFTER_BENCHMARKS"
+    }
+  ],
+  "desktop_adapters": [
+    {
+      "id": "openbox",
+      "name": "Openbox",
+      "kind": "window-manager"
+    },
+    {
+      "id": "xfce",
+      "name": "XFCE",
+      "kind": "desktop-environment"
+    },
+    {
+      "id": "kde",
+      "name": "KDE Plasma",
+      "kind": "desktop-environment"
+    }
+  ],
+  "experience_profiles": [
+    {
+      "id": "beginner",
+      "name": "Beginner",
+      "description": "A familiar, Windows-like workflow with clear navigation and simplified defaults.",
+      "ui_family": "beginner",
+      "supported_desktops": [
+        "openbox",
+        "xfce",
+        "kde"
+      ],
+      "customization_levels": [
+        "simple",
+        "advanced"
+      ],
+      "features": [
+        "start-menu",
+        "taskbar",
+        "system-tray",
+        "welcome-guidance"
+      ]
+    },
+    {
+      "id": "regular-gui",
+      "name": "Regular GUI",
+      "description": "A modern, highly configurable Ready OS interface composed from desktop-specific adapters.",
+      "ui_family": "regular",
+      "supported_desktops": [
+        "openbox",
+        "xfce",
+        "kde"
+      ],
+      "customization_levels": [
+        "simple",
+        "advanced",
+        "expert"
+      ],
+      "features": [
+        "dock",
+        "top-panel",
+        "application-launcher",
+        "widgets",
+        "window-behavior",
+        "accent-colors",
+        "icon-themes",
+        "animations",
+        "wallpapers",
+        "shortcuts",
+        "workspaces"
+      ],
+      "layout_presets": [
+        "familiar",
+        "glass",
+        "minimal",
+        "workspace"
+      ]
+    },
+    {
+      "id": "producer",
+      "name": "Producer",
+      "description": "A task-oriented experience with optional specialist software bundles.",
+      "ui_family": "producer",
+      "supported_desktops": [
+        "openbox",
+        "xfce",
+        "kde"
+      ],
+      "customization_levels": [
+        "simple",
+        "advanced",
+        "expert"
+      ],
+      "specializations": [
+        {
+          "id": "developer",
+          "name": "Developer",
+          "bundle_id": "developer-tools"
+        },
+        {
+          "id": "artist",
+          "name": "Artist",
+          "bundle_id": "creative-tools"
+        }
+      ]
+    }
+  ],
+  "application_bundles": [
+    {
+      "id": "core",
+      "name": "Core applications",
+      "selection": "default",
+      "packages": [],
+      "note": "Package list will be decided and tested per desktop profile."
+    },
+    {
+      "id": "developer-tools",
+      "name": "Developer tools",
+      "selection": "optional",
+      "packages": [
+        "git",
+        "python"
+      ],
+      "note": "Additional IDEs, SDKs and language toolchains will be selectable separately."
+    },
+    {
+      "id": "creative-tools",
+      "name": "Creative tools",
+      "selection": "optional",
+      "packages": [],
+      "note": "Graphics, photo, 3D, video and audio tools will be split into separate optional bundles."
+    },
+    {
+      "id": "gaming-tools",
+      "name": "Gaming tools",
+      "selection": "optional",
+      "packages": [],
+      "note": "GPU-specific support and multilib requirements must be handled explicitly."
+    }
+  ],
+  "regular_gui": {
+    "customization_levels": {
+      "simple": [
+        "layout-preset",
+        "accent-color",
+        "wallpaper",
+        "dock-position"
+      ],
+      "advanced": [
+        "panel-layout",
+        "widgets",
+        "shortcuts",
+        "animation-preset",
+        "window-behavior"
+      ],
+      "expert": [
+        "component-visibility",
+        "component-order",
+        "supported-desktop-settings"
+      ]
+    },
+    "personalizable_components": [
+      "dock",
+      "top-panel",
+      "application-launcher",
+      "widgets",
+      "window-decorations",
+      "colors",
+      "icons",
+      "animations",
+      "wallpapers",
+      "shortcuts",
+      "workspaces"
+    ],
+    "layout_presets": [
+      "familiar",
+      "glass",
+      "minimal",
+      "workspace"
+    ]
+  },
+  "hardware_detection": {
+    "recommendation_only": true,
+    "user_override_required": true,
+    "inputs": [
+      "cpu_model",
+      "logical_cpu_count",
+      "memory_bytes",
+      "gpu_vendor",
+      "gpu_model",
+      "gpu_memory_bytes",
+      "available_storage_bytes"
+    ],
+    "thresholds": "TBD_AFTER_BENCHMARKS"
+  }
+}
