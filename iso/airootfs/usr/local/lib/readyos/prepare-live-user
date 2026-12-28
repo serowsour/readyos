@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: 0BSD
+set -Eeuo pipefail
+
+LIVE_USER="readyos"
+LIVE_UID="1000"
+
+if ! id "$LIVE_USER" >/dev/null 2>&1; then
+  if getent passwd "$LIVE_UID" >/dev/null 2>&1; then
+    printf 'Refusing to create %s: UID %s is already allocated.\n' "$LIVE_USER" "$LIVE_UID" >&2
+    exit 1
+  fi
+
+  useradd --create-home --uid "$LIVE_UID" --user-group \
+    --groups wheel --shell /bin/bash "$LIVE_USER"
+fi
+
+# This passwordless account exists only in the read-only live image.
+# It is not a template for accounts on an installed system.
+passwd --delete "$LIVE_USER" >/dev/null
+
+install -d -o "$LIVE_USER" -g "$LIVE_USER" -m 0750 "/home/$LIVE_USER/.config"
+
+printf 'Ready OS live account prepared. This is a temporary live session.\n'
