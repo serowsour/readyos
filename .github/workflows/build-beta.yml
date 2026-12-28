@@ -42,10 +42,12 @@ jobs:
             --workdir /workspace \
             archlinux:base-devel \
             bash -euo pipefail -c '
-              pacman -Syu --noconfirm --needed archiso git python shellcheck grub syslinux desktop-file-utils
+              pacman -Syu --noconfirm --needed archiso git python shellcheck grub syslinux desktop-file-utils librsvg ttf-dejavu
               bash scripts/check-profile.sh
               python3 scripts/validate-catalog.py
+              python3 -m unittest discover -s scripts/tests -p 'test_*.py'
               python3 scripts/validate-visual-assets.py
+              python3 -m py_compile scripts/normalize_icons.py scripts/validate-visual-assets.py
               python3 -m py_compile apps/readyos-center/readyos_center.py iso/airootfs/usr/lib/readyos/readyos_center.py iso/airootfs/usr/bin/readyos-welcome iso/airootfs/usr/bin/readyos-hardware iso/airootfs/usr/bin/readyos-optimizer
               python3 -m json.tool branding/plasma/ReadyOS-Regular/metadata.json >/dev/null
               python3 -m json.tool branding/plasma/ReadyOS-Clock/metadata.json >/dev/null
