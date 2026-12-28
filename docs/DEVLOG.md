@@ -596,3 +596,8 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 - Draft pull request #1: https://github.com/serowsour/readyos/pull/1
 - The PR is open, unmerged and currently reported by GitHub as mergeable with a clean branch/base state. It remains a draft pending runtime and installer validation.
 - Rust CI run 2 is green. No new ISO build was started after the product/app additions, and no ISO artifact is available from this branch.
+
+
+### Package-size estimate update
+- Recorded current Arch package metadata for the planned installed-system set: LibreOffice Fresh 424.5 MB installed, Italian language pack 36.3 MB, Wine 592.9 MB and Rust 409.9 MB. Combined, these primary packages add approximately 1.46 GB before the rest of the system and other dependencies. These values are a point-in-time planning estimate, not the finished system's total disk usage.
+- Keep the live ISO separate and lean; these larger packages are selected for the installed system and should be downloaded during installation.
