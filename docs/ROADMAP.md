@@ -32,7 +32,7 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 - [ ] Add a Profile Manager with safe, reversible changes.
 
 ## Milestone 4 — Other hardware profiles
-- [ ] Add XFCE/Oh My PC.
+- [x] Add the initial XFCE/Oh My PC session package set (visual adapter and VM validation pending).
 - [ ] Add Openbox/Potato with required desktop components.
 - [ ] Implement hardware recommendations with manual override.
 - [ ] Test all profile and experience combinations.
@@ -43,9 +43,9 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 - [ ] Build the icon package with makepkg in an Arch build environment.
 - [ ] Visually test icon lookup in KDE Plasma, XFCE and Openbox.
 - [ ] Create the complete visual theme package (panels, colors, widgets and wallpapers).
-- [ ] Implement Welcome Center and About/Credits.
-- [ ] Implement System Information and useful utilities.
-- [ ] Add desktop-specific Regular GUI adapters.
+- [x] Add initial GTK 4 Welcome utility prototype (runtime validation pending).
+- [x] Add initial read-only Hardware/Diagnostics and Optimizer utility prototypes (runtime validation pending).
+- [ ] Add desktop-specific Regular GUI adapters (XFCE adapter is documented; custom panel layout remains pending).
 
 ## Milestone 6 — Updates and distribution
 - [x] Add a manual GitHub Actions Arch-container workflow for building and uploading the live ISO artifact (workflow execution and artifact verification pending).
