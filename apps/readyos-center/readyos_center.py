@@ -224,7 +224,7 @@ class ReadyOSWindow(Gtk.ApplicationWindow):
         cards.set_row_spacing(10)
         page.append(cards)
         self._info_card(cards, "Basato su Arch Linux", "La base del sistema", "Ready OS usa Arch Linux come fondazione e mantiene pacman e i pacchetti ufficiali come base tecnica.", 0, 0)
-        self._info_card(cards, "Plasma e XFCE", "Due esperienze desktop", "KDE è il profilo principale; XFCE è in preparazione per Oh My PC.", 1, 0)
+        self._info_card(cards, "KDE Plasma", "Desktop attuale", "La preview attuale usa KDE Plasma. XFCE e Openbox restano fuori da questa versione.", 1, 0)
         self._info_card(cards, "Strumenti Ready OS", "Il nostro livello in più", "Benvenuto, diagnostica e controlli iniziali sviluppati per il progetto.", 2, 0)
 
         note = Gtk.Label(
@@ -311,13 +311,19 @@ class ReadyOSWindow(Gtk.ApplicationWindow):
         frame.set_vexpand(True)
         page.append(frame)
 
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroll.set_vexpand(True)
+
         text = Gtk.TextView()
         text.set_editable(False)
         text.set_cursor_visible(False)
         text.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
+        text.set_monospace(True)
         text.add_css_class("report-view")
         text.get_buffer().set_text(report)
-        frame.append(text)
+        scroll.set_child(text)
+        frame.append(scroll)
         return page
 
     def _launch_app(self, _button: Gtk.Button, command: str) -> None:
@@ -348,7 +354,7 @@ class ReadyOSWindow(Gtk.ApplicationWindow):
             .brand-mark {
                 background: #1b3d3b; color: #8be0cf;
                 border-radius: 15px; padding: 6px 12px;
-                font-size: 19px; font-weight: 800;
+                font-size: 18px; font-weight: 800;
             }
             .brand-name { color: #edf7f3; font-size: 16px; font-weight: 700; }
             .ready-switcher button {
@@ -359,10 +365,10 @@ class ReadyOSWindow(Gtk.ApplicationWindow):
                 background: #214f49; color: #effbf6;
             }
             .hero-card {
-                background: linear-gradient(135deg, #19363a, #12252d);
-                border: 1px solid #335c57; border-radius: 26px; padding: 28px;
+                background: #162a30;
+                border: 1px solid #335057; border-radius: 20px; padding: 22px;
             }
-            .hero-title { color: #f0f7f3; font-size: 34px; font-weight: 700; }
+            .hero-title { color: #f0f7f3; font-size: 28px; font-weight: 700; }
             .hero-copy { color: #c3d9d0; font-size: 15px; }
             .eyebrow, .eyebrow-small {
                 color: #7ed7c5; font-size: 11px; font-weight: 800;
@@ -374,12 +380,12 @@ class ReadyOSWindow(Gtk.ApplicationWindow):
                 border-radius: 999px; padding: 8px 13px;
                 font-size: 11px; font-weight: 800;
             }
-            .section-title { color: #edf6f1; font-size: 19px; font-weight: 700; }
+            .section-title { color: #edf6f1; font-size: 18px; font-weight: 700; }
             .action-card, .info-card, .report-card {
                 background: #14252c; border: 1px solid #29444a;
-                border-radius: 20px; padding: 17px;
+                border-radius: 16px; padding: 15px;
             }
-            .action-card { min-width: 150px; }
+            .action-card { min-width: 140px; }
             .action-button {
                 background: #1d4943; color: #e9f8f2;
                 border-radius: 13px; padding: 9px 12px; font-weight: 700;
@@ -392,7 +398,7 @@ class ReadyOSWindow(Gtk.ApplicationWindow):
             .status-line { color: #84beaf; }
             .report-view {
                 background: transparent; color: #d9e8e2;
-                padding: 20px; font-family: monospace; font-size: 13px;
+                padding: 16px; font-family: monospace; font-size: 12px;
             }
             """
         )
