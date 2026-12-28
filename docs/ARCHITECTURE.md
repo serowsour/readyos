@@ -175,11 +175,15 @@ Do not imply that Arch Linux, KDE, XFCE, Openbox or other upstream projects are 
 
 ## 9. Initial implementation boundary
 
-The first prototype should contain:
-- an Archiso profile;
-- a minimal bootable live ISO;
-- one hardware profile (Normal/KDE) initially;
-- one experience preset (Regular GUI) initially;
-- a reproducible build script and CI validation.
+The first prototype now targets a live desktop preview assembled from the installed upstream Archiso `baseline` profile:
+- x86_64 Archiso boot infrastructure retained from Arch;
+- one desktop profile (Normal/KDE) initially;
+- official Arch repository packages with pacman and package-signature policy retained;
+- NetworkManager and PipeWire for the live desktop;
+- a temporary `readyos` live account, SDDM autologin and Ready OS Welcome page;
+- an original ReadyOS icon theme;
+- a reproducible profile-overlay build script and CI workflow.
+
+This is still a live preview, not an installer. No ISO build or VM boot test has been completed yet. The upstream baseline's remote-access, cloud-init and systemd-networkd/resolved startup presets are removed by the Ready OS build script before enabling NetworkManager. The temporary passwordless live account is not an installed-user template.
 
 Do not start by implementing three desktop stacks, a custom shell, a full installer and an update client simultaneously. Expand only after the base image boots reliably in a VM.
