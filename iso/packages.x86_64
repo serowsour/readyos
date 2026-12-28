@@ -72,6 +72,7 @@ pciutils
 usbutils
 ethtool
 
+# Ready OS system utilities and Oh My PC XFCE session (GTK apps are shared across desktops)
 # Shared GTK 4 runtime for Ready OS system utilities
 gtk4
 python
