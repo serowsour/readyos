@@ -33,15 +33,12 @@ try {
     topBar.lengthMode = "fit";
     topBar.height = 40;
     topBar.hiding = "none";
-    try {
-        topBar.floating = true;
-        topBar.opacity = "adaptive";
-    } catch (panelStyleError) {
-        print("Ready OS: floating top-panel styling is unavailable on this Plasma version: " + panelStyleError);
-    }
+    // KDE's Panel scripting object exposes floating and opacity modes.
+    // Adaptive opacity lets Plasma react to the content below the surface.
+    topBar.floating = true;
+    topBar.opacity = "adaptive";
     topBar.addWidget("org.kde.plasma.kickoff");
     topBar.addWidget("org.kde.plasma.systemtray");
-    topBar.addWidget("org.kde.plasma.digitalclock");
 
     // Bottom dock: official KDE Icons-Only Task Manager, with no text labels.
     const dock = new Panel();
@@ -51,12 +48,8 @@ try {
     dock.lengthMode = "fit";
     dock.height = 56;
     dock.hiding = "none";
-    try {
-        dock.floating = true;
-        dock.opacity = "adaptive";
-    } catch (panelStyleError) {
-        print("Ready OS: floating dock styling is unavailable on this Plasma version: " + panelStyleError);
-    }
+    dock.floating = true;
+    dock.opacity = "adaptive";
 
     const tasks = dock.addWidget("org.kde.plasma.icontasks");
     tasks.currentConfigGroup = ["General"];

@@ -110,8 +110,30 @@ grep -Fq 'gdbus call' "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fa
 grep -Fq 'org.kde.plasma.kickoff' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must include the KDE launcher."
 grep -Fq 'org.kde.plasma.icontasks' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS bottom dock must use the icons-only task manager."
 grep -Fq 'org.readyos.clock' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS desktop layout must include the compact clock widget."
-if grep -Eq '\\.(floating|opacity)[[:space:]]*=' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"; then
-  fail "The Plasma scripting API does not expose these unsupported panel properties."
+LAYOUT_JS="$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"
+CLOCK_QML="$ROOT_DIR/branding/plasma/ReadyOS-Clock/contents/ui/main.qml"
+
+# Plasma's WorkspaceScripting::Panel exposes floating and opacity properties.
+# Validate both panels use the supported adaptive floating surface.
+for panel_name in topBar dock; do
+  grep -Fq "$panel_name.floating = true;" "$LAYOUT_JS" \
+    || fail "Ready OS $panel_name must use Plasma's floating panel API."
+  grep -Fq "$panel_name.opacity = \"adaptive\";" "$LAYOUT_JS" \
+    || fail "Ready OS $panel_name must use adaptive Plasma panel opacity."
+done
+
+if grep -Fq 'addWidget("org.kde.plasma.digitalclock")' "$LAYOUT_JS"; then
+  fail "The desktop clock must not be duplicated inside the top panel."
+fi
+
+grep -Fq 'Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground' "$CLOCK_QML" \
+  || fail "Ready OS desktop clock must not draw a background card."
+grep -Fq 'implicitWidth: 268' "$CLOCK_QML" \
+  || fail "Ready OS desktop clock width must remain compact."
+grep -Fq 'implicitHeight: 76' "$CLOCK_QML" \
+  || fail "Ready OS desktop clock height must remain compact."
+if grep -Fq 'Rectangle {' "$CLOCK_QML"; then
+  fail "Ready OS desktop clock must not draw a boxed background."
 fi
 if grep -Fxq 'firefox' "$PACKAGE_LIST"; then
   fail "Firefox must not be included in the Ready OS live package set."
