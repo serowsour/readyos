@@ -5,5 +5,5 @@ Comment=Review safe optimization recommendations
 Exec=readyos-optimizer
 Icon=readyos-system-monitor
 Terminal=false
-Categories=System;Settings;
+Categories=System;
 StartupNotify=true
