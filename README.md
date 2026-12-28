@@ -35,7 +35,7 @@ These choices are related, but they are not the same setting.
 - `docs/BETA_TESTING.md` — required VM verification checklist.
 - `packaging/readyos-icons/` — initial Arch PKGBUILD recipe for the icon theme; a binary package has not yet been built.
 - `installer/` — planned installer configuration and implementation.
-- `branding/icons/ReadyOS/` — initial set of 16 original SVG app icons and freedesktop theme metadata; not yet integrated into a desktop image.
+- `branding/icons/ReadyOS/` — 16 original SVG app icons and freedesktop theme metadata; copied into the live image by the current build script, with visual lookup testing still pending.
 - `docs/LICENSING_POLICY.md` — FOSS-first package, asset and trademark review policy.
 - `apps/` — planned Ready OS applications and utilities.
 - `.github/workflows/` — CI checks and manual Arch-container live ISO build workflow.
@@ -53,4 +53,4 @@ The first live desktop preview is being assembled by layering official Arch pack
 
 ## Status
 
-The repository contains an Archiso KDE live-preview build scaffold, a 16-icon ReadyOS SVG theme, an icon PKGBUILD recipe, a FOSS-first licensing policy, a beta test plan and a manual GitHub Actions build workflow. The ISO and icon package have not yet been built; no VM boot test has passed. There is no Ready OS installer, custom two-panel shell, signed Ready OS repository or Update Center yet.
+The repository contains an Archiso KDE live-preview build scaffold, a 16-icon ReadyOS SVG theme included by the live image build configuration, an icon PKGBUILD recipe, a FOSS-first licensing policy, a beta test plan and a manual GitHub Actions build workflow. The ISO and icon package have not yet been built; no VM boot test has passed. There is no Ready OS installer, custom two-panel shell, signed Ready OS repository or Update Center yet.
