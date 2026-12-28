@@ -118,6 +118,10 @@ grep -Fq 'gdbus call' "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fa
 grep -Fq 'org.kde.plasma.kickoff' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must include the KDE launcher."
 grep -Fq 'launcher.writeConfig("icon", "readyos-r")' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS launcher must show only the standalone R mark."
 grep -Fq 'org.kde.plasma.icontasks' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS bottom dock must use the icons-only task manager."
+grep -Fq 'dock.hiding = "dodgewindows";' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS dock must hide behind windows."
+if grep -Fq 'applications:readyos-welcome.desktop' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"; then
+  fail "The Ready OS welcome app must not occupy a second launcher slot in the dock."
+fi
 grep -Fq 'org.readyos.clock' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS desktop layout must include the compact clock widget."
 LAYOUT_JS="$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"
 CLOCK_QML="$ROOT_DIR/branding/plasma/ReadyOS-Clock/contents/ui/main.qml"
