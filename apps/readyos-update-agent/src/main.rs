@@ -169,7 +169,8 @@ async fn known_unmetered_connection() -> bool {
         return false;
     }
 
-    let values: Vec<&str> = String::from_utf8_lossy(&output.stdout)
+    let metered_output = String::from_utf8_lossy(&output.stdout);
+    let values: Vec<&str> = metered_output
         .lines()
         .map(str::trim)
         .filter(|value| !value.is_empty())
