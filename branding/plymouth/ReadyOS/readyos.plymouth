@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Ready OS
+Description=Quiet animated startup for Ready OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/ReadyOS
+ScriptFile=/usr/share/plymouth/themes/ReadyOS/readyos.script
