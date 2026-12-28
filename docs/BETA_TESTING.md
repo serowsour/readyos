@@ -1,4 +1,4 @@
-# Ready OS Live Beta 0.1 — Test Plan
+# Ready OS Live Preview 0.2 — Test Plan
 
 **Status:** Test plan only. No test result is implied by this document.
 
@@ -48,7 +48,7 @@ Do not use a physical disk containing personal data for destructive installation
 - [ ] PipeWire is running in the live user session.
 - [ ] WirePlumber is running in the live user session.
 - [ ] Playback works with an available virtual audio device.
-- [ ] Firefox starts and displays the local Welcome page.
+- [ ] The native Ready OS Live Preview application starts and displays its Welcome page.
 - [ ] Dolphin opens the home directory.
 - [ ] Konsole opens a terminal.
 - [ ] Kate opens a text file.
