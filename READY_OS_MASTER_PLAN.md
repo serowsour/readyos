@@ -1,7 +1,7 @@
 # READY OS — Master Product Plan
 
 **Status:** Active working specification; implementation authorized; unresolved product decisions remain provisional  
-**Version:** 0.4-draft  
+**Version:** 0.5-draft  
 **Base:** Arch Linux, initially x86_64  
 **Repository:** https://github.com/serowsour/readyos
 
@@ -14,7 +14,7 @@ Ready OS is a custom Arch Linux-based distribution for everyday use, programming
 Principles:
 - User choice instead of forced application bundles.
 - Minimal background activity without disabling essential system functions.
-- Independent choices for user workflow, desktop/hardware profile, visual layout and applications.
+- Independent choices for user workflow, visual layout and application bundles. KDE Plasma 6 is the only desktop target in the current beta.
 - Reuse upstream projects where sensible.
 - FOSS-first distribution: every shipped package, firmware blob, codec, font and visual asset must pass a documented license/redistribution review.
 - Signed, testable updates.
@@ -82,17 +82,13 @@ A mode distinct from Gamer:
 
 **Performance and safety rule:** Gamer and Streamer may reduce avoidable background user applications and selected optional services. They must never indiscriminately kill processes or disable essential networking, audio, display, input, security, update or system components. Any temporary changes must be visible, reversible and documented. Measure frame pacing, CPU/GPU load, memory, audio latency and dropped frames before claiming performance gains.
 
-### 2.2 Hardware profiles
+### 2.2 Desktop target for the current beta
 
-| Profile | Desktop/window manager | Intended use |
-|---|---|---|
-| Potato | Openbox plus lightweight desktop components | Low-resource hardware |
-| Oh My PC | XFCE | Balanced hardware |
-| Normal | KDE Plasma | Full desktop experience |
+**Normal / KDE Plasma 6** is the only supported desktop target for this beta. The live image, desktop theme, two-panel layout, settings integration, application launchers and installer acceptance tests must all target the same Plasma 6 release.
 
-Openbox is a window manager, not a complete desktop environment. Potato must include a panel, launcher, file manager, settings tools, notifications and session integration.
+XFCE / Oh My PC and Openbox / Potato are deferred. They are not selectable profiles, are not installed into the current beta image, and must not appear in the beta installer. They can return as separate projects after the KDE release path, installer, package updates and first-party applications are stable. GNOME and LXQt remain later proposals.
 
-Hardware detection may recommend a profile based on CPU, memory, graphics, storage and driver support. Recommendations must be explained and manually overridable. Thresholds must be measured, not guessed from RAM alone.
+Hardware detection may report CPU, memory, graphics, storage and driver information and recommend compatible settings. It must not silently switch desktop environments or remove user choice.
 
 ### 2.3 Visual layout presets
 
@@ -122,29 +118,20 @@ The visual layout is separate from user mode and hardware profile.
 
 ### 2.4 Application selection
 
-The base installation must be minimal. Apart from essential system and desktop tools, applications are selected during installation or through the first-run Welcome Guide.
+The installed-system baseline includes the complete Ready OS first-party system application family as those applications reach their release gates. This is distinct from the live ISO: large or optional third-party applications are selected during installation or from the first-run Welcome Guide.
 
-- Install only the minimum required for a usable system.
-- Present clear application categories and bundle descriptions.
-- Allow individual application or bundle selection.
-- Allow users to skip optional applications.
+- Keep the live ISO lean; do not embed every development tool, game or creative suite.
+- Include Ready OS-owned system utilities by default in the installed system when they are packaged and tested.
+- Present third-party application categories and bundles clearly.
+- Allow optional third-party applications and specialist bundles to be skipped.
 - Keep the App Center available after installation.
-- Do not install every Producer, Gamer or Streamer application by default.
+- Do not silently install proprietary or AUR-sourced applications.
 
-## 3. Desktop implementations
+## 3. Desktop implementation
 
-All desktop profiles should support experience modes and visual presets as far as their capabilities allow. Use desktop-specific adapters; do not assume KDE, XFCE and Openbox share settings interfaces.
+The current beta implements one desktop adapter: KDE Plasma 6 with KWin. Ready OS settings, panel layout, clock, system tray, notifications, input and display entry points must use supported Plasma/KDE interfaces. Device state remains owned by NetworkManager, BlueZ, PipeWire/WirePlumber and KScreen.
 
-### Potato / Openbox
-Candidate components: Openbox, Tint2 or another lightweight panel, Rofi or comparable launcher, PCManFM, lightweight terminal and text editor, notification daemon, optional compositor configured conservatively.
-
-### Oh My PC / XFCE
-Candidate components: XFCE session and XFWM, XFCE Panel, Thunar, XFCE settings and terminal tools, optional dock and effects.
-
-### Normal / KDE Plasma
-Candidate components: KDE Plasma and KWin, Dolphin, Konsole, KDE System Settings, Ready OS panel/widget/theme integration.
-
-KDE is the first target for the full Regular visual experience. This is a development priority, not a reason to abandon the other profiles.
+The top information panel and bottom dock are separate Plasma panels. The clock is compact and centered in the top panel. Status icons are palette-aware transparent SVGs. XFCE and Openbox are deferred and must not be pulled into the current ISO or installer by accident.
 
 ## 4. Ready OS applications and utilities
 
@@ -173,7 +160,7 @@ Graphical applications must not run as root. Privileged operations use a narrow,
 
 ### Essential base tools
 
-Only the minimum needed for a usable installation is installed automatically. The exact set depends on the desktop:
+Only the minimum third-party desktop tools are installed automatically. The current supported desktop is KDE Plasma 6:
 - file manager;
 - terminal;
 - text editor;
@@ -244,10 +231,10 @@ Proposed package families:
 - readyos-about
 - readyos-diagnostics
 
-**Desktop profiles**
-- readyos-desktop-potato
-- readyos-desktop-ohmypc
-- readyos-desktop-normal
+**Current desktop target**
+- readyos-desktop-plasma
+
+Openbox/Potato and XFCE/Oh My PC metapackages are deferred and must not be referenced by the beta installer or ISO package set.
 
 **Experience and bundle metapackages**
 - readyos-mode-beginner
@@ -352,7 +339,7 @@ Proposed installer flow:
 3. network;
 4. hardware detection and profile recommendation;
 5. user mode selection (Beginner, Regular, Producer, Gamer, Streamer);
-6. desktop/hardware profile selection (Potato, Oh My PC, Normal);
+6. confirm the KDE Plasma desktop target (other desktop options are deferred);
 7. visual layout selection (Simple, Regular, Custom);
 8. application and bundle selection;
 9. disk, filesystem and encryption choices;
@@ -362,7 +349,7 @@ Proposed installer flow:
 
 A first-run Welcome Guide must offer the same application-selection and personalization choices if skipped during installation.
 
-Calamares is a candidate for the initial installer, subject to technical validation and customization. Disk operations must clearly identify the target disk and planned changes and require explicit confirmation. Destructive installation testing must occur in disposable virtual machines.
+The selected engine candidate is Archinstall behind a custom Rust/GTK 4 graphical wizard. Archinstall's general configuration and credentials are separate inputs; the exact versioned schema must be validated before enabling installation. As of 2026-12-28, Arch's package repository lists archinstall 4.5-1. Disk operations must clearly identify the target disk and planned changes and require explicit confirmation. Destructive installation testing must occur only in disposable virtual machines.
 
 Live previews should not require every desktop and application bundle to be packed into the ISO. The Live image can provide one supported preview and visual previews for other configurations.
 
@@ -391,9 +378,7 @@ Ready About & Credits must distinguish Ready OS work from upstream projects.
 Credits should include, where applicable:
 - Arch Linux;
 - KDE Plasma and KDE projects;
-- XFCE;
-- Openbox;
-- Calamares if used;
+- future desktop components only if actually shipped;
 - Linux kernel and foundational components;
 - application projects actually included;
 - third-party icon, theme, font, wallpaper and other asset authors;
@@ -424,8 +409,8 @@ Subject to prototype validation:
 - Archiso for ISO construction;
 - pacman and libalpm for package management;
 - systemd for service management;
-- Qt 6 / QML for Ready OS graphical applications;
-- desktop-specific adapters for KDE, XFCE and Openbox;
+- Rust stable and GTK 4 Rust bindings for Ready OS first-party graphical applications;
+- KDE Plasma 6 as the only current desktop adapter; XFCE/Openbox adapters are deferred;
 - TOML or JSON for versioned declarative configuration;
 - polkit and a small privileged backend for authorized operations;
 - GitHub Actions for CI/build automation;
@@ -435,6 +420,19 @@ Subject to prototype validation:
 Avoid a monolithic privileged daemon. Keep application interfaces separate from system operations and document the configuration schema.
 
 ## 14. Repository and development discipline
+
+### Repository responsibilities and development order
+
+The project uses four repositories with separate responsibilities:
+
+1. **readyos** — distribution core, architecture/master plan, Archiso profile and build, Plasma integration, installer source, system configuration, packaging recipes and CI.
+2. **ready_apps** — source for first-party Ready OS applications, shared Rust/GTK components, app-specific tests and application metadata.
+3. **readyupdates** — conventional pacman repository with signed Ready OS package archives, repository database, signing metadata and testing/stable channels. It is not the application source repository.
+4. **ready** — public project website, site source and site devlogs, versioned OS/app release manifests, release notes and links to GitHub Releases and the configured mirror.
+
+Publishing order: change source in readyos/ready_apps → CI/tests and package build → review dependencies/licenses/SBOM → sign package archives and repository database → publish to readyupdates → build/sign ISO → publish ISO asset and mirror copy → update release manifest in ready. Website manifests are not a replacement for pacman repository metadata.
+
+The website catalogue may use folders such as releases/os/v0.1.0/updates/v0.1.1 and releases/os/v0.2.0/updates/v0.2.1. Those are release-history manifests. The readyupdates pacman repository instead uses package versions (pkgver/pkgrel) and its signed database. See docs/ARCHITECTURE.md for the full responsibility matrix.
 
 GitHub is the source of truth for source code, specifications, packaging, release automation and development records.
 
@@ -471,7 +469,7 @@ Planning-only changes must be labelled as planning/documentation, not implementa
 6. Application and package ecosystem: metapackages and App Center.
 7. Update infrastructure: signed test repository, hosting and Update Center.
 8. Beginner and Producer: experience configurations and specialist bundles.
-9. Potato and Oh My PC: Openbox and XFCE adapters.
+9. Future desktop adapters (XFCE/Openbox only if explicitly re-approved);
 10. Gamer and Streamer: dashboards, session policies and measured performance integrations.
 11. Security, backup and recovery: UFW integration, encryption, snapshots and recovery.
 12. Release readiness: hardware matrix, licensing, documentation, ISO testing and Stable channel.
@@ -493,7 +491,7 @@ A milestone is complete only when acceptance criteria and tests are documented.
 
 ## 17. Current implementation status
 
-The repository contains an Archiso KDE live-preview scaffold and a successful first live ISO build (GitHub Actions run 18). The project owner has reported that the first image started in VirtualBox; the complete VM test checklist was not yet recorded as passed. The source now also contains GTK 4 native Live Preview, Hardware and read-only Optimizer pages; an expanded SVG icon theme and package recipe; three original SVG wallpapers; a Plasma 6 clock plasmoid, dark teal color scheme, rounded desktop theme and updated Regular layout using the Icons-Only Task Manager; XFCE session packages for Oh My PC; and a Plymouth startup theme with initramfs/boot-argument integration logic. The new visual source set has not yet passed a complete updated ISO build and VM test. Firefox has been removed. Brave is the intended browser but is not bundled yet because its Arch packaging route uses community AUR packaging; it is being kept separate as an optional non-free component until reviewed. There is still no Ready OS installer, Update Center, signed Ready OS repository, finished Gamer/Streamer integration, Openbox/Potato profile or release-grade SBOM/legal audit. Do not call the project installable or the new visual preview validated until the new build and test checklist pass.
+The repository contains an Archiso KDE live-preview scaffold and a successful first live ISO build (GitHub Actions run 18). The project owner has reported that the first image started in VirtualBox; the complete VM test checklist was not yet recorded as passed. The source also contains a GTK 4 Live Preview/Hardware/Optimizer prototype, early Rust GTK application prototypes, a Plasma 6 clock plasmoid, theme/layout assets, SVG icons, three wallpapers and a Plymouth theme. The current beta target is KDE Plasma only; XFCE/Openbox are deferred. The new visual source set has not yet passed a complete updated ISO build and VM test. Firefox has been removed. Brave is the intended browser but is not bundled yet because its Arch packaging route uses community AUR packaging; it is being kept separate as an optional non-free component until reviewed. There is still no Ready OS installer, Update Center, signed Ready OS repository, finished Gamer/Streamer integration, Openbox/Potato profile or release-grade SBOM/legal audit. Do not call the project installable or the new visual preview validated until the new build and test checklist pass.
 
 This remains an active working specification with provisional decisions.
 
@@ -513,7 +511,7 @@ New simple Ready OS applications should default to stable Rust and GTK 4 Rust bi
 
 Working first-party app names and scope are specified in `docs/READY_APPS.md`: Ready Settings, Capture, Gallery, Calc, Notes, Clock, Recorder, Touch, Input Recovery, Layout Studio, Credits, Help, Chess and Cards. Infinite Stories is a coming-soon concept only.
 
-New first-party apps may be proprietary under an explicit licence decision. Third-party dependencies retain their own licences. The main Ready OS repository is currently public; a confidential source model requires a separate private-repository decision. Do not silently change repository visibility.
+New first-party apps are intended to be part of the default installed-system Ready OS application family, with implementation and publication staged one app at a time. Their source belongs in the separate ready_apps repository; readyos owns platform integration and package recipes. Third-party dependencies retain their own licences. Do not claim an app is included until its package is built, tested, signed and included in the installation selection.
 
 ### Touch and privacy
 - Reuse libinput, GTK/KDE touch event handling and the selected desktop's input system.
@@ -523,7 +521,7 @@ New first-party apps may be proprietary under an explicit licence decision. Thir
 - Offer an on-screen keyboard entry point and validate it across login, Plasma Wayland and applications.
 
 ### Desktop choices
-Retain Openbox/Potato, XFCE/Oh My PC and KDE/Normal. Proposed additional desktop adapters:
+Use KDE Plasma 6 as the only current desktop. XFCE/Oh My PC and Openbox/Potato are deferred and excluded from the beta packages and installer. GNOME and LXQt remain later proposals. Proposed additional desktop adapters:
 - GNOME as a touch-oriented option.
 - LXQt as an ultra-light option.
 They remain proposals until each adapter has packaging, first-login, network, Bluetooth, audio, accessibility, theme and VM validation.
