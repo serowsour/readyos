@@ -7,8 +7,8 @@ import org.kde.plasma.components as PlasmaComponents
 PlasmoidItem {
     id: root
 
-    implicitWidth: 268
-    implicitHeight: 76
+    implicitWidth: 112
+    implicitHeight: 40
     property date currentTime: new Date()
 
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
@@ -26,6 +26,9 @@ PlasmoidItem {
 
     compactRepresentation: PlasmaComponents.Label {
         text: Qt.formatTime(root.currentTime, "HH:mm")
+        color: PlasmaCore.Theme.textColor
+        font.pixelSize: 20
+        font.weight: Font.Medium
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
     }
