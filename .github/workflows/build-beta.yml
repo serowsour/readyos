@@ -9,6 +9,7 @@ on:
       - 'scripts/build-iso.sh'
       - 'scripts/check-profile.sh'
       - 'scripts/validate-catalog.py'
+      - 'scripts/validate-visual-assets.py'
       - 'profiles/catalog.json'
       - 'branding/icons/ReadyOS/**'
       - 'branding/plasma/**'
