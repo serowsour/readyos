@@ -39,6 +39,8 @@ while IFS= read -r package || [[ -n "$package" ]]; do
 done < "$EXTRA_PACKAGES"
 
 info "Applying Ready OS image metadata"
+# The date expression is intentionally written into profiledef.sh for mkarchiso to evaluate.
+# shellcheck disable=SC2016
 sed -i \
   -e 's/^iso_name=.*/iso_name="readyos"/' \
   -e 's/^iso_label=.*/iso_label="READYOS_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"/' \
