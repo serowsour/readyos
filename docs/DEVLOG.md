@@ -826,7 +826,7 @@ The post-merge Ready Apps main-branch workflow run 44 (ID `52392159533`) was can
 - Ready Apps Update Agent PR #7 passed every workspace CI stage in run 46 (ID `52392944469`), including unit tests, workspace compilation and Clippy. It was merged as commit `43dbc9c95b36b58c6b1225775d6a8fe0f34b863e`.
 - Updated `serowsour/ready_apps/docs/CODE_AUDIT.md` to record the merged process-lifetime fix and run 46 (commit `af409b07d076b2943d2d0c0b7c754ee93ca540a7`).
 - Root Ready OS CI run 338 (PR validation) and run 339 (post-merge validation) both passed shell syntax, profile checks and ShellCheck.
-- Root Live Beta Build run 202 (ID `52392808956`) remained in its ISO build step; artifact upload had not started at the time of this status check. No run-202 artifact or checksum is claimed.
+- Root Live Beta Build run 202 (ID `52392808956`) subsequently completed successfully and uploaded artifact `readyos-live-preview-0.2` (ID `18091552009`, 1,569,767,206 bytes; SHA-256 `c65fb828178ddd86c691e916289da533ce6ba6d578f0be5b0288f81c92d1d04b`) from source commit `434c003fd28c991f159c3c76a5ad9d492a6d3b68`. This does not constitute a VM boot test.
 - The current readyos/main source has the new duplicate-clock guard and explicit floating/adaptive panel checks. The current ready_apps/main source has the merged `--separate` Konsole process launch. Both still require runtime validation on the built ISO in a disposable KDE VM.
 
 
@@ -856,3 +856,33 @@ The post-merge Ready Apps main-branch workflow run 44 (ID `52392159533`) was can
 - Do not add Brave or an AUR helper to the live ISO in this change.
 - Do not claim VM screenshots or runtime fullscreen behavior without a real VM boot.
 - Do not add unnecessary animated gradients, glow effects or a new custom shell.
+
+## 2026-12-29 — Implementation: near-black identity and Plasma branding
+
+**Branch:** `visual/black-botanical-branding`  
+**Pull request:** #5 — `feat(branding): introduce the near-black Ready OS identity`  
+**Status:** Source implementation and static validation completed; visual VM verification remains pending.
+
+### Implemented
+- Added transparent, flat SVG logo variants for day/night: white and black wordmarks, matching standalone marks, and a theme-aware `readyos-r.svg` Kickoff glyph.
+- Updated Plymouth to load the white night wordmark from a PNG rendered from the SVG source with `rsvg-convert`; removed the typed letter mark from the splash.
+- Reworked the KDE color scheme, tooltip and panel surfaces to near-black graphite and restrained forest/sage. Disabled BlurBehind by default.
+- Added both floating and solid nine-slice panel SVG assets so Plasma can switch to a solid surface when an adaptive panel touches a window.
+- Configured Kickoff to use the standalone Ready R, kept Kickoff + System Tray within one top panel, set the bottom dock to `dodgewindows`, and removed the Ready Welcome pin from the dock.
+- Refreshed the three existing wallpaper SVGs and added `still-forest.svg` (four original 1920×1080 dark wallpapers total).
+- Added `scripts/normalize_icons.py` and four unit tests. The build/package staging normalizes Ready OS-owned SVG paint to `currentColor`; third-party app logos are deliberately left untouched.
+- Updated Arch packaging recipes and project documentation. Brave remains a recommended future default target but is not included in this branch's ISO, and no AUR helper was added.
+
+### Code review and validation
+- GitHub Actions Ready OS CI run 345 (ID `52411188731`) passed after an initial ShellCheck failure identified two doubled line-continuation backslashes in the new `rsvg-convert` call. Both were corrected in a follow-up commit before the passing run.
+- In the passing CI run, profile checks passed; four normalizer tests passed; visual asset validation passed for 98 SVG icons, four wallpapers, day/night logo variants, the near-black palette, both Plasma panel surfaces and Plymouth sources; ShellCheck passed.
+- Ready OS Rust Apps CI run 57 was still running when this entry was written; it is unrelated to the branding code and is monitored separately.
+- No Archiso run from this branch, Plymouth raster output inspection, Plasma visual runtime, fullscreen panel test, VM boot or screenshot has been completed here. Do not mark the visual experience as runtime verified.
+- The black day logo variant is installed as a brand asset for light surfaces, but automatic day/night switching of every logo consumer is not implemented.
+
+### Remaining work
+1. Inspect the day/night logo render at real sizes, and test the launcher icon contrast in Kickoff.
+2. Build the new branch ISO after integration, then test Plymouth and Plasma in disposable UEFI/BIOS VMs.
+3. Verify top-panel adaptive transparency/flush transition and bottom-dock fullscreen avoidance at several display scales.
+4. Implement a Ready Capture app only after deciding whether Spectacle remains the capture engine; Spectacle is still the screenshot utility in the live package set.
+5. Package Brave only after the pinned vendor source, signature, licensing and redistribution review is complete.
