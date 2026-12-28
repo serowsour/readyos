@@ -10,6 +10,7 @@ on:
       - 'scripts/validate-catalog.py'
       - 'profiles/catalog.json'
       - 'branding/icons/ReadyOS/**'
+      - 'branding/plasma/**'
       - '.github/workflows/build-beta.yml'
   workflow_dispatch:
 
@@ -34,6 +35,7 @@ jobs:
               pacman -Syu --noconfirm --needed archiso git python shellcheck grub syslinux desktop-file-utils
               bash scripts/check-profile.sh
               python3 scripts/validate-catalog.py
+              python3 -m json.tool branding/plasma/ReadyOS-Regular/metadata.json >/dev/null
               mapfile -t readyos_packages < <(grep -Ev "^[[:space:]]*(#|$)" iso/packages.x86_64)
               pacman -Sp -- "${readyos_packages[@]}" >/dev/null
               desktop-file-validate iso/airootfs/usr/share/applications/*.desktop iso/airootfs/etc/skel/.config/autostart/*.desktop
