@@ -2,7 +2,7 @@ name: Ready OS Live Beta Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, phase5-installer-recovery]
     paths:
       - 'iso/**'
       - 'apps/**'
@@ -12,6 +12,7 @@ on:
       - 'scripts/validate-visual-assets.py'
       - 'profiles/catalog.json'
       - 'branding/icons/ReadyOS/**'
+      - 'branding/brand/**'
       - 'branding/plasma/**'
       - 'branding/wallpapers/**'
       - 'branding/colors/**'
@@ -42,7 +43,7 @@ jobs:
             --workdir /workspace \
             archlinux:base-devel \
             bash -euo pipefail -c '
-              pacman -Syu --noconfirm --needed archiso git python shellcheck grub syslinux desktop-file-utils
+              pacman -Syu --noconfirm --needed archiso git python shellcheck grub syslinux desktop-file-utils librsvg
               bash scripts/check-profile.sh
               python3 scripts/validate-catalog.py
               python3 scripts/validate-visual-assets.py
