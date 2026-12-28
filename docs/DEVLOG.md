@@ -468,3 +468,77 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 - Run an Archiso package-resolution/build check.
 - Inspect actual CI results before claiming success.
 - Mark all graphical/VM tests as pending until an updated ISO is tested by the project owner in VirtualBox.
+
+## 2026-12-28 — Phase 4 implementation recorded: Ready OS visual refresh
+
+**Work type:** Original SVG icon family, wallpaper collection, Plasma 6 theme/widget, Plymouth boot animation, native GTK live preview, packaging recipes and testing/documentation updates  
+**Status:** Source implementation committed; rebuilt ISO and graphical verification still pending
+
+### Actual changes
+- Expanded the icon theme from the original application set into five icon contexts: apps, actions, status, devices and places. Added dual-tone light/teal artwork for volume, microphone, battery, network, Bluetooth, power, notifications, folders and peripherals.
+- Added three original 1920x1080 SVG wallpapers, a Ready OS color scheme, a Plasma 6 clock plasmoid and first rounded Plasma theme assets.
+- Reworked the KDE Regular layout to place the localized clock near the upper third, set the wallpaper and use the upstream Icons-Only Task Manager.
+- Added a script-based Plymouth theme and initramfs/boot-argument integration logic.
+- Replaced the HTML-launched live welcome page with a native GTK 4 Live Preview app, removed the HTML overlay and obsolete Firefox launcher, and removed Firefox from the live package set.
+- Added PKGBUILD recipes for icons, wallpapers, Plasma assets and Plymouth.
+- Added visual-asset validation, extended CI checks and refreshed documentation.
+- Recorded the separate Brave/AUR decision. Brave and yay are not bundled because their packaging source and trust chain require separate review.
+
+### Validation actually observed
+- Ready OS CI run 269 passed shell syntax, profile checks and ShellCheck before all subsequent source changes.
+- Ready OS CI run 292 also passed shell syntax, profile checks and ShellCheck.
+- The visual-asset validator reported PASS for 83 SVG icons, 3 wallpapers, the Plasma clock/theme and Plymouth in live build run 152.
+- The live build run 152 failed while preparing mkinitcpio: the actual Archiso baseline hook line is HOOKS=(base udev modconf archiso block filesystems), so the previous integration script incorrectly assumed that a kms token already existed. No ISO artifact was uploaded.
+- The live Preview 0.2 is therefore not built yet. The initial Preview 0.1 ISO run 18 remains the last confirmed successful image build.
+- No GTK/QML/Plymouth runtime test, Arch package build or fresh VirtualBox boot has been recorded.
+
+### Files and source areas
+- Updated: branding/icons/ReadyOS (index.theme, README and five SVG contexts); branding/plasma/ReadyOS-Regular/contents/layout.js; branding/plasma/ReadyOS-Clock; branding/plasma/ReadyOS-Theme; branding/colors/ReadyOS.colors; branding/wallpapers/ReadyOS; branding/plymouth/ReadyOS; apps/readyos-center/readyos_center.py; live GTK module and launchers; iso/packages.x86_64; scripts/build-iso.sh; scripts/check-profile.sh; scripts/validate-visual-assets.py; both CI workflows; README and visual-preview docs.
+- Added: packaging/readyos-wallpapers, packaging/readyos-plasma, packaging/readyos-plymouth and docs/BRAVE_AND_AUR.md.
+- Removed from the live overlay: the HTML welcome page and Firefox browser launcher. The source of the future website remains a later project step.
+
+### Follow-up correction
+- The next build must insert the mkinitcpio hooks at a position supported by the actual baseline: after modconf and before archiso, adding both kms and plymouth if absent. The exact generated config must be checked and the result boot-tested. Never claim splash functionality until that test passes.
+
+
+## 2026-12-28 — Phase 5 planned: installer, recovery, update repository and essential desktop tools
+
+**Work type:** Architecture, installer implementation, update distribution design, data protection, desktop utilities and reliability tests  
+**Status:** Planned; implementation not yet started
+
+### Product requirements captured
+- Boot menu presents two paths: Try Ready OS (default/recommended) and Install Ready OS (minimal installer environment).
+- The normal live desktop should be comfortable to explore and includes the browser when its distribution/licensing path is approved; the minimal installation path must avoid starting the full KDE desktop.
+- The installer must configure language, keyboard, locale/timezone, network, account, desktop/hardware profile, visual preset, core applications, storage, encryption and bootloader.
+- Installation completion offers Restart into Ready OS or Continue using the live session.
+- The user explicitly requested Dolphin and Konsole as the default file manager and terminal. Add only the requested core tools: Spectacle, Gwenview, VLC and a light calculator; enable integrated NetworkManager and Bluetooth management.
+- Keep the installer and installed login manager open-source and visually customizable. SDDM is the existing KDE-integrated candidate; compare it with a genuinely lighter greetd/greeter path before switching.
+- Unified system settings should reuse KDE System Settings for KDE settings and expose Ready OS configuration as an integrated layer.
+- Use KDE Discover/PackageKit as the candidate application-store frontend. Show official Arch-signed packages as verified; label third-party/AUR sources separately. Never pipe a user's password into a terminal or store it in app settings; privileged operations must use polkit/PackageKit authorization.
+- The Optimizer must be small and must not run a permanent heavyweight daemon. Prefer a short-lived startup health-check/oneshot design and event-driven recommendations. Automatic actions are limited to safe, reversible, measured changes; never kill arbitrary processes, disable essential services or delete user data. The 12 MiB target is a measurement target, not a claim.
+
+### Installer engineering decision to validate
+- Calamares is not selected: its upstream GitHub repository is archived.
+- Evaluate the official Archinstall 4.x library/CLI as the installation engine, with a Ready OS graphical front end and generated/validated configuration. Archinstall is available in the official Arch Extra repository, but its own manual-partitioning documentation warns about overlap/alignment risks; add independent storage preflight and VM tests.
+- Default storage plan candidate: GPT/UEFI where firmware supports it, a reusable EFI System Partition (never format it by default), a Btrfs root with separate system/home subvolumes, optional LUKS2, and a dedicated recovery destination whose size is based on actual user-data estimation. Preserve existing partitions unless the user selects an explicit destructive action.
+- Dual-boot must not resize or format an existing Windows partition silently. If no suitable unallocated space or explicitly selected target is available, stop and explain rather than guess.
+- Never promise zero bugs or guaranteed backup. The backup screen and documentation must explain capacity limits, same-disk failure risk and the need for a separate external backup for genuine device-failure protection.
+
+### Update and recovery design
+- The separate GitHub repository is serowsour/readyupdates (not serowsour/ready-updates); it currently exists but is empty. The main Ready OS repository remains the source for the OS and installer code. Only Ready OS package recipes, signed package archives, repository metadata and channel manifests belong in readyupdates.
+- Candidate channels: testing first, stable only after VM validation. Pacman remains the package manager and updates always use complete transactions (never partial upgrades).
+- Package and repository databases must be PGP-signed. No private signing key may be committed to either repository or embedded in the ISO. Publication is blocked until a protected signing procedure and public key are configured.
+- Before a supported update, create a system snapshot and a user-data recovery copy where configured, verify the backup, record its identifier and retain it until the user confirms the system/data are correct. A failed or interrupted update must leave recovery material and a documented rescue path.
+- Btrfs snapshots protect against package-level/system changes, not physical drive failure; a recovery partition on the same drive is not an external backup. Do not promise restoration when destination space or integrity checks fail.
+- Metered-network state must be read from NetworkManager when known; otherwise ask the user. Post-install full updates are automatic only on an explicitly unmetered connection or after user approval.
+
+### Website
+- Defer the public website redesign until the installer and update workflow are established, as requested. The website will be a separate later deliverable and should not be generated from generic AI landing-page templates.
+
+### Validation planned
+- Fix and rebuild the visual Preview 0.2 ISO first.
+- Validate the installer in disposable UEFI and BIOS virtual machines with blank disks, existing Windows/EFI partitions, multiple disks, insufficient free space, encryption, power interruption and network loss.
+- Verify partition-table diffs and device identity before/after each run; no physical-disk destructive tests.
+- Test backup creation, capacity exhaustion, corrupted snapshot, interrupted update, rollback and explicit user confirmation.
+- Test update signature rejection, stale repository metadata, full-upgrade behavior and metered-network handling.
+- Measure optimizer startup time and peak/steady-state RSS on defined VM configurations.
