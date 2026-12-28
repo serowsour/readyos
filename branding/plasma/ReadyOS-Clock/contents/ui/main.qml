@@ -1,14 +1,17 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PlasmaComponents
 
 PlasmoidItem {
     id: root
 
-    implicitWidth: 640
-    implicitHeight: 188
+    implicitWidth: 268
+    implicitHeight: 76
     property date currentTime: new Date()
+
+    Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
 
     toolTipMainText: "Ready OS Clock"
     toolTipSubText: "Time and date"
@@ -30,31 +33,22 @@ PlasmoidItem {
     fullRepresentation: Item {
         anchors.fill: parent
 
-        Rectangle {
-            anchors.fill: parent
-            radius: 30
-            color: "#76101f25"
-            border.width: 1
-            border.color: "#6655d8c2"
-        }
-
         ColumnLayout {
             anchors.fill: parent
-            anchors.leftMargin: 30
-            anchors.rightMargin: 30
-            anchors.topMargin: 14
-            anchors.bottomMargin: 16
-            spacing: 2
+            anchors.leftMargin: 2
+            anchors.rightMargin: 2
+            anchors.topMargin: 1
+            anchors.bottomMargin: 1
+            spacing: 0
 
             Text {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 text: Qt.formatTime(root.currentTime, "HH:mm")
-                color: "#edf7f3"
-                font.family: "Noto Sans"
-                font.pixelSize: Math.min(92, root.height * 0.49)
-                font.weight: Font.DemiBold
-                font.letterSpacing: -2
+                color: PlasmaCore.Theme.textColor
+                font.pixelSize: Math.min(42, root.height * 0.56)
+                font.weight: Font.Medium
+                font.letterSpacing: -0.5
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
             }
@@ -62,10 +56,9 @@ PlasmoidItem {
             Text {
                 Layout.fillWidth: true
                 text: Qt.formatDate(root.currentTime, "dddd, d MMMM")
-                color: "#b8d5cc"
-                font.family: "Noto Sans"
-                font.pixelSize: 20
-                font.weight: Font.Medium
+                color: PlasmaCore.Theme.disabledTextColor
+                font.pixelSize: 12
+                font.weight: Font.Normal
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
             }
