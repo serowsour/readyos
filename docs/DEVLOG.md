@@ -189,3 +189,37 @@ This phase does not implement a desktop shell, installer, package manager, ISO, 
 - Master plan final update: 3894ca3ba5f754acce525b6f3ff9501a98b56f96
 - FOSS-first ADR: 0f000628586c03819b877cc9315ef37c0f2da6c3
 - Roadmap final update: 10cbb6191ad3e47d29a4674e343997f0da5f8c00
+
+
+## 2026-12-28 — Phase 2 planned: Archiso KDE Live Beta 0.1
+
+**Work type:** Archiso profile implementation, live desktop configuration and CI build automation  
+**Status:** Planned; implementation not yet started
+
+### Goal
+Turn the current command-line/rescue ISO scaffold into a bootable, FOSS-first Ready OS live desktop preview based on official Arch Linux packages and Archiso.
+
+### Implementation plan
+- Use the installed upstream Archiso `baseline` profile as the source for boot infrastructure.
+- Keep Arch Linux repositories and pacman package management unchanged.
+- Add a curated x86_64 KDE Plasma Wayland desktop package set from official Arch repositories.
+- Add SDDM autologin for a temporary live-only account created at boot, with passwordless wheel access restricted to the ephemeral live medium.
+- Enable NetworkManager and use PipeWire/WirePlumber for the live session.
+- Overlay the ReadyOS icon theme and a local Welcome page with launchers for installed desktop tools.
+- Keep non-free firmware and proprietary applications out of the explicit Ready OS package additions; do not claim a fully audited FOSS image until the exact resolved package/license manifest is reviewed.
+- Add checks for required profile files and package entries.
+- Add a manually triggered GitHub Actions workflow on an Arch Linux container to build and upload the ISO artifact.
+
+### Safety and scope
+- This is a live desktop preview, not yet a Ready OS installer.
+- Do not provide or add automatic disk partitioning/formatting.
+- Do not call generic Archinstall an installer for the Ready OS custom profile.
+- The live account and passwordless sudo are ephemeral and must not be copied to an installed system.
+- Never add a permanently enabled SSH server.
+- Do not remove any existing build or output directory outside the Ready OS `.build` workspace.
+
+### Validation planned
+- Run Bash syntax checks, profile structure checks and Python catalog checks.
+- Validate JSON and XML/desktop-entry text structures locally where possible.
+- Run ShellCheck if available.
+- Do not claim an Arch ISO was built or booted unless the actual build/VM test succeeds.
