@@ -119,6 +119,8 @@ grep -Fq 'gdbus call' "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fa
 grep -Fq 'org.kde.plasma.kickoff' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must include the KDE launcher."
 grep -Fq 'topBar.lengthMode = "fill";' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must span the screen."
 grep -Fq 'org.kde.plasma.panelspacer' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must use native Plasma spacers."
+[[ $(grep -Fc 'addExpandingSpacer(topBar);' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js") -eq 2 ]] || fail "ReadyOS top bar must use a balanced pair of expandable spacers."
+grep -Fq 'topBar.addWidget("org.kde.plasma.systemtray")' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS system tray must remain inside the unified top bar."
 grep -Fq 'topBar.addWidget("org.readyos.clock")' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS clock must be inside the top panel."
 grep -Fq 'launcher.writeConfig("icon", "readyos-r")' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS launcher must show only the standalone R mark."
 grep -Fq 'org.kde.plasma.icontasks' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS bottom dock must use the icons-only task manager."
