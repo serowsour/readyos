@@ -1,29 +1,30 @@
 # SPDX-License-Identifier: 0BSD
 pkgname=readyos-icons
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc='Original scalable application icons for Ready OS'
+pkgdesc='Original scalable Ready OS application and system status icons'
 arch=('any')
 url='https://github.com/serowsour/readyos'
 license=('CC0-1.0')
-depends=('licenses')
+depends=()
 
 package() {
   local icon_dir="${startdir}/../../branding/icons/ReadyOS"
-  local icon
+  local context
 
   install -Dm644 "${icon_dir}/index.theme" \
     "${pkgdir}/usr/share/icons/ReadyOS/index.theme"
   install -Dm644 "${icon_dir}/README.md" \
     "${pkgdir}/usr/share/doc/${pkgname}/README.md"
-  install -d "${pkgdir}/usr/share/icons/ReadyOS/scalable/apps"
 
-  for icon in "${icon_dir}"/scalable/apps/*.svg; do
-    [[ -f "${icon}" ]] || {
-      printf 'No SVG application icons found in %s\n' "${icon_dir}" >&2
+  for context in apps actions status devices places; do
+    local source_dir="${icon_dir}/scalable/${context}"
+    [[ -d "${source_dir}" ]] || {
+      printf 'Missing ReadyOS icon context: %s\n' "${source_dir}" >&2
       return 1
     }
-    install -Dm644 "${icon}" \
-      "${pkgdir}/usr/share/icons/ReadyOS/scalable/apps/${icon##*/}"
+    install -d "${pkgdir}/usr/share/icons/ReadyOS/scalable/${context}"
+    install -m644 "${source_dir}"/*.svg \
+      "${pkgdir}/usr/share/icons/ReadyOS/scalable/${context}/"
   done
 }
