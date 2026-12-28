@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ready OS System Monitor
+Comment=Monitor processes and system resources
+Exec=plasma-systemmonitor
+Icon=readyos-system-monitor
+Terminal=false
+Categories=System;Monitor;
