@@ -78,7 +78,7 @@ pciutils
 usbutils
 ethtool
 
-# Ready OS system utilities, boot splash and Oh My PC XFCE session
+# Ready OS live-session dependencies and boot splash (KDE-only preview)
 plymouth
 
 # Shared GTK 4 runtime for Ready OS system utilities
