@@ -1,0 +1,23 @@
+{
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Ready OS contributors"
+      }
+    ],
+    "Description": "Original Ready OS top information bar and bottom centered dock, built from upstream Plasma widgets.",
+    "EnabledByDefault": true,
+    "Icon": "preferences-desktop",
+    "Id": "org.readyos.regular",
+    "License": "CC0-1.0",
+    "Name": "Ready OS Regular Layout",
+    "Version": "0.1.0",
+    "Website": "https://github.com/serowsour/readyos"
+  },
+  "X-Plasma-ContainmentCategories": [
+    "panel"
+  ],
+  "X-Plasma-Shell": "plasma-desktop",
+  "KPackageStructure": "Plasma/LayoutTemplate",
+  "X-KDE-PluginInfo-Name": "org.readyos.regular"
+}
