@@ -186,7 +186,7 @@ The first prototype now targets a live desktop preview assembled from the instal
 - an original ReadyOS icon theme;
 - a reproducible profile-overlay build script and CI workflow.
 
-The first Archiso live image was built successfully in GitHub Actions (run 18), and the project owner subsequently reported a first VM start. The current source tree adds a native GTK Live Preview app, an expanded SVG icon family, three wallpapers, a Plasma 6 clock widget and theme, and a Plymouth splash integration. XFCE and Openbox are deferred and are not included in the current preview. The updated visual preview ISO has not yet been rebuilt and tested; those new features remain unverified.
+The first Archiso live image was built successfully in GitHub Actions (run 18), and the project owner subsequently reported a first VM start. The current source tree adds a native GTK Live Preview app, an expanded SVG icon family, three wallpapers, a Plasma 6 clock widget and theme, and a Plymouth splash integration. XFCE and Openbox are deferred and are not included in the current preview. GitHub Actions run 156 successfully built and uploaded Preview 0.2; its boot and graphical behavior still require disposable-VM validation.
 
 The upstream baseline's remote-access, cloud-init and systemd-networkd/resolved startup presets are removed by the Ready OS build script before enabling NetworkManager. The temporary passwordless live account is not an installed-user template. Do not copy it to a future installed system.
 
