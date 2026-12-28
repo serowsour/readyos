@@ -5,4 +5,4 @@ Comment=Browse files with Dolphin
 Exec=dolphin
 Icon=readyos-files
 Terminal=false
-Categories=System;FileManager;
+Categories=System;FileTools;
