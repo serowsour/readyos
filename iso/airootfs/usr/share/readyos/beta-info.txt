@@ -1,26 +1,35 @@
-Ready OS Live Beta 0.1 — development preview
+Ready OS Live Preview 0.2 — experimental desktop preview
 
 Base: Arch Linux x86_64
-Image builder: official Archiso baseline profile
-Desktop: KDE Plasma Wayland
+Image builder: upstream Archiso baseline profile
+Desktop: KDE Plasma Wayland (default); XFCE session packages for Oh My PC
 Display manager: SDDM
+Boot: upstream Archiso GRUB path for UEFI; upstream BIOS boot path
 Package manager: pacman (official Arch repositories)
 
-This is a live desktop preview. It is not an installer and must not be used as a
-production operating system. No Ready OS installation workflow is included.
+This is live preview media, not an installer and not a production operating system.
+The Ready OS disk installer, installed-system update repository and recovery workflow
+are not implemented.
 
 The readyos account and passwordless wheel access exist only in this ephemeral
 live image. They must not be copied to an installed system.
 
-The image intentionally does not add proprietary applications or separate
-firmware bundles to the Ready OS package list. This does not yet constitute a
-complete legal audit of every transitive package, font, firmware dependency,
-codec or upstream asset. Do not describe this preview as fully audited FOSS.
+The preview includes original Ready OS SVG icons, desktop wallpapers, a Plasma
+clock widget, a dark teal color scheme, a native GTK Live Preview application
+and an animated Plymouth boot theme. These source integrations require a fresh
+VM validation pass before they can be considered verified.
 
-The live desktop is based on upstream KDE Plasma with the initial ReadyOS icon
-theme and a Ready OS Welcome page. The final two-panel Ready OS shell, installer,
-Update Center, Security Center, profile manager, Gamer mode, Streamer mode,
-XFCE profile and Openbox profile are not implemented yet.
+Dolphin and Konsole are included. Firefox is not included. Brave is the intended
+browser but is not yet packaged; its AUR route remains an optional component
+pending PKGBUILD, signature, update and license review. No AUR helper is silently
+installed in the base image.
+
+The Ready OS Optimizer is currently read-only. It does not kill processes,
+disable services or change kernel settings.
+
+This build is FOSS-first, not yet a complete legal audit of every transitive
+package, font, firmware dependency, codec or upstream asset. Do not describe
+the preview as fully audited FOSS.
 
 Do not perform destructive disk operations from this preview. It has not been
 validated as an installer or for installation to physical hardware.
