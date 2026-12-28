@@ -22,7 +22,7 @@ The source branch `visual/black-botanical-branding` contains:
 - A monochrome icon normalizer that converts Ready OS-owned SVG paint colours to `currentColor` during package/image staging. Third-party app marks are not recoloured.
 - A near-black KDE color scheme and a much more subdued panel surface.
 
-The Plasma layout keeps the top launcher and system tray inside one floating panel. Plasma's adaptive opacity/floating behavior is configured so that a window touching the panel makes it opaque and removes its floating margin; the lower dock uses the dodge-windows mode. The precise fullscreen interaction still needs a VM test. KDE's current panel source describes the adaptive state changes and floating margin behavior in its panel implementation. See [KDE Plasma Panel.qml](https://github.com/KDE/plasma-desktop/blob/master/desktoppackage/contents/views/Panel.qml).
+The Plasma layout uses one full-width floating top panel: the Ready R launcher is on the left, the Ready OS clock is centred with native expandable Plasma spacers, and the System Tray is on the right. Plasma's adaptive surface becomes opaque and flush when a window touches the panel; the lower dock uses dodge-windows mode. The desktop clock is removed so there is no duplicate. The precise fullscreen interaction still needs a VM test. KDE's current panel source describes the adaptive state changes and floating margin behavior in its panel implementation. See [KDE Plasma Panel.qml](https://github.com/KDE/plasma-desktop/blob/master/desktoppackage/contents/views/Panel.qml).
 
 ## Latest verified ISO build
 
