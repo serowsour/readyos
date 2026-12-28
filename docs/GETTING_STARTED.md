@@ -16,7 +16,7 @@
 - Open Ready OS Welcome from the application menu.
 - Open Ready OS Hardware & Diagnostics to inspect the kernel, memory, storage and failed system units.
 - Open Ready OS Optimizer to see read-only observations and conservative recommendations.
-- Use the SDDM session chooser to test XFCE (Oh My PC) when the XFCE session is available. KDE Plasma remains the default.
+- KDE Plasma is the only supported preview session in this build.
 
 ## 3. Report a problem
 
@@ -25,7 +25,7 @@ Include:
 - build commit and workflow run;
 - VM application/version and firmware mode;
 - allocated RAM, vCPUs and graphics controller;
-- desktop session selected;
+- desktop session selected (KDE Plasma);
 - exact error text and relevant journal excerpt.
 
 Do not post passwords, access tokens, private keys or personal files.
