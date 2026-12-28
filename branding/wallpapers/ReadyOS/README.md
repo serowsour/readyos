@@ -1,9 +1,10 @@
 # Ready OS Wallpapers
 
-Original, scalable 16:9 SVG desktop backgrounds in a restrained graphite / deep teal palette. They are designed to leave calm visual space behind the large date-and-time widget.
+Original 1920×1080 SVG desktop backgrounds in near-black graphite and restrained forest green. No blue, text, logos, embedded interface elements or external assets.
 
-- `quiet-fjord.svg` — layered mountain lake at dusk.
-- `misted-ridges.svg` — soft, atmospheric hills.
-- `soft-contours.svg` — abstract flowing topographic bands.
+- `quiet-fjord.svg` — quiet, layered ridges and dark water.
+- `misted-ridges.svg` — soft, low-contrast forest silhouettes.
+- `soft-contours.svg` — sparse organic contour lines.
+- `still-forest.svg` — the most minimal, almost-black option.
 
-All three SVG artworks are dedicated under CC0-1.0. No third-party logos, typefaces, or remote assets are embedded.
+All four original SVG artworks are dedicated under CC0-1.0. They are intentionally subdued so desktop windows and icons remain the focus.
