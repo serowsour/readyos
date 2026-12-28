@@ -145,17 +145,27 @@ cp -a -- "$PLASMA_LAYOUT_DIR" "$PROFILE_DIR/airootfs/usr/share/plasma/layout-tem
 info "Configuring Plymouth in the Archiso initramfs"
 MKINITCPIO_CONF="$PROFILE_DIR/airootfs/etc/mkinitcpio.conf.d/archiso.conf"
 [[ -f "$MKINITCPIO_CONF" ]] || fail "Archiso mkinitcpio configuration was not found at $MKINITCPIO_CONF."
-if ! grep -Eq '(^|[[:space:]])plymouth([[:space:]]|$)' "$MKINITCPIO_CONF"; then
-  if grep -Eq '(^|[[:space:]])archiso_kms([[:space:]]|$)' "$MKINITCPIO_CONF"; then
-    sed -i 's/archiso_kms/archiso_kms plymouth/' "$MKINITCPIO_CONF"
-  elif grep -Eq '(^|[[:space:]])kms([[:space:]]|$)' "$MKINITCPIO_CONF"; then
-    sed -i -E 's/(^|[[:space:]])kms([[:space:]]|$)/\1kms plymouth\2/' "$MKINITCPIO_CONF"
-  else
-    fail "Could not safely position the Plymouth hook after the Archiso graphics/KMS hook."
-  fi
+# The current upstream Archiso baseline starts with:
+# HOOKS=(base udev modconf archiso block filesystems)
+# It does not include KMS by default. Insert both hooks after modconf and
+# before archiso. Fail closed if the profile's hook structure changes.
+HOOKS_LINE="$(grep -E '^[[:space:]]*HOOKS=' "$MKINITCPIO_CONF" || true)"
+[[ -n "$HOOKS_LINE" ]] || fail "No HOOKS= line found in the Archiso mkinitcpio configuration."
+
+if ! grep -Eq '(^|[[:space:]])kms([[:space:]]|[)])' <<< "$HOOKS_LINE"; then
+  grep -Eq '(^|[[:space:]])modconf([[:space:]]|[)])' <<< "$HOOKS_LINE" \
+    || fail "Cannot safely insert KMS: the expected modconf hook is absent."
+  sed -i -E '/^[[:space:]]*HOOKS=/ s/(modconf)([[:space:]]|\))/\1 kms\2/' "$MKINITCPIO_CONF"
+  HOOKS_LINE="$(grep -E '^[[:space:]]*HOOKS=' "$MKINITCPIO_CONF")"
 fi
-grep -Eq '(^|[[:space:]])plymouth([[:space:]]|$)' "$MKINITCPIO_CONF" \
-  || fail "Plymouth hook was not added to the Archiso initramfs configuration."
+
+if ! grep -Eq '(^|[[:space:]])plymouth([[:space:]]|[)])' <<< "$HOOKS_LINE"; then
+  sed -i -E '/^[[:space:]]*HOOKS=/ s/(kms)([[:space:]]|\))/\1 plymouth\2/' "$MKINITCPIO_CONF"
+  HOOKS_LINE="$(grep -E '^[[:space:]]*HOOKS=' "$MKINITCPIO_CONF")"
+fi
+
+grep -Eq 'modconf.*kms.*plymouth.*archiso' <<< "$HOOKS_LINE" \
+  || fail "Expected mkinitcpio hook order modconf -> kms -> plymouth -> archiso, got: $HOOKS_LINE"
 
 info "Enabling quiet animated splash in GRUB and Syslinux boot entries"
 if ! grep -q 'uefi.*grub' "$PROFILE_DIR/profiledef.sh"; then
