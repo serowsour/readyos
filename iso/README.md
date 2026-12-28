@@ -21,7 +21,7 @@ This is the first desktop preview, not a finished installable distribution.
 - Ready OS application shortcuts and a local Welcome page.
 - Hardware and storage diagnostic tools from the official Arch repositories.
 
-The Ready OS additions are listed in `packages.x86_64`. The build keeps Arch's pacman configuration, official repositories, package signatures, kernel, boot configuration and Archiso build pipeline. Ready OS does not fork or replace pacman.
+The Ready OS additions are listed in `packages.x86_64`. The build keeps Arch's pacman configuration, official repositories, package signatures, kernel, boot configuration and Archiso build pipeline. Ready OS does not fork or replace pacman. Before adding the desktop layer, the build removes the baseline profile's `openssh` and `cloud-init` packages plus its enabled `sshd`, `systemd-networkd`, `systemd-resolved` and associated wait/socket presets. NetworkManager is then enabled as the single desktop network manager.
 
 ## FOSS-first policy
 
@@ -64,13 +64,13 @@ Output and checksum:
 - `.build/out/readyos-live-*.iso`
 - `.build/out/readyos-live-*.iso.sha256`
 
-Temporary work files remain in `.build/work/`. The script only recreates its isolated temporary profile and does not erase the existing work or output directories.
+Each build uses a fresh temporary profile and work directory under `.build/`; both are removed when the build script exits. Previous files matching `readyos-live-*.iso` and their checksum sidecars in `.build/out/` are replaced so the output directory contains only the latest Ready OS ISO.
 
 ## Live account and privileges
 
 The image creates the `readyos` account during boot and SDDM automatically opens a Plasma session for that account. The live-only sudoers rule grants passwordless sudo to the wheel group to support local preview tasks. This is confined to the ephemeral live medium and must never be copied into an installed system.
 
-No SSH server is intentionally enabled. A package being present in an upstream base profile does not mean its daemon is enabled; this must be confirmed during VM testing.
+The upstream baseline enables SSH by default and includes a permissive Archiso SSH configuration; the Ready OS build removes the `openssh` package, its enabled service link and that configuration drop-in. The same build removes cloud-init and baseline systemd-networkd/resolved startup links. This intended service state must still be confirmed in the VM test.
 
 ## Known limitations
 
