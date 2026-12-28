@@ -323,3 +323,26 @@ Turn the current command-line/rescue ISO scaffold into a bootable, FOSS-first Re
 3. Fix all runtime failures and repeat the build/VM test.
 4. Only then consider an installer design and separately test storage operations in disposable VMs.
 5. Produce a complete resolved-package SPDX SBOM and third-party notice set before making FOSS/legal compliance claims.
+
+
+## 2026-12-28 — Phase 3 planned: first system utilities and XFCE adapter
+
+**Work type:** System application foundation, desktop-profile integration and documentation  
+**Status:** Planned; implementation not yet started
+
+### Goal
+Begin the system-utility layer requested by the project owner while preparing the XFCE (Oh My PC) desktop option. Keep the first applications conservative, transparent and safe.
+
+### Planned scope
+- Add a small GTK 4-based Ready OS system-app foundation that can run under both KDE Plasma and XFCE.
+- Implement initial Welcome, Optimizer and Hardware/Diagnostics utilities. Initial optimization behavior must be observational and advisory; no automatic service disabling, process killing, kernel tuning or destructive cache cleanup.
+- Add XFCE session packages and a documented Oh My PC adapter baseline without replacing the existing KDE default.
+- Keep optional third-party applications out of the default image. Network-dependent optional software remains a later App Center/install-flow concern.
+- Add package recipes or direct image integration only where the packaging boundary is clear; do not claim a full installer exists.
+- Update the development log with exact implementation and validation results after work.
+
+### Validation planned
+- Run Python compilation and static checks available in CI.
+- Validate desktop-entry files and package-list resolution through the existing CI workflow.
+- Validate GTK application imports in an Arch build environment if possible; a source-level compile check alone does not prove GUI runtime behavior.
+- Do not claim XFCE boot/session or GUI runtime success without a VM test.
