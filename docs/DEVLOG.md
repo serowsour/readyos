@@ -828,3 +828,31 @@ The post-merge Ready Apps main-branch workflow run 44 (ID `52392159533`) was can
 - Root Ready OS CI run 338 (PR validation) and run 339 (post-merge validation) both passed shell syntax, profile checks and ShellCheck.
 - Root Live Beta Build run 202 (ID `52392808956`) remained in its ISO build step; artifact upload had not started at the time of this status check. No run-202 artifact or checksum is claimed.
 - The current readyos/main source has the new duplicate-clock guard and explicit floating/adaptive panel checks. The current ready_apps/main source has the merged `--separate` Konsole process launch. Both still require runtime validation on the built ISO in a disposable KDE VM.
+
+
+## 2026-12-29 — Planned: black-botanical identity, logo variants and adaptive Plasma panels
+
+**Work type:** Brand assets, icon-theme adaptation, Plymouth splash, Plasma layout and documentation  
+**Status:** Planned; implementation not yet started
+
+### Scope
+- Replace the current blue/teal-heavy palette with near-black graphite and restrained forest-green/sage accents.
+- Create original flat SVG brand assets with transparent backgrounds: white night logo, black day logo and a standalone Ready R for the application launcher.
+- Use the white wordmark lockup in Plymouth; load it as a PNG generated from the source SVG because Plymouth's script Image() loader uses PNG assets.
+- Configure the Kickoff launcher to display only the standalone Ready R; remove the Ready Welcome shortcut from the bottom dock so the brand mark is not duplicated as an application tile.
+- Keep one continuous top Plasma panel, floating/adaptive on the desktop, with its adaptive surface becoming solid against windows; set the bottom dock to dodge windows. Validate behavior in a VM before claiming fullscreen behavior is correct.
+- Refresh the existing three wallpapers toward near-black and forest green, and add one restrained minimal option.
+- Add a build-time SVG normalization step so Ready OS-owned icons use currentColor rather than hard-coded teal/violet/white colors, allowing the icon foreground to follow the active KDE palette. Preserve upstream application brand icons.
+- Keep Brave out of the ISO for now; retain its existing AUR/provenance review note and only recommend the future packaging path.
+
+### Validation plan
+- Parse every SVG and JSON/config file; verify logo fill variants, alpha transparency (no background rectangle), icon normalization and wallpaper dimensions/palette.
+- Unit-test the SVG normalization transform and run Bash syntax/profile/ShellCheck checks.
+- Check the generated Plymouth PNG dimensions and verify the splash script loads the PNG asset, not rasterized text.
+- Run the Archiso build workflow after source validation; distinguish CI build success from actual Plymouth/Plasma graphical boot verification.
+- Re-read this log after recording observed implementation/test results.
+
+### Explicit non-goals
+- Do not add Brave or an AUR helper to the live ISO in this change.
+- Do not claim VM screenshots or runtime fullscreen behavior without a real VM boot.
+- Do not add unnecessary animated gradients, glow effects or a new custom shell.
