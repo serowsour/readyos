@@ -1,120 +1,91 @@
-name: Ready OS Rust Apps CI
+name: Ready OS application and visual validation
 
 on:
   push:
-    branches:
-      - "**"
+    branches: [main, phase5-installer-recovery]
     paths:
-      - "apps/ready-settings/**"
-      - "apps/readyos-update-agent/**"
-      - "apps/ready-calc/**"
-      - "apps/ready-gallery/**"
-      - "apps/ready-notes/**"
-      - "apps/ready-clock/**"
-      - "branding/icons/ReadyOS/**"
-      - "scripts/validate-visual-assets.py"
+      - "apps/readyos-installer/**"
+      - "apps/readyos-center/**"
+      - "branding/**"
+      - "profiles/**"
+      - "iso/**"
+      - "scripts/**"
+      - "docs/**"
       - ".github/workflows/rust-apps.yml"
   pull_request:
+    branches: [main]
     paths:
-      - "apps/ready-settings/**"
-      - "apps/readyos-update-agent/**"
-      - "apps/ready-calc/**"
-      - "apps/ready-gallery/**"
-      - "apps/ready-notes/**"
-      - "apps/ready-clock/**"
-      - "branding/icons/ReadyOS/**"
-      - "scripts/validate-visual-assets.py"
+      - "apps/readyos-installer/**"
+      - "apps/readyos-center/**"
+      - "branding/**"
+      - "profiles/**"
+      - "iso/**"
+      - "scripts/**"
+      - "docs/**"
       - ".github/workflows/rust-apps.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: readyos-quality-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  ready-settings:
+  validate:
+    name: Validate Ready OS core and first-party app workspace
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
+      - name: Check out Ready OS core
         uses: actions/checkout@v4
+        with:
+          path: readyos
 
-      - name: Install GTK 4 development libraries
+      - name: Check out first-party application library
+        uses: actions/checkout@v4
+        with:
+          repository: serowsour/ready_apps
+          ref: main
+          path: ready_apps
+
+      - name: Install GTK development libraries
         run: |
           sudo apt-get update
-          sudo apt-get install --yes pkg-config libgtk-4-dev
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config libgtk-4-dev libglib2.0-dev libpango1.0-dev \
+            libcairo2-dev libgdk-pixbuf-2.0-dev libgraphene-1.0-dev \
+            desktop-file-utils
 
-      - name: Install stable Rust with format and lint tools
+      - name: Install stable Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
 
-      - name: Check formatting
-        run: cargo fmt --manifest-path apps/ready-settings/Cargo.toml -- --check
+      - name: Check application workspace formatting
+        working-directory: ready_apps
+        run: cargo fmt --all -- --check
 
-      - name: Compile the Ready Settings prototype
-        run: cargo check --manifest-path apps/ready-settings/Cargo.toml --all-targets
+      - name: Validate application catalog and desktop entries
+        run: |
+          python -m json.tool ready_apps/apps/catalog.json > /dev/null
+          find ready_apps/apps -type f -name '*.desktop' -print0 | \
+            xargs -0 -r -n1 desktop-file-validate
 
-      - name: Run Clippy
-        run: cargo clippy --manifest-path apps/ready-settings/Cargo.toml --all-targets -- -D warnings
+      - name: Run first-party application tests
+        working-directory: ready_apps
+        run: cargo test --workspace --all-targets
 
-      - name: Check update agent formatting
-        run: cargo fmt --manifest-path apps/readyos-update-agent/Cargo.toml -- --check
+      - name: Check first-party application compilation
+        working-directory: ready_apps
+        run: cargo check --workspace --all-targets
 
-      - name: Run update agent tests
-        run: cargo test --manifest-path apps/readyos-update-agent/Cargo.toml --all-targets
+      - name: Lint first-party applications
+        working-directory: ready_apps
+        run: cargo clippy --workspace --all-targets -- -D warnings
 
-      - name: Check update agent compilation
-        run: cargo check --manifest-path apps/readyos-update-agent/Cargo.toml --all-targets
+      - name: Validate Ready OS visual assets
+        run: python readyos/scripts/validate-visual-assets.py
 
-      - name: Lint update agent
-        run: cargo clippy --manifest-path apps/readyos-update-agent/Cargo.toml --all-targets -- -D warnings
-
-      - name: Check Ready Calc formatting
-        run: cargo fmt --manifest-path apps/ready-calc/Cargo.toml -- --check
-
-      - name: Run Ready Calc tests
-        run: cargo test --manifest-path apps/ready-calc/Cargo.toml --all-targets
-
-      - name: Check Ready Calc compilation
-        run: cargo check --manifest-path apps/ready-calc/Cargo.toml --all-targets
-
-      - name: Lint Ready Calc
-        run: cargo clippy --manifest-path apps/ready-calc/Cargo.toml --all-targets -- -D warnings
-
-      - name: Check Ready Gallery formatting
-        run: cargo fmt --manifest-path apps/ready-gallery/Cargo.toml -- --check
-
-      - name: Run Ready Gallery tests
-        run: cargo test --manifest-path apps/ready-gallery/Cargo.toml --all-targets
-
-      - name: Check Ready Gallery compilation
-        run: cargo check --manifest-path apps/ready-gallery/Cargo.toml --all-targets
-
-      - name: Lint Ready Gallery
-        run: cargo clippy --manifest-path apps/ready-gallery/Cargo.toml --all-targets -- -D warnings
-
-      - name: Check Ready Notes formatting
-        run: cargo fmt --manifest-path apps/ready-notes/Cargo.toml -- --check
-
-      - name: Run Ready Notes tests
-        run: cargo test --manifest-path apps/ready-notes/Cargo.toml --all-targets
-
-      - name: Check Ready Notes compilation
-        run: cargo check --manifest-path apps/ready-notes/Cargo.toml --all-targets
-
-      - name: Lint Ready Notes
-        run: cargo clippy --manifest-path apps/ready-notes/Cargo.toml --all-targets -- -D warnings
-
-      - name: Check Ready Clock formatting
-        run: cargo fmt --manifest-path apps/ready-clock/Cargo.toml -- --check
-
-      - name: Run Ready Clock tests
-        run: cargo test --manifest-path apps/ready-clock/Cargo.toml --all-targets
-
-      - name: Check Ready Clock compilation
-        run: cargo check --manifest-path apps/ready-clock/Cargo.toml --all-targets
-
-      - name: Lint Ready Clock
-        run: cargo clippy --manifest-path apps/ready-clock/Cargo.toml --all-targets -- -D warnings
-
-      - name: Validate Ready OS SVG assets
-        run: python scripts/validate-visual-assets.py
+      - name: Validate profile catalog
+        run: python readyos/scripts/validate-catalog.py
