@@ -10,21 +10,22 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 - [ ] Add issue templates and contribution guidance.
 
 ## Milestone 1 — Bootable base
-- [ ] Create an Archiso profile for x86_64.
-- [ ] Build a minimal live ISO.
+- [x] Add a repeatable x86_64 build script that layers Ready OS over the upstream Archiso `baseline` profile.
+- [ ] Build the KDE live ISO in an Arch build environment.
 - [ ] Boot-test it in a UEFI virtual machine.
 - [ ] Verify networking, storage detection and shutdown/reboot.
-- [ ] Document build requirements and limitations.
+- [x] Document build requirements, beta scope and limitations.
 
 ## Milestone 2 — Normal profile
-- [ ] Add KDE Plasma and SDDM.
-- [ ] Add the core application bundle.
-- [ ] Add sensible service defaults.
-- [ ] Add Ready OS branding and first-run welcome screen.
+- [x] Add the first KDE Plasma/SDDM package and live-session configuration (build/runtime verification pending).
+- [x] Add the first core desktop application selection (not yet an installed-system package bundle).
+- [x] Configure NetworkManager and PipeWire and remove conflicting baseline service presets (runtime verification pending).
+- [x] Add the first Ready OS live Welcome page, shortcuts and icon theme.
 - [ ] Measure idle resource use and boot behavior.
 
 ## Milestone 3 — Experience system
-- [ ] Define a versioned profile schema.
+- [x] Define catalog schema v1 and register Beginner, Regular, Producer, Gamer and Streamer plus Simple/Regular/Custom layout IDs.
+
 - [ ] Implement Beginner configuration for KDE.
 - [ ] Implement Regular GUI configuration for KDE.
 - [ ] Implement Producer specializations and package bundles.
@@ -47,7 +48,7 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 - [ ] Add desktop-specific Regular GUI adapters.
 
 ## Milestone 6 — Updates and distribution
-- [ ] Establish package build automation.
+- [x] Add a manual GitHub Actions Arch-container workflow for building and uploading the live ISO artifact (workflow execution and artifact verification pending).
 - [ ] Define signing-key handling and repository trust.
 - [ ] Publish a test package repository.
 - [ ] Implement a safe Update Center frontend.
