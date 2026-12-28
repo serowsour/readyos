@@ -13,6 +13,9 @@ konsole
 kate
 ark
 spectacle
+gwenview
+vlc
+kcalc
 systemsettings
 plasma-systemmonitor
 plasma-nm
@@ -23,6 +26,9 @@ polkit-kde-agent
 glib2
 networkmanager
 wpa_supplicant
+bluez
+bluez-utils
+bluedevil
 xdg-desktop-portal
 xdg-desktop-portal-kde
 xdg-user-dirs
