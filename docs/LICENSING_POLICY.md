@@ -117,3 +117,12 @@ Before a proprietary add-on is published, record:
 - whether the component is fetched directly from the vendor or built through a community recipe such as an AUR PKGBUILD.
 
 The user must be told when an application is proprietary and must explicitly select it. AUR helpers are convenience tools, not trust or signature mechanisms. Unreviewed AUR build recipes must not be added to the default image.
+
+
+## First-party proprietary applications and repository visibility
+
+A first-party Ready OS application may use a proprietary licence even when it is built with Rust and open-source GTK/system libraries. The application source licence does not replace or relicense its dependencies. Each package must preserve dependency notices, copyright statements and required source/offer obligations.
+
+“Proprietary” does not automatically mean “source code kept secret.” The main Ready OS GitHub repository is currently public. If the owner wants confidential first-party source, it must be moved to a private repository or another controlled source location before the private implementation is committed. This is a separate decision from choosing a proprietary licence. Do not change repository visibility without explicit approval.
+
+Ready Credits must be generated from the exact package and asset manifest shipped in the release. The product identity must remain Ready OS; accurate technical attribution may say “based on Arch Linux” and identify upstream projects. Never imply that Arch Linux endorses or sponsors Ready OS.
