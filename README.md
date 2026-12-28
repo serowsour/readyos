@@ -35,7 +35,8 @@ These choices are related, but they are not the same setting.
 - `docs/BETA_TESTING.md` — required VM verification checklist.
 - `packaging/readyos-icons/` — initial Arch PKGBUILD recipe for the icon theme; a binary package has not yet been built.
 - `installer/` — planned installer configuration and implementation.
-- `branding/icons/ReadyOS/` — 16 original SVG app icons and freedesktop theme metadata; copied into the live image by the current build script, with visual lookup testing still pending.
+- `branding/icons/ReadyOS/` — 16 original SVG app icons and freedesktop theme metadata, included by the live image build.
+- `branding/plasma/ReadyOS-Regular/` — initial two-panel Plasma layout template built from upstream KDE widgets; visual test pending.
 - `docs/LICENSING_POLICY.md` — FOSS-first package, asset and trademark review policy.
 - `apps/` — planned Ready OS applications and utilities.
 - `.github/workflows/` — CI checks and manual Arch-container live ISO build workflow.
