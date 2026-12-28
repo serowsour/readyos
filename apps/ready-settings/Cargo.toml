@@ -1,0 +1,9 @@
+[package]
+name = "ready-settings"
+version = "0.1.0"
+edition = "2024"
+license = "LicenseRef-ReadyOS-Proprietary"
+description = "First-party Ready OS settings shell"
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.11.5" }
