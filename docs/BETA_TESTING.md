@@ -92,3 +92,39 @@ The following are separate release gates and cannot be inferred from a live desk
 - full legal/license compliance;
 - Gamer/Streamer performance claims;
 - support across physical GPUs, Wi-Fi adapters and laptops.
+
+
+## Visual Preview 0.2 — additional checks
+
+The following checks apply only after the new visual preview ISO has been rebuilt and downloaded:
+
+### Boot and splash
+- [ ] UEFI boot uses the GRUB menu supplied by the Archiso profile.
+- [ ] BIOS boot uses the upstream Archiso BIOS path.
+- [ ] Plymouth displays the Ready OS startup animation.
+- [ ] Pressing Escape during the splash exposes verbose boot output.
+- [ ] A verbose/fallback boot remains possible if the graphical splash is unavailable.
+- [ ] Startup reaches SDDM and Plasma without a black-screen regression.
+
+### Native Ready OS preview application
+- [ ] The native GTK Live Preview window opens after the desktop is ready.
+- [ ] No browser is auto-launched to display the old local HTML page.
+- [ ] The Welcome, Hardware and Optimizer pages all render.
+- [ ] Dolphin, Konsole and System Settings launch from their buttons.
+- [ ] Hardware and Optimizer pages show useful output when optional system commands are unavailable.
+
+### Visual identity
+- [ ] All ReadyOS SVG icon files parse as XML and icon-theme lookups work.
+- [ ] Volume, microphone, battery, network and Bluetooth states are visible against the dark panel.
+- [ ] Plasma top bar and bottom dock render with the Ready OS theme.
+- [ ] Dock shows application icons without name labels.
+- [ ] Dolphin, Konsole, Live Preview, System Settings and System Monitor are pinned.
+- [ ] Clock widget appears near the upper third, is horizontally centered and shows localized date/time.
+- [ ] Clock placement remains sensible at multiple resolutions and with a second virtual display.
+- [ ] Quiet Fjord, Misted Ridges and Soft Contours wallpapers load without visible seams or excessive contrast.
+- [ ] XFCE still starts normally and is not modified by the Plasma-only layout script.
+
+### Browser and AUR
+- [ ] The live image does not include Firefox.
+- [ ] No AUR helper or unreviewed community PKGBUILD is silently installed.
+- [ ] Brave packaging and its optional non-FOSS status are documented before adding it to a release image.
