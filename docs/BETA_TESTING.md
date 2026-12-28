@@ -57,10 +57,10 @@ Do not use a physical disk containing personal data for destructive installation
 - [ ] ReadyOS icon names resolve and missing icons fall back cleanly to Breeze/hicolor.
 - [ ] The Ready OS Regular layout creates a top panel with Kickoff, system tray and clock.
 - [ ] The layout applier uses the `gdbus` CLI from `glib2` and does not add Qt development tools solely for D-Bus.
-- [ ] The bottom dock contains the Plasma task manager and is centered.
+- [ ] The bottom dock contains the Plasma Icons-Only Task Manager and is centered.
 - [ ] No duplicate stock panel remains after the layout is applied.
 - [ ] If the required Plasma widgets are unavailable, the original Plasma panel remains intact and the session is usable.
-- [ ] The initial layout is recognized as a geometry/widget preview; the custom translucent Plasma Style is still pending.
+- [ ] The initial rounded Ready OS Plasma Style is present in source; its rendering and translucency still require VM review.
 
 ## Live-user privilege boundary
 
