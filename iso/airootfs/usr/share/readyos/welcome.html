@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ready OS — Live Beta</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080e17;
+      --panel: rgba(20, 33, 50, .78);
+      --line: rgba(128, 164, 190, .20);
+      --text: #edf7ff;
+      --muted: #9db0c3;
+      --cyan: #54e6d0;
+      --blue: #39b9d1;
+      --violet: #9a82ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(35, 162, 174, .18), transparent 42%),
+        radial-gradient(ellipse at 90% 25%, rgba(117, 88, 210, .16), transparent 38%),
+        var(--bg);
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+    main { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 64px; }
+    .top { display:flex; align-items:center; gap:14px; color:var(--muted); font-size:.86rem; letter-spacing:.12em; text-transform:uppercase; }
+    .mark { width:42px; height:42px; border:1px solid rgba(84,230,208,.55); border-radius:14px; display:grid; place-items:center; color:var(--cyan); font-weight:800; font-size:1.15rem; box-shadow:0 0 30px rgba(84,230,208,.12); }
+    .hero { padding:72px 0 48px; }
+    .eyebrow { color:var(--cyan); font-size:.8rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { margin:.3em 0; font-size:clamp(2.6rem, 8vw, 5.5rem); line-height:.98; letter-spacing:-.06em; }
+    h1 span { color:var(--cyan); }
+    .lead { max-width:690px; color:var(--muted); font-size:1.18rem; }
+    .status { display:inline-flex; align-items:center; gap:10px; padding:8px 13px; border:1px solid var(--line); border-radius:999px; background:rgba(16,31,45,.8); color:#c8f7ed; font-size:.86rem; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:34px 0; }
+    .card { padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:20px; backdrop-filter:blur(14px); }
+    .card h2 { margin:0 0 6px; font-size:1.08rem; }
+    .card p { margin:0; color:var(--muted); font-size:.94rem; }
+    .section { margin-top:42px; }
+    .section h2 { font-size:1.45rem; letter-spacing:-.03em; }
+    .notice { padding:20px 22px; border:1px solid rgba(154,130,255,.35); border-radius:18px; background:rgba(55,43,91,.18); }
+    .notice strong { color:#c9bdff; }
+    code { color:var(--cyan); }
+    footer { margin-top:50px; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:.85rem; }
+    @media (max-width:600px) { main { padding-top:28px; } .hero { padding:54px 0 32px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top"><div class="mark">R</div><div>Ready OS <span style="color:var(--cyan)">/</span> Project Preview</div></div>
+    <section class="hero">
+      <div class="eyebrow">Arch Linux at the core · Live Beta 0.1</div>
+      <h1>Ready for<br><span>what's next.</span></h1>
+      <p class="lead">An early look at Ready OS: an Arch-based desktop project focused on a distinctive interface, deliberate software choices and a system you can understand.</p>
+      <div class="status"><span class="dot"></span> Live session running · KDE Plasma</div>
+    </section>
+    <section class="grid" aria-label="Included components">
+      <article class="card"><h2>Arch Linux base</h2><p>Official Arch packages, pacman and the upstream Archiso live system. Ready OS adds configuration and original assets.</p></article>
+      <article class="card"><h2>KDE Plasma</h2><p>The first desktop target. This preview uses the upstream Plasma session with the initial ReadyOS icon theme.</p></article>
+      <article class="card"><h2>Network and audio</h2><p>NetworkManager manages connections. PipeWire and WirePlumber provide the desktop audio stack.</p></article>
+      <article class="card"><h2>FOSS-first intent</h2><p>The explicit Ready OS package additions avoid proprietary apps and separate firmware bundles. A full package/license audit is still pending.</p></article>
+    </section>
+    <section class="section">
+      <h2>Explore the live desktop</h2>
+      <p class="lead">Open the application launcher to try System Settings, System Monitor, Dolphin, Konsole and Firefox. The Ready OS icons are used for the shortcuts added by this preview.</p>
+    </section>
+    <section class="section notice">
+      <strong>Important — this is not an installer.</strong>
+      <p>This preview has no Ready OS disk installer, no custom update repository and no tested recovery workflow. Do not use it to repartition or install onto a real computer. The temporary <code>readyos</code> account and passwordless sudo are specific to this live image and must never be copied into an installed system.</p>
+    </section>
+    <footer>Ready OS is an independent community project based on Arch Linux. Arch Linux, KDE Plasma and other upstream projects retain their own names, trademarks, copyrights and licenses. No endorsement is implied.</footer>
+  </main>
+</body>
+</html>
