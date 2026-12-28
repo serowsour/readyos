@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: 0BSD
+pkgname=readyos-icons
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Original scalable application icons for Ready OS'
+arch=('any')
+url='https://github.com/serowsour/readyos'
+license=('CC0-1.0')
+depends=('licenses')
+
+package() {
+  local icon_dir="${startdir}/../../branding/icons/ReadyOS"
+  local icon
+
+  install -Dm644 "${icon_dir}/index.theme" \
+    "${pkgdir}/usr/share/icons/ReadyOS/index.theme"
+  install -Dm644 "${icon_dir}/README.md" \
+    "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+  install -d "${pkgdir}/usr/share/icons/ReadyOS/scalable/apps"
+
+  for icon in "${icon_dir}"/scalable/apps/*.svg; do
+    [[ -f "${icon}" ]] || {
+      printf 'No SVG application icons found in %s\\n' "${icon_dir}" >&2
+      return 1
+    }
+    install -Dm644 "${icon}" \
+      "${pkgdir}/usr/share/icons/ReadyOS/scalable/apps/${icon##*/}"
+  done
+}
