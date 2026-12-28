@@ -78,8 +78,8 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 - [x] Record branding, proprietary-source, privacy and security decisions in ADR-013 through ADR-019.
 - [x] Add the first individual SVG icons for Ready Capture, Gallery, Calc, Notes, Clock, Recorder, Touch, Input Recovery, Layout Studio, Credits, Help, Chess, Cards and Infinite Stories (visual QA still pending).
 - [x] Add the first Ready Settings Rust/GTK 4 UI shell.
-- [x] Add a dedicated Rust formatting/build/lint CI workflow (first run pending at time of planning update).
-- [ ] Verify the Rust application compiles with the pinned GTK/Rust dependency set.
+- [x] Add a dedicated Rust formatting/build/lint CI workflow (run 2 passed formatting, compilation, Clippy and SVG validation).
+- [x] Verify that the Ready Settings Rust prototype compiles with the current GTK/Rust dependency set (run 2).
 - [ ] Run Ready Settings in a Plasma Wayland VM and test launch of KDE System Settings.
 - [ ] Prototype touch feedback with reduced-motion and accessibility handling.
 - [ ] Design microphone/camera activity state from reliable PipeWire/portal information.
