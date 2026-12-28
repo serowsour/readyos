@@ -29,7 +29,7 @@ The Ready OS applications should look coherent with KDE Breeze without impersona
 
 ## 3. First-party application family
 
-The following names are working names. The first release should prioritise a small group and add the rest only after the foundations are stable.
+The names below are the predefined Ready OS first-party system application family. They are intended to ship as part of the Ready OS system application bundle, not as optional third-party catalogue suggestions. Implementation is staged: an application must pass its own functional, accessibility, packaging and runtime test gates before it is included in a release. Entries marked Available soon or Coming soon remain explicit placeholders until implemented.
 
 | Working name | Responsibility | First milestone |
 |---|---|---|
