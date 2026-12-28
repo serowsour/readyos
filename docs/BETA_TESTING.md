@@ -40,7 +40,8 @@ Do not use a physical disk containing personal data for destructive installation
 - [ ] Plasma network applet is visible.
 - [ ] A wired network connection can be established in the VM.
 - [ ] Wi-Fi behavior is recorded as unsupported/not available where the VM or host requires firmware that is not included.
-- [ ] No SSH server is enabled by default.
+- [ ] OpenSSH is absent from the resolved package manifest and no `sshd.service`/`sshd.socket` unit is active.
+- [ ] `systemd-networkd`, `systemd-resolved` and `cloud-init` are not started; NetworkManager is the sole enabled network manager.
 
 ## Audio and desktop applications
 
