@@ -594,5 +594,5 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 
 ### Review checkpoint
 - Draft pull request #1: https://github.com/serowsour/readyos/pull/1
-- The PR is open and unmerged. GitHub currently reports `mergeable=false`; reconcile the branch/base state and complete review before merging.
+- The PR is open, unmerged and currently reported by GitHub as mergeable with a clean branch/base state. It remains a draft pending runtime and installer validation.
 - Rust CI run 2 is green. No new ISO build was started after the product/app additions, and no ISO artifact is available from this branch.
