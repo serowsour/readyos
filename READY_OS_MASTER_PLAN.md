@@ -493,6 +493,6 @@ A milestone is complete only when acceptance criteria and tests are documented.
 
 ## 17. Current implementation status
 
-The repository has initial documentation, an early Archiso scaffold, an original 16-icon SVG theme and a draft FOSS-first licensing policy. The installer, desktop experiences, Ready OS applications, signed package repository, Update Center, Gamer/Streamer integrations and production release pipeline are not yet implemented or validated.
+The repository now contains an experimental Archiso KDE live-preview scaffold. The build script copies the installed upstream Archiso `baseline` profile, validates and resolves an explicit Ready OS package list against Arch repositories, removes the baseline cloud-init/SSH/systemd-networkd/resolved startup presets, adds a curated KDE/Wayland/NetworkManager/PipeWire desktop package set, overlays the ephemeral live account and Welcome page, installs the ReadyOS icon theme, and calls `mkarchiso`. A manual GitHub Actions Arch-container build workflow and a VM test checklist are present. The profile catalog includes Beginner, Regular, Producer, Gamer and Streamer modes plus Simple/Regular/Custom visual layout IDs. However, the ISO has not yet been built or boot-tested; no installable Ready OS installer, finished two-panel shell, production Update Center, signed Ready OS package repository, finished Gamer/Streamer controls, XFCE/Openbox desktop profiles or release-grade SBOM/legal audit has been completed. Do not call this an installable or validated beta until the build and test checklist pass.
 
-This plan is a draft until the project owner approves or revises it.
+This remains an active working specification with provisional decisions.
