@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs><linearGradient id="ready-stroke" x1="20" y1="18" x2="105" y2="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9bf7e7"/><stop offset=".55" stop-color="#4db9ef"/><stop offset="1" stop-color="#8996ff"/></linearGradient><linearGradient id="ready-fill" x1="32" y1="22" x2="96" y2="106" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3edbd9" stop-opacity=".42"/><stop offset="1" stop-color="#637df0" stop-opacity=".18"/></linearGradient></defs>
+<g fill="none" stroke="url(#ready-stroke)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M92 44a38 38 0 1 0 3 39"/><path d="M78 20h26v26"/><path d="m103 21-33 34"/><path d="M36 88h28M50 74v28"/></g><circle cx="92" cy="92" r="13" fill="url(#ready-fill)" stroke="url(#ready-stroke)" stroke-width="5"/>
+</svg>

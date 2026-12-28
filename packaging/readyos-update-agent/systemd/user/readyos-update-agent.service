@@ -1,0 +1,16 @@
+[Unit]
+Description=Ready OS update discovery and tray indicator
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/readyos-update-agent
+Restart=on-failure
+RestartSec=10s
+Nice=10
+CPUWeight=20
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=graphical-session.target
