@@ -142,7 +142,7 @@ install -d -- "$PLYMOUTH_DEST"
 cp -a -- "$PLYMOUTH_THEME_DIR/." "$PLYMOUTH_DEST/"
 install -d -- "$PROFILE_DIR/airootfs/usr/share/readyos/branding"
 install -m 0644 -- "$LOGO_DIR"/*.svg "$PROFILE_DIR/airootfs/usr/share/readyos/branding/"
-rsvg-convert --width=640 \\
+rsvg-convert --width=640 \
   --output "$PLYMOUTH_DEST/readyos-logo-night.png" \
   "$LOGO_DIR/readyos-logo-night.svg"
 
