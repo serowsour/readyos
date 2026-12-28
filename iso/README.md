@@ -19,8 +19,8 @@ This means the upstream Archiso profile remains the source of truth for live boo
 From the repository root:
 
 ```bash
-sudo ./scripts/check-profile.sh
-sudo ./scripts/build-iso.sh
+bash scripts/check-profile.sh
+sudo bash scripts/build-iso.sh
 ```
 
 The generated ISO is placed in `.build/out/`. Temporary build files are stored in `.build/work/`.
