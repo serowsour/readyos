@@ -172,7 +172,7 @@ class ReadyOSWindow(Gtk.ApplicationWindow):
         hero.set_margin_bottom(2)
         page.append(hero)
 
-        eyebrow = Gtk.Label(label="ARCH LINUX · LIVE PREVIEW")
+        eyebrow = Gtk.Label(label="READY OS · LIVE PREVIEW")
         eyebrow.add_css_class("eyebrow")
         eyebrow.set_halign(Gtk.Align.START)
         hero.append(eyebrow)
@@ -223,7 +223,7 @@ class ReadyOSWindow(Gtk.ApplicationWindow):
         cards.set_column_spacing(10)
         cards.set_row_spacing(10)
         page.append(cards)
-        self._info_card(cards, "Arch Linux", "La base del sistema", "Pacman e i pacchetti ufficiali Arch restano il fondamento.", 0, 0)
+        self._info_card(cards, "Basato su Arch Linux", "La base del sistema", "Ready OS usa Arch Linux come fondazione e mantiene pacman e i pacchetti ufficiali come base tecnica.", 0, 0)
         self._info_card(cards, "Plasma e XFCE", "Due esperienze desktop", "KDE è il profilo principale; XFCE è in preparazione per Oh My PC.", 1, 0)
         self._info_card(cards, "Strumenti Ready OS", "Il nostro livello in più", "Benvenuto, diagnostica e controlli iniziali sviluppati per il progetto.", 2, 0)
 
