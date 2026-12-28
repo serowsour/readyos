@@ -1,0 +1,26 @@
+Ready OS Live Beta 0.1 — development preview
+
+Base: Arch Linux x86_64
+Image builder: official Archiso baseline profile
+Desktop: KDE Plasma Wayland
+Display manager: SDDM
+Package manager: pacman (official Arch repositories)
+
+This is a live desktop preview. It is not an installer and must not be used as a
+production operating system. No Ready OS installation workflow is included.
+
+The readyos account and passwordless wheel access exist only in this ephemeral
+live image. They must not be copied to an installed system.
+
+The image intentionally does not add proprietary applications or separate
+firmware bundles to the Ready OS package list. This does not yet constitute a
+complete legal audit of every transitive package, font, firmware dependency,
+codec or upstream asset. Do not describe this preview as fully audited FOSS.
+
+The live desktop is based on upstream KDE Plasma with the initial ReadyOS icon
+theme and a Ready OS Welcome page. The final two-panel Ready OS shell, installer,
+Update Center, Security Center, profile manager, Gamer mode, Streamer mode,
+XFCE profile and Openbox profile are not implemented yet.
+
+Do not perform destructive disk operations from this preview. It has not been
+validated as an installer or for installation to physical hardware.
