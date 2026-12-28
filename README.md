@@ -15,10 +15,10 @@ The project is being built in small, testable steps. This repository contains th
 
 - A native GTK 4 Ready OS Live Preview window. The live session is being changed so it no longer opens the HTML welcome page.
 - A larger original SVG icon family for applications, volume, battery, network, Bluetooth, power, devices and folders.
-- Three quiet desktop wallpapers, a dark teal color scheme, a large localized clock widget and a rounded Plasma theme.
+- Three quiet desktop wallpapers, a dark teal color scheme, a compact localized clock and a rounded Plasma theme.
 - A Plymouth startup animation, with the upstream Archiso bootloader configuration retained (GRUB for UEFI; the upstream BIOS path).
 
-These visual changes are in the source tree. They are **not yet verified in a rebuilt ISO** and still need a fresh VM test.
+GitHub Actions built and uploaded the Preview 0.2 ISO (run 156). The image includes these source changes, but a fresh VM boot and graphical runtime test are still required.
 
 ## What is not ready yet
 
