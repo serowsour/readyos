@@ -1,18 +1,43 @@
-# ISO build strategy
+# Ready OS Live Beta 0.1
 
-The first Ready OS image is a **live/rescue foundation**, not the finished desktop distribution.
+**Target:** x86_64  
+**Base:** Arch Linux  
+**ISO builder:** upstream Archiso  
+**Starting profile:** upstream `baseline` profile  
+**Desktop:** KDE Plasma (Wayland)  
+**Display manager:** SDDM  
+**Package manager:** pacman using official Arch repositories
 
-To avoid maintaining copied bootloader and live-system configuration prematurely, the build script starts from the installed upstream Archiso `releng` profile and adds the packages listed in `packages.x86_64`. It then applies Ready OS image metadata.
+This is the first desktop preview, not a finished installable distribution.
 
-This means the upstream Archiso profile remains the source of truth for live boot mechanics while Ready OS gradually adds its own configuration.
+## What is included
+
+- An isolated copy of the installed Archiso `baseline` profile for bootloader, kernel and live-image infrastructure.
+- KDE Plasma with SDDM and an ephemeral `readyos` live account.
+- NetworkManager and the Plasma network applet.
+- PipeWire, PipeWire ALSA/PulseAudio compatibility and WirePlumber.
+- Firefox, Dolphin, Konsole, Kate, Ark, Spectacle, System Settings and Plasma System Monitor.
+- The initial 16-icon ReadyOS SVG theme.
+- Ready OS application shortcuts and a local Welcome page.
+- Hardware and storage diagnostic tools from the official Arch repositories.
+
+The Ready OS additions are listed in `packages.x86_64`. The build keeps Arch's pacman configuration, official repositories, package signatures, kernel, boot configuration and Archiso build pipeline. Ready OS does not fork or replace pacman.
+
+## FOSS-first policy
+
+The explicit Ready OS package additions do not request proprietary desktop applications or separate firmware/microcode bundles. That is not equivalent to a completed legal audit of every transitive dependency, every file shipped by the upstream baseline profile, firmware requirement, font, codec or trademark. Do not market this beta as a fully audited FOSS image until a package manifest and SPDX SBOM have been generated and reviewed.
+
+The lack of a firmware bundle may reduce Wi-Fi, Bluetooth, audio or graphics compatibility on some machines. This is a deliberate limitation of the first FOSS-first preview, not a promise of universal hardware support.
 
 ## Build requirements
 
-- An x86_64 Arch Linux build environment.
-- The `archiso` package installed.
-- Network access to the configured Arch mirrors.
-- Sufficient free disk space for downloaded packages, the work directory and ISO output.
-- A Linux filesystem for the build directory (avoid building in a Windows/NTFS shared folder).
+Build on an x86_64 Arch Linux system with:
+
+- `archiso` installed;
+- Git and the Ready OS repository checkout;
+- network access to official Arch mirrors;
+- sufficient free disk space for downloaded packages, the image root filesystem and temporary work files;
+- a Linux filesystem for the build workspace.
 
 ## Build
 
@@ -20,23 +45,42 @@ From the repository root:
 
 ```bash
 bash scripts/check-profile.sh
+python3 scripts/validate-catalog.py
 sudo bash scripts/build-iso.sh
 ```
 
-The generated ISO is placed in `.build/out/`. Temporary build files are stored in `.build/work/`.
+The script uses `/usr/share/archiso/configs/baseline` by default, copies it into an isolated temporary profile under `.build/`, adds the Ready OS packages and overlay, then calls `mkarchiso`.
 
-To use a different installed releng profile:
+To use another installed Archiso profile for development comparison:
 
 ```bash
-sudo ARCHISO_RELENG=/path/to/releng ./scripts/build-iso.sh
+sudo READYOS_ARCHISO_PROFILE=/path/to/archiso/profile bash scripts/build-iso.sh
 ```
 
-The script deletes only its generated `.build/profile` directory before recreating it. It does not erase the work directory or output directory.
+The older `ARCHISO_RELENG` environment variable remains accepted as a compatibility override, but the default is now `baseline`.
 
-## Current limitations
+Output and checksum:
 
-- The image uses the upstream Archiso live environment.
-- No Ready OS desktop session or installer is included yet.
-- The package additions are command-line and hardware/storage utilities only.
-- No custom package repository or signing keys are configured.
-- The ISO has not yet been built or boot-tested; treat it as an experimental development artifact.
+- `.build/out/readyos-live-*.iso`
+- `.build/out/readyos-live-*.iso.sha256`
+
+Temporary work files remain in `.build/work/`. The script only recreates its isolated temporary profile and does not erase the existing work or output directories.
+
+## Live account and privileges
+
+The image creates the `readyos` account during boot and SDDM automatically opens a Plasma session for that account. The live-only sudoers rule grants passwordless sudo to the wheel group to support local preview tasks. This is confined to the ephemeral live medium and must never be copied into an installed system.
+
+No SSH server is intentionally enabled. A package being present in an upstream base profile does not mean its daemon is enabled; this must be confirmed during VM testing.
+
+## Known limitations
+
+- This image is a live desktop preview, not a Ready OS installer.
+- Do not use it to repartition, format or install to a physical disk.
+- No Ready OS installer, Update Center, Security Center, signed Ready OS repository or recovery system is present.
+- The custom Ready OS two-panel shell and final glass theme are not implemented; this preview uses the upstream Plasma workspace with ReadyOS icons and dark Breeze defaults.
+- Beginner, Producer, Gamer and Streamer experiences are not yet integrated into the booted desktop.
+- XFCE/Oh My PC and Openbox/Potato profiles are not included yet.
+- Hardware support is not universal; firmware has not been bundled.
+- The ISO has not yet been built or boot-tested by the project owner. Treat it as an experimental artifact until the beta test checklist is completed.
+
+See `docs/BETA_TESTING.md` before reporting a test result.
