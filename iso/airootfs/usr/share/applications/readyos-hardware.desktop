@@ -5,5 +5,5 @@ Comment=Inspect system and hardware information
 Exec=readyos-hardware
 Icon=readyos-diagnostics
 Terminal=false
-Categories=System;Settings;
+Categories=System;
 StartupNotify=true
