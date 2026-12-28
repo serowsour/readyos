@@ -6,8 +6,8 @@
 use gtk::gdk;
 use gtk::prelude::*;
 use gtk::{
-    Application, ApplicationWindow, Box as GtkBox, Button, CssProvider, Image, Label,
-    Orientation, STYLE_PROVIDER_PRIORITY_APPLICATION,
+    Application, ApplicationWindow, Box as GtkBox, Button, CssProvider, Image, Label, Orientation,
+    STYLE_PROVIDER_PRIORITY_APPLICATION,
 };
 use std::process::Command;
 
@@ -111,7 +111,9 @@ fn build_ui(app: &Application) {
     title.add_css_class("ready-title");
     title.set_halign(gtk::Align::Start);
 
-    let subtitle = Label::new(Some("A clear place for your desktop and system preferences."));
+    let subtitle = Label::new(Some(
+        "A clear place for your desktop and system preferences.",
+    ));
     subtitle.add_css_class("ready-muted");
     subtitle.set_halign(gtk::Align::Start);
 
@@ -170,14 +172,11 @@ fn build_ui(app: &Application) {
     status.set_wrap(true);
 
     let status_for_button = status.clone();
-    open_kde.connect_clicked(move |_| {
-        match Command::new("systemsettings").spawn() {
-            Ok(_) => status_for_button.set_text(
-                "KDE System Settings was launched in the current user session.",
-            ),
-            Err(error) => status_for_button.set_text(&format!(
-                "Could not launch KDE System Settings: {error}"
-            )),
+    open_kde.connect_clicked(move |_| match Command::new("systemsettings").spawn() {
+        Ok(_) => status_for_button
+            .set_text("KDE System Settings was launched in the current user session."),
+        Err(error) => {
+            status_for_button.set_text(&format!("Could not launch KDE System Settings: {error}"))
         }
     });
 
