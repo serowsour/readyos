@@ -5,5 +5,5 @@ Comment=Explore this experimental Ready OS desktop preview
 Exec=readyos-welcome
 Icon=readyos-welcome
 Terminal=false
-Categories=System;Documentation;
+Categories=System;
 StartupNotify=true
