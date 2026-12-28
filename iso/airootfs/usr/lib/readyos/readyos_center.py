@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only GTK 4 system utilities for Ready OS."""
+"""Native GTK 4 Live Preview and read-only system tools for Ready OS."""
 
 from __future__ import annotations
 
@@ -15,37 +15,39 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, Gio, Gtk
 
 
-APP_ID = "org.readyos.SystemCenter"
+APP_ID = "org.readyos.LivePreview"
 
 
 def query(argv: list[str]) -> str:
     """Run a fixed read-only command without a shell or elevated privileges."""
     try:
-        result = subprocess.run(argv, capture_output=True, text=True, timeout=3, check=False)
-        return (result.stdout or result.stderr).strip() or "No information available"
+        result = subprocess.run(
+            argv, capture_output=True, text=True, timeout=3, check=False
+        )
+        return (result.stdout or result.stderr).strip() or "Nessun dato disponibile"
     except (OSError, subprocess.TimeoutExpired):
-        return "Information unavailable"
+        return "Informazione non disponibile"
 
 
 def memory_info() -> str:
     try:
-        values = {}
+        values: dict[str, int] = {}
         for line in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
             key, _, value = line.partition(":")
             if key in {"MemTotal", "MemAvailable"}:
                 values[key] = int(value.split()[0]) * 1024
         total, available = values["MemTotal"], values["MemAvailable"]
-        return f"{total / 1024**3:.1f} GiB total · {available / 1024**3:.1f} GiB available"
+        return f"{total / 1024**3:.1f} GiB totali · {available / 1024**3:.1f} GiB disponibili"
     except (OSError, KeyError, ValueError, IndexError):
-        return "Memory information unavailable"
+        return "Informazioni sulla memoria non disponibili"
 
 
 def storage_info() -> str:
     try:
         usage = shutil.disk_usage("/")
-        return f"{usage.free / 1024**3:.1f} GiB free of {usage.total / 1024**3:.1f} GiB on /"
+        return f"{usage.free / 1024**3:.1f} GiB liberi su {usage.total / 1024**3:.1f} GiB"
     except OSError:
-        return "Storage information unavailable"
+        return "Informazioni sul disco non disponibili"
 
 
 def os_name() -> str:
@@ -55,141 +57,362 @@ def os_name() -> str:
                 return line.partition("=")[2].strip().strip('"')
     except OSError:
         pass
-    return "Unknown Linux"
+    return "Linux"
 
 
-def report(page: str) -> str:
-    if page == "optimizer":
-        try:
-            load = ", ".join(f"{n:.2f}" for n in os.getloadavg())
-        except (AttributeError, OSError):
-            load = "Unavailable"
-        return "\n".join([
-            "READY OS · OPTIMIZER",
-            "",
-            f"Load average (1 / 5 / 15 min): {load}",
-            f"Memory: {memory_info()}",
-            f"Root filesystem: {storage_info()}",
-            "",
-            "SAFE RECOMMENDATIONS",
-            "• If memory pressure persists, close unused applications before changing system services.",
-            "• Keep enough free storage for package downloads and system updates.",
-            "• Review failed units individually; do not disable services just to reduce process count.",
-            "",
-            "Read-only preview: no settings, services, processes or files were changed.",
-        ])
-    if page == "system":
-        return "\n".join([
-            "READY OS · HARDWARE & DIAGNOSTICS",
-            "",
-            f"Operating system: {os_name()}",
+def system_report() -> str:
+    return "\n".join(
+        [
+            f"Sistema operativo: {os_name()}",
             f"Kernel: {platform.release()}",
-            f"Architecture: {platform.machine()}",
-            f"Processor: {platform.processor() or 'Not reported'}",
-            f"Memory: {memory_info()}",
-            f"Root filesystem: {storage_info()}",
+            f"Architettura: {platform.machine()}",
+            f"Processore: {platform.processor() or 'Non rilevato'}",
+            f"Memoria: {memory_info()}",
+            f"Spazio su /: {storage_info()}",
             "",
-            "FAILED SYSTEM UNITS",
+            "UNITÀ SYSTEMD IN ERRORE",
             query(["systemctl", "--failed", "--no-legend"]),
-        ])
-    return "\n".join([
-        "Welcome to Ready OS",
-        "",
-        "An Arch Linux-based desktop project focused on choice, clarity and sensible defaults.",
-        "",
-        "This preview provides:",
-        "• A system and hardware overview",
-        "• Read-only optimization recommendations",
-        "• KDE Plasma as the current default desktop",
-        "• XFCE as the Oh My PC desktop option",
-        "",
-        "This is experimental live media, not an installer.",
-    ])
+        ]
+    )
 
 
-class Window(Gtk.ApplicationWindow):
-    def __init__(self, app: Gtk.Application, page: str) -> None:
-        super().__init__(application=app, title="Ready OS")
-        self.set_default_size(720, 520)
-        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        root.set_margin_top(20)
-        root.set_margin_bottom(20)
-        root.set_margin_start(22)
-        root.set_margin_end(22)
+def optimizer_report() -> str:
+    try:
+        load = ", ".join(f"{value:.2f}" for value in os.getloadavg())
+    except (AttributeError, OSError):
+        load = "Non disponibile"
+    return "\n".join(
+        [
+            "CONTROLLO DEL SISTEMA",
+            "",
+            f"Carico medio (1 / 5 / 15 min): {load}",
+            f"Memoria: {memory_info()}",
+            f"Archiviazione: {storage_info()}",
+            "",
+            "SUGGERIMENTI",
+            "• Se la memoria è sotto pressione, chiudi prima le applicazioni che non stai usando.",
+            "• Mantieni spazio libero per scaricare e installare gli aggiornamenti.",
+            "• Analizza le unità in errore una per volta: non disabilitare servizi essenziali.",
+            "",
+            "Questa versione è in sola lettura: non modifica servizi, processi o file.",
+        ]
+    )
+
+
+class ReadyOSWindow(Gtk.ApplicationWindow):
+    def __init__(self, app: Gtk.Application, page: str = "welcome") -> None:
+        super().__init__(application=app, title="Ready OS — Live Preview")
+        self.set_default_size(900, 680)
+        self.set_size_request(620, 480)
+
+        header = Gtk.HeaderBar()
+        header.set_show_title_buttons(True)
+        self.set_titlebar(header)
+
+        brand = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        mark = Gtk.Label(label="R")
+        mark.add_css_class("brand-mark")
+        brand.append(mark)
+        brand_name = Gtk.Label(label="Ready OS")
+        brand_name.add_css_class("brand-name")
+        brand.append(brand_name)
+        header.set_title_widget(brand)
+
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        root.add_css_class("ready-window")
         self.set_child(root)
 
-        header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        root.append(header)
-        mark = Gtk.Label(label="R")
-        mark.add_css_class("ready-mark")
-        header.append(mark)
-        heading = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        header.append(heading)
-        title = Gtk.Label(label="Ready OS")
-        title.add_css_class("title-1")
+        nav_shell = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        nav_shell.set_margin_start(22)
+        nav_shell.set_margin_end(22)
+        nav_shell.set_margin_top(14)
+        nav_shell.set_margin_bottom(10)
+        root.append(nav_shell)
+
+        self.stack = Gtk.Stack()
+        self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        self.stack.set_transition_duration(180)
+        self.stack.set_vexpand(True)
+        root.append(self.stack)
+
+        switcher = Gtk.StackSwitcher()
+        switcher.set_stack(self.stack)
+        switcher.add_css_class("ready-switcher")
+        nav_shell.append(switcher)
+
+        self.status = Gtk.Label(label="Preview sperimentale · nessuna installazione")
+        self.status.add_css_class("status-line")
+        self.status.set_margin_start(22)
+        self.status.set_margin_end(22)
+        self.status.set_margin_top(8)
+        self.status.set_margin_bottom(12)
+        self.status.set_halign(Gtk.Align.START)
+        root.append(self.status)
+
+        self.stack.add_titled(self._welcome_page(), "welcome", "Panoramica")
+        self.stack.add_titled(self._report_page("Sistema e hardware", system_report()), "system", "Hardware")
+        self.stack.add_titled(self._report_page("Ready OS Optimizer", optimizer_report()), "optimizer", "Ottimizzazione")
+        self.stack.set_visible_child_name(page if page in {"welcome", "system", "optimizer"} else "welcome")
+
+        self._apply_css()
+
+    def _welcome_page(self) -> Gtk.Widget:
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+
+        page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        page.set_margin_start(22)
+        page.set_margin_end(22)
+        page.set_margin_top(18)
+        page.set_margin_bottom(22)
+        scroll.set_child(page)
+
+        hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        hero.add_css_class("hero-card")
+        hero.set_margin_bottom(2)
+        page.append(hero)
+
+        eyebrow = Gtk.Label(label="ARCH LINUX · LIVE PREVIEW")
+        eyebrow.add_css_class("eyebrow")
+        eyebrow.set_halign(Gtk.Align.START)
+        hero.append(eyebrow)
+
+        title = Gtk.Label(label="Benvenuto in Ready OS.")
+        title.add_css_class("hero-title")
         title.set_halign(Gtk.Align.START)
-        heading.append(title)
-        subtitle = Gtk.Label(label="SYSTEM TOOLS · PREVIEW")
-        subtitle.add_css_class("dim-label")
-        subtitle.set_halign(Gtk.Align.START)
-        heading.append(subtitle)
+        title.set_wrap(True)
+        hero.append(title)
 
-        navigation = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        root.append(navigation)
-        self.view = Gtk.TextView()
-        self.view.set_editable(False)
-        self.view.set_cursor_visible(False)
-        self.view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
-        self.view.add_css_class("ready-report")
-        scroller = Gtk.ScrolledWindow()
-        scroller.set_vexpand(True)
-        scroller.set_child(self.view)
-        root.append(scroller)
+        lead = Gtk.Label(
+            label="Una prima anteprima del nostro desktop: pulito, personalizzabile e costruito con componenti Linux affidabili."
+        )
+        lead.add_css_class("hero-copy")
+        lead.set_halign(Gtk.Align.START)
+        lead.set_wrap(True)
+        lead.set_xalign(0)
+        hero.append(lead)
 
-        for key, label in (("welcome", "Welcome"), ("system", "Hardware"), ("optimizer", "Optimizer")):
-            button = Gtk.Button(label=label)
-            button.connect("clicked", self.navigate, key)
-            if key == page:
-                button.add_css_class("suggested-action")
-            navigation.append(button)
-        self.navigate(None, page)
-        self.apply_css()
+        badge = Gtk.Label(label="●  SESSIONE LIVE · KDE PLASMA")
+        badge.add_css_class("live-pill")
+        badge.set_halign(Gtk.Align.START)
+        hero.append(badge)
 
-    def navigate(self, _button: Gtk.Button | None, page: str) -> None:
-        self.view.get_buffer().set_text(report(page))
+        section_title = Gtk.Label(label="Comincia da qui")
+        section_title.add_css_class("section-title")
+        section_title.set_halign(Gtk.Align.START)
+        page.append(section_title)
+
+        actions = Gtk.Grid()
+        actions.set_column_spacing(10)
+        actions.set_row_spacing(10)
+        page.append(actions)
+        self._add_action(actions, "folder", "Apri Dolphin", "File e cartelle", "dolphin", 0, 0)
+        self._add_action(actions, "utilities-terminal", "Apri Konsole", "Terminale", "konsole", 1, 0)
+        self._add_action(actions, "preferences-system", "Impostazioni", "Configura il desktop", "systemsettings", 2, 0)
+
+        section_title2 = Gtk.Label(label="Dentro questa preview")
+        section_title2.add_css_class("section-title")
+        section_title2.set_halign(Gtk.Align.START)
+        page.append(section_title2)
+
+        cards = Gtk.Grid()
+        cards.set_column_spacing(10)
+        cards.set_row_spacing(10)
+        page.append(cards)
+        self._info_card(cards, "Arch Linux", "La base del sistema", "Pacman e i pacchetti ufficiali Arch restano il fondamento.", 0, 0)
+        self._info_card(cards, "Plasma e XFCE", "Due esperienze desktop", "KDE è il profilo principale; XFCE è in preparazione per Oh My PC.", 1, 0)
+        self._info_card(cards, "Strumenti Ready OS", "Il nostro livello in più", "Benvenuto, diagnostica e controlli iniziali sviluppati per il progetto.", 2, 0)
+
+        note = Gtk.Label(
+            label="Questa è una live preview sperimentale, non un programma di installazione. Le funzioni e i profili sono ancora in fase di verifica."
+        )
+        note.add_css_class("notice-copy")
+        note.set_wrap(True)
+        note.set_xalign(0)
+        page.append(note)
+        return scroll
+
+    def _add_action(
+        self,
+        grid: Gtk.Grid,
+        icon: str,
+        title: str,
+        detail: str,
+        command: str,
+        column: int,
+        row: int,
+    ) -> None:
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        card.add_css_class("action-card")
+        image = Gtk.Image.new_from_icon_name(icon)
+        image.set_pixel_size(26)
+        image.set_halign(Gtk.Align.START)
+        card.append(image)
+
+        button = Gtk.Button(label=title)
+        button.add_css_class("action-button")
+        button.set_halign(Gtk.Align.FILL)
+        button.connect("clicked", self._launch_app, command)
+        card.append(button)
+
+        description = Gtk.Label(label=detail)
+        description.add_css_class("card-copy")
+        description.set_halign(Gtk.Align.START)
+        card.append(description)
+
+        grid.attach(card, column, row, 1, 1)
+
+    def _info_card(
+        self,
+        grid: Gtk.Grid,
+        eyebrow: str,
+        title: str,
+        copy: str,
+        column: int,
+        row: int,
+    ) -> None:
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=7)
+        card.add_css_class("info-card")
+        top = Gtk.Label(label=eyebrow.upper())
+        top.add_css_class("eyebrow-small")
+        top.set_halign(Gtk.Align.START)
+        card.append(top)
+        heading = Gtk.Label(label=title)
+        heading.add_css_class("card-title")
+        heading.set_halign(Gtk.Align.START)
+        heading.set_wrap(True)
+        card.append(heading)
+        body = Gtk.Label(label=copy)
+        body.add_css_class("card-copy")
+        body.set_halign(Gtk.Align.START)
+        body.set_xalign(0)
+        body.set_wrap(True)
+        card.append(body)
+        grid.attach(card, column, row, 1, 1)
+
+    def _report_page(self, heading: str, report: str) -> Gtk.Widget:
+        page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        page.set_margin_start(22)
+        page.set_margin_end(22)
+        page.set_margin_top(18)
+        page.set_margin_bottom(18)
+
+        title = Gtk.Label(label=heading)
+        title.add_css_class("section-title")
+        title.set_halign(Gtk.Align.START)
+        page.append(title)
+
+        frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        frame.add_css_class("report-card")
+        frame.set_vexpand(True)
+        page.append(frame)
+
+        text = Gtk.TextView()
+        text.set_editable(False)
+        text.set_cursor_visible(False)
+        text.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
+        text.add_css_class("report-view")
+        text.get_buffer().set_text(report)
+        frame.append(text)
+        return page
+
+    def _launch_app(self, _button: Gtk.Button, command: str) -> None:
+        executable = shutil.which(command)
+        if executable is None:
+            self.status.set_text(f"{command}: applicazione non disponibile in questa sessione.")
+            return
+        try:
+            subprocess.Popen(
+                [executable],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                close_fds=True,
+                start_new_session=True,
+            )
+            self.status.set_text(f"{command}: avvio richiesto.")
+        except OSError as error:
+            self.status.set_text(f"Avvio non riuscito: {error.strerror or 'errore sconosciuto'}.")
 
     @staticmethod
-    def apply_css() -> None:
-        provider = Gtk.CssProvider()
-        provider.load_from_data(b"""
-            window { background: #101820; color: #edf5f5; }
-            .ready-mark {
-                background: #183c3b; color: #78e2d0; border-radius: 12px;
-                padding: 8px 14px; font-size: 22px; font-weight: 800;
+    def _apply_css() -> None:
+        css = Gtk.CssProvider()
+        css.load_from_data(
+            b"""
+            window, .ready-window { background: #0d191f; color: #e8f4f0; }
+            headerbar { background: #102129; border: 0; box-shadow: none; }
+            .brand-mark {
+                background: #1b3d3b; color: #8be0cf;
+                border-radius: 15px; padding: 6px 12px;
+                font-size: 19px; font-weight: 800;
             }
-            .title-1 { color: #edf5f5; font-size: 23px; font-weight: 700; }
-            .ready-report { background: #17232c; color: #e5eeee; padding: 18px; }
-        """)
+            .brand-name { color: #edf7f3; font-size: 16px; font-weight: 700; }
+            .ready-switcher button {
+                border-radius: 13px; padding: 8px 14px;
+                background: #14262d; color: #bfd2cc;
+            }
+            .ready-switcher button:checked {
+                background: #214f49; color: #effbf6;
+            }
+            .hero-card {
+                background: linear-gradient(135deg, #19363a, #12252d);
+                border: 1px solid #335c57; border-radius: 26px; padding: 28px;
+            }
+            .hero-title { color: #f0f7f3; font-size: 34px; font-weight: 700; }
+            .hero-copy { color: #c3d9d0; font-size: 15px; }
+            .eyebrow, .eyebrow-small {
+                color: #7ed7c5; font-size: 11px; font-weight: 800;
+                letter-spacing: 1.3px;
+            }
+            .eyebrow-small { color: #8ab9ac; font-size: 10px; }
+            .live-pill {
+                background: #1b4a43; color: #cbf4e8;
+                border-radius: 999px; padding: 8px 13px;
+                font-size: 11px; font-weight: 800;
+            }
+            .section-title { color: #edf6f1; font-size: 19px; font-weight: 700; }
+            .action-card, .info-card, .report-card {
+                background: #14252c; border: 1px solid #29444a;
+                border-radius: 20px; padding: 17px;
+            }
+            .action-card { min-width: 150px; }
+            .action-button {
+                background: #1d4943; color: #e9f8f2;
+                border-radius: 13px; padding: 9px 12px; font-weight: 700;
+            }
+            .action-button:hover { background: #286258; }
+            .card-title { color: #eff6f2; font-size: 15px; font-weight: 700; }
+            .card-copy, .notice-copy, .status-line {
+                color: #a9c1b9; font-size: 12px;
+            }
+            .status-line { color: #84beaf; }
+            .report-view {
+                background: transparent; color: #d9e8e2;
+                padding: 20px; font-family: monospace; font-size: 13px;
+            }
+            """
+        )
         display = Gdk.Display.get_default()
         if display is not None:
             Gtk.StyleContext.add_provider_for_display(
-                display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+                display, css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
             )
 
 
-class ReadyOSApp(Gtk.Application):
+class ReadyOSApplication(Gtk.Application):
     def __init__(self, page: str) -> None:
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
         self.page = page
 
     def do_activate(self) -> None:
-        Window(self, self.page).present()
+        window = ReadyOSWindow(self, self.page)
+        window.present()
 
 
 def main(page: str = "welcome") -> int:
     if page not in {"welcome", "system", "optimizer"}:
         page = "welcome"
-    return ReadyOSApp(page).run([])
+    return ReadyOSApplication(page).run([])
 
 
 if __name__ == "__main__":
