@@ -146,6 +146,8 @@ def main() -> None:
     panel_svg = plasma_theme / "widgets/panel-background.svg"
     parse_svg(panel_svg)
     parse_svg(plasma_theme / "widgets/tooltip.svg")
+    solid_panel_svg = plasma_theme / "solid/widgets/panel-background.svg"
+    parse_svg(solid_panel_svg)
     panel_ids = {element.get("id") for element in ET.parse(panel_svg).getroot().iter()}
     required_panel_ids = {
         "topleft", "top", "topright", "left", "center",
@@ -153,6 +155,9 @@ def main() -> None:
     }
     if not required_panel_ids <= panel_ids:
         fail(f"Plasma panel SVG is missing slices: {sorted(required_panel_ids - panel_ids)}")
+    solid_panel_ids = {element.get("id") for element in ET.parse(solid_panel_svg).getroot().iter()}
+    if not required_panel_ids <= solid_panel_ids:
+        fail(f"Solid Plasma panel SVG is missing slices: {sorted(required_panel_ids - solid_panel_ids)}")
 
     color_scheme = ROOT / "branding/colors/ReadyOS.colors"
     if not color_scheme.is_file():
