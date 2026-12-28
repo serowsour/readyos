@@ -67,14 +67,15 @@ try {
 
     topBar.addWidget("org.kde.plasma.kickoff");
     topBar.addWidget("org.kde.plasma.panelspacer");
-    const tray = topBar.addWidget("org.kde.plasma.systemtray");
-    configureReadySystemTray(tray);
     const clock = topBar.addWidget("org.kde.plasma.digitalclock");
     clock.currentConfigGroup = ["Appearance"];
     clock.writeConfig("showDate", false);
     clock.writeConfig("showSeconds", false);
     clock.writeConfig("fontWeight", 500);
     clock.reloadConfig();
+    topBar.addWidget("org.kde.plasma.panelspacer");
+    const tray = topBar.addWidget("org.kde.plasma.systemtray");
+    configureReadySystemTray(tray);
 
     // Bottom task dock is a separate floating panel; its task applet shows
     // application icons only, so no task titles can collide with window content.
