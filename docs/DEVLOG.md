@@ -626,3 +626,65 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 - Read the current `docs/DEVLOG.md` and `docs/READY_APPS.md` before recording this clarification.
 - No code, package, ISO, UI, CI or VM tests were run because this is a documentation-only decision record.
 - Re-read the updated development log after the GitHub commit and confirm the new entry is present.
+
+## 2026-12-28 — Phase 6 planned: Ready OS desktop refinement, boot identity, updates and application foundation
+
+**Work type:** Plasma 6 visual system, original branding and icon completion, boot splash, control-centre design, safe update notification architecture, Rust application workspace and installer planning  
+**Status:** Planned; implementation not started
+
+### Owner requirements captured from the latest review
+
+- Keep KDE Plasma 6 as the flagship desktop and preserve the existing Arch Linux foundation and upstream credits.
+- Refine the interface using the supplied Plasma desktop reference as visual direction only. Create original Ready OS geometry and artwork; do not copy the screenshot, third-party logos, icon shapes or trade dress.
+- Replace the oversized standalone desktop clock with a compact panel clock. It must not be enclosed in a separate heavy card.
+- Use two genuinely separated, floating panels: a compact top information/status panel and an independent bottom application dock/taskbar. Avoid window-title labels crowding or overlapping the taskbar.
+- Use opaque, rounded, layered gel surfaces with restrained highlight, edge and shadow. Do not equate gel with generic blur/transparency. Make panel, launcher, system tray and quick-settings surfaces share the same tokens and corner language.
+- Create one Ready OS quick-settings entry point for brightness, volume, Wi-Fi, Bluetooth, display selection and related controls. Delegate device control to NetworkManager, BlueZ, PipeWire/WirePlumber, KScreen and supported kernel interfaces; do not replace drivers or bypass polkit.
+- Create an original Ready OS brand mark and wordmark. The boot splash should place Ready OS branding above a loading indicator and include a small truthful “Based on Arch Linux” credit below it. Preserve an escape path to verbose boot diagnostics.
+- The owner explicitly selects GRUB for the installed-system bootloader. Treat the live ISO boot menu and installed-system bootloader as separate implementations; inspect both and test actual boot paths rather than claiming the ISO menu proves the installed bootloader.
+- Build a small startup update checker that runs in the user session, not a heavyweight privileged daemon. It must use safe read-only update discovery, show a desktop notification when updates exist, and keep a Ready OS update indicator in the top panel after the notification is dismissed. No update may be installed without user confirmation.
+- Keep package operations on pacman/libalpm and enforce complete system upgrades. Do not use partial upgrades, auto-install packages, or store/pipe user passwords.
+- Implement the Ready OS-owned applications listed in docs/READY_APPS.md as a staged Rust/GTK 4 application family. Prioritise functional, testable foundations (Settings, Calc, Gallery, Capture, Notes, Clock and Recorder); continue with Touch, Input Recovery, Layout Studio, Credits, Help, Chess and Cards. Infinite Stories remains a clearly marked coming-soon item until original content exists.
+- Keep Dolphin, Konsole and VLC as chosen upstream defaults/fallbacks while first-party alternatives are built and tested. Do not remove a working upstream application before its Ready OS replacement reaches feature parity.
+- Complete and validate the first-party icon family for application, action, status, device and place contexts, including battery levels/charging/low state, Wi-Fi, Bluetooth, volume, microphone, brightness, display/output, notifications, updates, power and app shortcuts.
+- Continue installer work as a distinct release gate. The existing Python storage planner is read-only planning code, not an installer. A supported installer requires a reviewed UI/bridge, a pinned and validated Archinstall API, explicit target-device review, GRUB integration, encryption and account handling, and destructive-path testing in disposable UEFI/BIOS VMs only.
+
+### Implementation sequence and boundaries
+
+1. Reconcile this request with READY_OS_MASTER_PLAN.md, docs/READY_APPS.md, docs/ARCHITECTURE.md, the current icon theme, Plasma layout and Plymouth package recipe.
+2. Add original brand SVGs and update the Plymouth theme to use those assets; validate the source and package staging.
+3. Rebuild the Plasma panel background as an opaque gel nine-slice theme, define floating-panel margins/shadow hints, simplify the clock and separate the top bar from the bottom task dock.
+4. Add a desktop adapter and control-centre entry point while preserving native Plasma applets as the hardware control authorities. Any control not implemented and runtime-tested must open the relevant upstream settings module and be labelled honestly.
+5. Implement safe update discovery with a user-session systemd service/timer and persistent StatusNotifierItem indicator. Use checkupdates/a separate sync database for discovery; package transactions remain a separate explicitly confirmed action.
+6. Establish reusable Rust application structure and create/test small first-party applications in dependency order. Keep the existing Ready Settings prototype until its replacement has parity.
+7. Bring the installer plan and UI forward only after validating the exact Archinstall 4.x config contract, and retain the fail-closed storage planner until independent review.
+8. Add automated source, SVG/XML, QML, shell, JSON and Rust checks; rebuild the ISO only after profile validation, then request owner VM verification.
+
+### Mandatory acceptance tests
+
+- Every SVG parses as XML, all index.theme names resolve, and all icons remain distinguishable at panel sizes and in high-contrast mode.
+- Plymouth source/package includes the original mark and wordmark, displays the Ready OS name above its indicator and a truthful Arch credit below; verbose fallback remains possible.
+- Plasma's floating panel background uses the documented nine-slice IDs and floating margins. The two panels have a real gap from screen edges; the clock is compact; taskbar text does not overlap.
+- Test the theme and layout on at least one current Plasma 6 VM at multiple resolutions and fractional scaling; visually inspect screenshots before marking the UX complete.
+- Each quick-setting control either reports real device state and changes it through the supported API or opens the corresponding native settings page. No fake toggles or optimistic success states.
+- The update checker handles no-network, metered/unknown network, no updates, many updates, notification dismissal, repeated checks and service restarts. It never writes the pacman sync database directly and never performs a package transaction during discovery.
+- The tray indicator remains visible while updates are pending and offers an explicit route to review/update; it clears only after a fresh successful check reports no updates or after an acknowledged successful update.
+- Each Rust application has focused unit tests, accessible labels, keyboard navigation, reduced-motion support, safe file handling and no unnecessary root privileges.
+- Installer tests compare the planned and resulting partition tables in disposable virtual disks; existing ESPs are reused without formatting by default; Windows/data partitions remain unchanged; unsupported layouts fail closed.
+- GRUB is verified by booting the installed VM in UEFI and legacy BIOS modes where supported, with rescue/rollback and Secure Boot status documented. Do not infer this from a live ISO menu.
+- No new ISO, installed-system image, update repository or application is called release-ready before its own build and runtime tests pass.
+
+### Current baseline and limitations
+
+- The active branch is phase5-installer-recovery; PR #1 remains a draft/unmerged.
+- The latest confirmed ISO is the earlier Preview 0.1 artifact. Preview 0.2 previously failed in the mkinitcpio hook integration; no new ISO build or VM validation is claimed for this phase.
+- The repository already contains 102 SVG files across the ReadyOS icon theme contexts, a Plasma theme/layout/clock, a Plymouth script theme, a Python GTK live-preview prototype, an early Rust Ready Settings shell, and a read-only Python installer storage planner with unit-test source.
+- The other first-party apps do not yet have complete functional application implementations. Existing SVGs are artwork, not proof that their apps exist.
+- There is no signed Ready OS package repository or production update transaction path. The user-session update checker planned here is discovery/notification only until signing, publication and safe transaction flows exist.
+- No change is made to other repository visibility or source licensing in this phase.
+
+### Planned validation
+
+- Inspect the exact existing Plasma SVG/QML assets, Archiso build configuration, boot arguments, icon PKGBUILD, Rust CI and installer planner before implementation.
+- Use official KDE Plasma 6 theme and applet APIs, Arch bootloader/Archinstall documentation, GTK Rust bindings and pacman-contrib documentation as technical references.
+- Record exact source commits, CI run IDs, commands and VM test results after implementation. Re-read this DEVLOG after recording actual results.
