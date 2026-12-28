@@ -39,3 +39,9 @@ Services must be classified by dependency and feature. Performance claims must b
 **Status:** Accepted
 
 The first bootable prototype will target Normal/KDE with a minimal Regular GUI preset. Other combinations are added after the base image is reproducible and tested.
+
+
+## ADR-008: Adopt a FOSS-first release policy
+**Status:** Accepted
+
+The default Ready OS image and official Ready OS package repository will contain only software and assets whose exact versions, licenses, provenance and redistribution conditions have been reviewed. Copyleft licenses are allowed when their obligations are met; proprietary applications and assets are not part of the FOSS default. Firmware or other non-free hardware-compatibility exceptions, if ever offered, must be separately identified and opt-in. The repository-wide Ready OS code license remains a separate decision. See `docs/LICENSING_POLICY.md`.
