@@ -40,6 +40,13 @@ required_packages=(
   systemsettings
   plasma-systemmonitor
   glib2
+  gtk4
+  python
+  python-gobject
+  xfce4-session
+  xfce4-panel
+  xfdesktop
+  xfwm4
 )
 for package in "${required_packages[@]}"; do
   grep -Fxq -- "$package" "$PACKAGE_LIST" || fail "Required beta package is missing: $package"
@@ -56,6 +63,13 @@ required_files=(
   "$OVERLAY/usr/share/readyos/welcome.html"
   "$OVERLAY/usr/share/readyos/beta-info.txt"
   "$OVERLAY/usr/share/applications/readyos-welcome.desktop"
+  "$OVERLAY/usr/share/applications/readyos-hardware.desktop"
+  "$OVERLAY/usr/share/applications/readyos-optimizer.desktop"
+  "$OVERLAY/usr/lib/readyos/readyos_center.py"
+  "$OVERLAY/usr/bin/readyos-welcome"
+  "$OVERLAY/usr/bin/readyos-hardware"
+  "$OVERLAY/usr/bin/readyos-optimizer"
+  "$ROOT_DIR/apps/readyos-center/readyos_center.py"
   "$ROOT_DIR/branding/plasma/ReadyOS-Regular/metadata.json"
   "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"
 )
