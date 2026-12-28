@@ -76,7 +76,7 @@ impl Tray for UpdateTray {
 
         if self.pending_count > 0 {
             let review = StandardItem {
-                label: format!("Review and install {} updates…", self.pending_count).into(),
+                label: format!("Review and install {} updates…", self.pending_count),
                 icon_name: "system-software-update".into(),
                 activate: Box::new(|this: &mut Self, _| {
                     let _ = this.action_tx.send(TrayAction::ReviewAndInstall);
