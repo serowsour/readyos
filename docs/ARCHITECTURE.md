@@ -77,7 +77,7 @@ Destructive disk operations must show the target disk and planned changes clearl
 
 ## 3. Desktop and visual architecture
 
-Create a shared design system for typography, spacing, colors, iconography, sounds and motion. Implement desktop-specific integration layers for Openbox, XFCE and KDE Plasma.
+Create a shared design system for typography, spacing, colors, iconography, sounds and motion. The current implementation cycle supports KDE Plasma only. Openbox and XFCE remain long-term deferred profile ideas; GNOME and LXQt are proposals.
 
 Do not attempt to control all desktop environments through one brittle universal script. Prefer:
 - declarative profile configuration;
@@ -186,7 +186,7 @@ The first prototype now targets a live desktop preview assembled from the instal
 - an original ReadyOS icon theme;
 - a reproducible profile-overlay build script and CI workflow.
 
-The first Archiso live image was built successfully in GitHub Actions (run 18), and the project owner subsequently reported a first VM start. The current source tree adds a native GTK Live Preview app, an expanded SVG icon family, three wallpapers, a Plasma 6 clock widget and theme, and a Plymouth splash integration. XFCE and Openbox are deferred and are not included in the current preview. GitHub Actions run 156 successfully built and uploaded Preview 0.2; its boot and graphical behavior still require disposable-VM validation.
+The first Archiso live image was built successfully in GitHub Actions (run 18), and the project owner subsequently reported a first VM start. GitHub Actions Live Beta Build run 200 successfully built and uploaded Preview 0.2 from source commit `a336d4493649f5053cb071726871e6cdc02abbd7`; artifact ID `18088264945`, SHA-256 `dc7e7ba73b366d4213ffede8e8cc75b490762aca921cd2600cfb7110ea6b9577`. A later main-branch change (`79bc09f4b9b8d03461eef044a786ef5e74bd5464`) made the desktop clock compact/background-free and refined the top/dock panels; that later source has not yet been rebuilt into a new ISO. No current-source VM boot or graphical runtime test is recorded. XFCE and Openbox are deferred and are not included in the current preview.
 
 The upstream baseline's remote-access, cloud-init and systemd-networkd/resolved startup presets are removed by the Ready OS build script before enabling NetworkManager. The temporary passwordless live account is not an installed-user template. Do not copy it to a future installed system.
 
@@ -207,7 +207,9 @@ The on-screen keyboard should initially reuse the supported Plasma keyboard pack
 
 ## 12. Desktop adapters
 
-The current profile targets remain Openbox, XFCE and KDE Plasma. GNOME is proposed as an additional touch-oriented desktop and LXQt as an additional lightweight desktop. They are proposals only; each requires its own settings/session adapter, startup, panel, network, Bluetooth, audio, input, accessibility and theming validation.
+**Current target:** KDE Plasma / Normal only.
+
+Openbox / Potato and XFCE / Oh My PC remain long-term profile ideas but are deferred and excluded from the current preview and implementation cycle. GNOME is proposed as an additional touch-oriented desktop and LXQt as an additional lightweight desktop. They are proposals only; each requires its own settings/session adapter, startup, panel, network, Bluetooth, audio, input, accessibility and theming validation.
 
 ## 13. Application trust and installation
 
