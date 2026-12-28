@@ -1,6 +1,16 @@
 name: Ready OS Live Beta Build
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'iso/**'
+      - 'scripts/build-iso.sh'
+      - 'scripts/check-profile.sh'
+      - 'scripts/validate-catalog.py'
+      - 'profiles/catalog.json'
+      - 'branding/icons/ReadyOS/**'
+      - '.github/workflows/build-beta.yml'
   workflow_dispatch:
 
 permissions:
@@ -25,7 +35,7 @@ jobs:
               bash scripts/check-profile.sh
               python3 scripts/validate-catalog.py
               mapfile -t readyos_packages < <(grep -Ev "^[[:space:]]*(#|$)" iso/packages.x86_64)
-              pacman -Sp --print -- "${readyos_packages[@]}" >/dev/null
+              pacman -Sp -- "${readyos_packages[@]}" >/dev/null
               desktop-file-validate iso/airootfs/usr/share/applications/*.desktop iso/airootfs/etc/skel/.config/autostart/*.desktop
               shellcheck scripts/*.sh iso/airootfs/usr/local/lib/readyos/prepare-live-user
               bash scripts/build-iso.sh
