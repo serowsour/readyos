@@ -23,7 +23,7 @@ Candidate implementation stack:
 - D-Bus/portals and narrow system interfaces for integration; do not run the graphical application as root.
 - polkit for operations that genuinely need elevated privileges.
 
-The GTK 4 Rust bindings are documented as safe Rust bindings. GTK's `GestureClick` reports both pointer clicks and touch presses/releases, so touch feedback can be implemented in the same widget system rather than by adding a second input stack. The actual UI must be tested under Plasma Wayland, X11 where supported, XFCE and touch hardware before it is considered complete.
+The GTK 4 Rust bindings are documented as safe Rust bindings. GTK's `GestureClick` reports both pointer clicks and touch presses/releases, so touch feedback can be implemented in the same widget system rather than by adding a second input stack. For the current product cycle, test the actual UI under KDE Plasma Wayland and X11 where supported. XFCE and Openbox adapters are deferred; add their runtime validation only when those desktop targets are reactivated. Touch hardware remains a separate required test target.
 
 The Ready OS applications should look coherent with KDE Breeze without impersonating KDE applications. Use a shared palette and component language, not an incompatible custom widget toolkit in every app. Reduced-motion and high-contrast settings must be respected.
 
@@ -75,16 +75,16 @@ The indicator is a notification and user-awareness layer, not a guarantee agains
 
 Ready Settings owns Ready OS preferences only. It must not pretend to replace KDE's own settings modules. On KDE it should deep-link to System Settings for display, input devices, network, Bluetooth, audio, users and other upstream-managed controls.
 
-The existing three desktop targets remain:
-- Potato: Openbox with lightweight panel/launcher and session tools.
-- Oh My PC: XFCE.
-- Normal: KDE Plasma.
+The long-term product plan retains three named desktop profiles:
+- **Normal:** KDE Plasma — the only desktop target included in the current preview and implementation cycle.
+- **Potato:** Openbox — deferred; not included in the current preview.
+- **Oh My PC:** XFCE — deferred; not included in the current preview.
 
-The owner also asked for two additional desktop options. Current proposal:
-- **GNOME** as the touch-oriented alternative, after testing its gestures, screen keyboard and accessibility.
-- **LXQt** as the lighter alternative, after confirming all Ready OS integrations have desktop adapters.
+The owner also asked for two additional desktop options:
+- **GNOME** as a possible touch-oriented alternative.
+- **LXQt** as a possible lightweight alternative.
 
-These are proposed additions, not yet implemented. Every desktop needs a separate adapter and validation matrix; do not reuse KDE layout scripts on another desktop.
+GNOME and LXQt remain proposals. Openbox and XFCE remain part of the long-term vision but are deliberately excluded from the current KDE-only preview. Every desktop needs its own adapter and validation matrix; do not reuse KDE layout scripts on another desktop.
 
 ## 7. App Center, application trust and payment/licensing labels
 
