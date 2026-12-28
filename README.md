@@ -2,14 +2,13 @@
 
 Ready OS is a desktop Linux project built on Arch. The aim is simple: a system that feels considered from the first boot, stays understandable, and lets people choose the tools and desktop that suit their computer.
 
-The project is being built in small, testable steps. This repository contains the live preview, original visual assets and the system tools we are developing around KDE Plasma and XFCE.
+The project is being built in small, testable steps. This repository contains the live preview, original visual assets and system tools for the KDE Plasma flagship desktop.
 
 ## The current live base
 
 - Arch Linux and the upstream Archiso live environment.
 - KDE Plasma as the main desktop, with Dolphin and Konsole kept close at hand.
 - NetworkManager and PipeWire for networking and audio.
-- XFCE session packages prepared for the **Oh My PC** profile; the XFCE session still needs its own VM test.
 - A temporary live account. This is not an installed user profile.
 
 ## The next visual preview, in source
