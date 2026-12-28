@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect id="topleft" x="0" y="0" width="14" height="14" rx="8" fill="#14272c"/>
-  <rect id="top" x="14" y="0" width="36" height="14" fill="#14272c"/>
-  <rect id="topright" x="50" y="0" width="14" height="14" rx="8" fill="#14272c"/>
-  <rect id="left" x="0" y="14" width="14" height="36" fill="#14272c"/>
-  <rect id="center" x="14" y="14" width="36" height="36" fill="#14272c"/>
-  <rect id="right" x="50" y="14" width="14" height="36" fill="#14272c"/>
-  <rect id="bottomleft" x="0" y="50" width="14" height="14" rx="8" fill="#14272c"/>
-  <rect id="bottom" x="14" y="50" width="36" height="14" fill="#14272c"/>
-  <rect id="bottomright" x="50" y="50" width="14" height="14" rx="8" fill="#14272c"/>
+  <rect id="topleft" x="0" y="0" width="14" height="14" rx="8" fill="#12170F"/>
+  <rect id="top" x="14" y="0" width="36" height="14" fill="#12170F"/>
+  <rect id="topright" x="50" y="0" width="14" height="14" rx="8" fill="#12170F"/>
+  <rect id="left" x="0" y="14" width="14" height="36" fill="#12170F"/>
+  <rect id="center" x="14" y="14" width="36" height="36" fill="#12170F"/>
+  <rect id="right" x="50" y="14" width="14" height="36" fill="#12170F"/>
+  <rect id="bottomleft" x="0" y="50" width="14" height="14" rx="8" fill="#12170F"/>
+  <rect id="bottom" x="14" y="50" width="36" height="14" fill="#12170F"/>
+  <rect id="bottomright" x="50" y="50" width="14" height="14" rx="8" fill="#12170F"/>
 </svg>
