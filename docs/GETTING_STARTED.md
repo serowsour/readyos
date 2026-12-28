@@ -37,7 +37,7 @@ The current image is experimental live media. It is not a Ready OS installer. Th
 
 ## What changed in the visual preview source
 
-The current source tree now includes a native GTK Live Preview application, the original Ready OS icon family, the first wallpaper set, a Plasma 6 desktop clock, a rounded panel theme and a Plymouth startup theme. These source changes are not part of an older ISO artifact. Wait until a new build has completed successfully before testing this list.
+Preview 0.2 was successfully built and uploaded by GitHub Actions run 156. It includes the native GTK Live Preview application, the original Ready OS icon family, wallpapers, a Plasma 6 desktop clock, a rounded panel theme and a Plymouth startup theme. The image still needs a disposable-VM boot test before these features can be considered runtime-verified.
 
 On the rebuilt image, check that the welcome window opens as an application (not in a browser), that the dock contains only icons, and that the clock appears above the screen center. During boot, the Plymouth splash should be escapable to verbose messages with Escape.
 
