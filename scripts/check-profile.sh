@@ -37,6 +37,13 @@ required_packages=(
   wireplumber
   dolphin
   konsole
+  spectacle
+  gwenview
+  vlc
+  kcalc
+  bluez
+  bluez-utils
+  bluedevil
   systemsettings
   plasma-systemmonitor
   glib2
