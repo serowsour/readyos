@@ -372,7 +372,7 @@ Default theme: dark.
 
 Ready OS must create an original identity rather than directly recreating Windows or macOS. General desktop conventions such as taskbars, docks, top bars and launchers can be used, but Ready OS must create its own:
 - logo and brand assets;
-- icon set (initial v0.1 includes 16 original SVG application icons; see branding/icons/ReadyOS/README.md; desktop integration is pending);
+- icon set (expanded original SVG family across applications, actions, status, devices and places; package recipe exists, visual runtime validation pending);
 - panel geometry and behavior;
 - typography and spacing;
 - colors and accent system;
@@ -493,6 +493,6 @@ A milestone is complete only when acceptance criteria and tests are documented.
 
 ## 17. Current implementation status
 
-The repository now contains an experimental Archiso KDE live-preview scaffold with an initial Plasma layout template for the Regular two-panel composition. The build script copies the installed upstream Archiso `baseline` profile, validates and resolves an explicit Ready OS package list against Arch repositories, removes the baseline cloud-init/SSH/systemd-networkd/resolved startup presets, adds a curated KDE/Wayland/NetworkManager/PipeWire desktop package set, overlays the ephemeral live account and Welcome page, installs the ReadyOS icon theme, and calls `mkarchiso`. A manual GitHub Actions Arch-container build workflow and a VM test checklist are present. The profile catalog includes Beginner, Regular, Producer, Gamer and Streamer modes plus Simple/Regular/Custom visual layout IDs. However, the ISO has not yet been built or boot-tested; no installable Ready OS installer, finished translucent/glass two-panel shell, production Update Center, signed Ready OS package repository, finished Gamer/Streamer controls, XFCE/Openbox desktop profiles or release-grade SBOM/legal audit has been completed. Do not call this an installable or validated beta until the build and test checklist pass.
+The repository contains an Archiso KDE live-preview scaffold and a successful first live ISO build (GitHub Actions run 18). The project owner has reported that the first image started in VirtualBox; the complete VM test checklist was not yet recorded as passed. The source now also contains GTK 4 native Live Preview, Hardware and read-only Optimizer pages; an expanded SVG icon theme and package recipe; three original SVG wallpapers; a Plasma 6 clock plasmoid, dark teal color scheme, rounded desktop theme and updated Regular layout using the Icons-Only Task Manager; XFCE session packages for Oh My PC; and a Plymouth startup theme with initramfs/boot-argument integration logic. The new visual source set has not yet passed a complete updated ISO build and VM test. Firefox has been removed. Brave is the intended browser but is not bundled yet because its Arch packaging route uses community AUR packaging; it is being kept separate as an optional non-free component until reviewed. There is still no Ready OS installer, Update Center, signed Ready OS repository, finished Gamer/Streamer integration, Openbox/Potato profile or release-grade SBOM/legal audit. Do not call the project installable or the new visual preview validated until the new build and test checklist pass.
 
 This remains an active working specification with provisional decisions.
