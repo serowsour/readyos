@@ -19,7 +19,6 @@ done < <(find "$ROOT_DIR/scripts" -maxdepth 1 -type f -name '*.sh' -print)
 
 bash -n "$OVERLAY/usr/local/lib/readyos/prepare-live-user" || fail "Live user setup script has invalid shell syntax."
 bash -n "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fail "Plasma layout applier has invalid shell syntax."
-bash -n "$OVERLAY/usr/local/lib/readyos/optimizer-scan" || fail "Ready OS health scanner has invalid shell syntax."
 
 duplicates="$(grep -Ev '^[[:space:]]*(#|$)' "$PACKAGE_LIST" | sort | uniq -d || true)"
 [[ -z "$duplicates" ]] || fail "Duplicate package entries found: $duplicates"
@@ -51,10 +50,10 @@ required_packages=(
   gtk4
   python
   python-gobject
-  xfce4-session
-  xfce4-panel
-  xfdesktop
-  xfwm4
+  pacman-contrib
+  libnotify
+  brightnessctl
+  kscreen
 )
 for package in "${required_packages[@]}"; do
   grep -Fxq -- "$package" "$PACKAGE_LIST" || fail "Required beta package is missing: $package"
@@ -66,8 +65,6 @@ required_files=(
   "$OVERLAY/etc/sudoers.d/10-readyos-live"
   "$OVERLAY/usr/local/lib/readyos/prepare-live-user"
   "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout"
-  "$OVERLAY/usr/local/lib/readyos/optimizer-scan"
-  "$OVERLAY/etc/skel/.config/autostart/readyos-optimizer-scan.desktop"
   "$OVERLAY/etc/skel/.config/autostart/readyos-regular-layout.desktop"
   "$OVERLAY/etc/skel/.config/kdeglobals"
   "$OVERLAY/usr/share/readyos/beta-info.txt"
@@ -113,7 +110,8 @@ grep -Fq 'X-KDE-autostart-after=panel' "$OVERLAY/etc/skel/.config/autostart/read
 grep -Fq 'gdbus call' "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fail "ReadyOS layout applier must use gdbus."
 grep -Fq 'org.kde.plasma.kickoff' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must include the KDE launcher."
 grep -Fq 'org.kde.plasma.icontasks' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS bottom dock must use the icons-only task manager."
-grep -Fq 'org.readyos.clock' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS desktop layout must include the large clock widget."
+grep -Fq 'org.kde.plasma.digitalclock' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top panel must include the compact native Plasma clock."
+grep -Fq 'org.kde.plasma.systemtray' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top panel must include the native System Tray."
 if grep -Eq '\\.(floating|opacity)[[:space:]]*=' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"; then
   fail "The Plasma scripting API does not expose these unsupported panel properties."
 fi
