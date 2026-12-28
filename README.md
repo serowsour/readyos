@@ -1,64 +1,78 @@
 # Ready OS
 
-Ready OS is a desktop Linux project built on Arch. The aim is simple: a system that feels considered from the first boot, stays understandable, and lets people choose the tools and desktop that suit their computer.
+Ready OS is an Arch Linux-based desktop distribution project. Its first supported desktop target is KDE Plasma 6. The aim is a straightforward system with a calm, carefully finished interface, dependable upstream tools and a small set of useful first-party applications.
 
-The project is being built in small, testable steps. This repository contains the live preview, original visual assets and the system tools we are developing around KDE Plasma and XFCE.
+The visual direction is based on the supplied Plasma reference: compact controls, dark graphite surfaces, restrained borders, clear folder and app symbols, a centered clock and a separate bottom dock. Ready OS artwork is original; upstream names, licenses and credits are retained.
 
-## The current live base
+## Current development scope
 
-- Arch Linux and the upstream Archiso live environment.
-- KDE Plasma as the main desktop, with Dolphin and Konsole kept close at hand.
-- NetworkManager and PipeWire for networking and audio.
-- XFCE session packages prepared for the **Oh My PC** profile; the XFCE session still needs its own VM test.
-- A temporary live account. This is not an installed user profile.
+- Arch Linux x86_64 and Archiso.
+- KDE Plasma 6 only for the current beta.
+- Dolphin, Konsole, Spectacle, Gwenview and VLC remain the dependable upstream desktop applications.
+- NetworkManager, BlueZ, PipeWire/WirePlumber and KScreen remain the owners of hardware control.
+- pacman/libalpm remains the package transaction engine.
+- GRUB is the intended installed-system bootloader; the ISO boot menu and installed bootloader are tested separately.
 
-## The next visual preview, in source
+XFCE/Oh My PC and Openbox/Potato are deferred. They are not included as selectable profiles in the current beta. Additional desktop environments will be considered only after the KDE installer, updates and application family are stable.
 
-- A native GTK 4 Ready OS Live Preview window. The live session is being changed so it no longer opens the HTML welcome page.
-- A larger original SVG icon family for applications, volume, battery, network, Bluetooth, power, devices and folders.
-- Three quiet desktop wallpapers, a dark teal color scheme, a large localized clock widget and a rounded Plasma theme.
-- A Plymouth startup animation, with the upstream Archiso bootloader configuration retained (GRUB for UEFI; the upstream BIOS path).
+## Project repositories
 
-These visual changes are in the source tree. They are **not yet verified in a rebuilt ISO** and still need a fresh VM test.
+| Repository | Purpose |
+| --- | --- |
+| [readyos](https://github.com/serowsour/readyos) | Distribution core, docs, Archiso, installer, desktop integration, themes, icons, PKGBUILDs and CI |
+| [ready_apps](https://github.com/serowsour/ready_apps) | First-party Ready OS application source and shared Rust/GTK components |
+| [readyupdates](https://github.com/serowsour/readyupdates) | Signed pacman repository: package archives, repository database and package channels |
+| [ready](https://github.com/serowsour/ready) | Public website, site devlogs and versioned OS/app release manifests |
 
-## What is not ready yet
+The exact source-to-release order is documented in [Architecture](docs/ARCHITECTURE.md). Product release manifests live in the ready repository; pacman package metadata and archives live in readyupdates. These are different systems and must not be mixed.
 
-This is live media, not an installer. There is no supported disk installation, Update Center, signed Ready OS package repository or recovery system yet.
+## First-party applications
 
-Firefox has been removed from the live package set. Brave is the intended browser, but its Arch packaging path uses the community AUR rather than an official Arch repository package. We are keeping the base image free of unreviewed AUR build scripts; the optional Brave and AUR-helper route is described in [Brave and AUR support](docs/BRAVE_AND_AUR.md), and is not installed yet.
+The planned Ready OS system application family includes Ready Settings, Capture, Gallery, Calc, Notes, Clock, Recorder, Touch, Input Recovery, Layout Studio, Credits, Help, Chess and Cards. Infinite Stories remains a Coming Soon entry until it has original content.
 
-The Optimizer currently reports system information and offers read-only suggestions. It does not kill processes, disable services or change kernel settings.
+Several early Rust/GTK 4 prototypes are present in this branch, but the complete app family is not yet packaged or installed by default. Upstream applications remain available until Ready OS replacements pass functional and runtime testing. See [Ready OS Applications](docs/READY_APPS.md).
 
-## Project structure
+## Installation and release status
 
-- `apps/readyos-center/` — source for the current Python GTK Welcome, Hardware and Optimizer prototype.
-- `apps/ready-settings/` — first Rust/GTK 4 Ready Settings prototype (not yet packaged in the ISO).
-- `branding/icons/ReadyOS/` — scalable application and system icons.
-- `branding/wallpapers/ReadyOS/` — original desktop backgrounds.
-- `branding/plasma/` and `branding/colors/` — Plasma clock, theme, layout and color scheme.
-- `branding/plymouth/ReadyOS/` — animated startup theme.
-- `iso/` and `scripts/` — Archiso overlay, package selection and build checks.
-- `packaging/` — Arch PKGBUILD recipes for the Ready OS visual packages.
-- `docs/` — architecture, first-party app design, testing, licensing and contributor notes.
+**Beta development — not a supported installer yet.**
 
-## Testing
+There is no supported graphical installer or production ISO yet. The current installer code is a read-only storage planner. Do not use it to modify a real disk. The latest beta build attempts have exposed issues in the profile checks and CI; a new successful ISO and disposable-VM test are still required.
 
-Use a disposable virtual machine. Do not attach a host disk containing personal data to installation experiments. See [Getting Started](docs/GETTING_STARTED.md), [Beta Testing](docs/BETA_TESTING.md) and [Installation Status](docs/INSTALLATION.md).
+There is no signed Ready OS pacman repository or signed production release yet. Do not label a package, repository or ISO as signed until the owner's public key can be verified by a client. Signing keys must never be committed to Git.
 
-The build status and known limitations are recorded in [the Development Log](docs/DEVLOG.md). No graphical feature is marked as verified until it has been tested in a VM.
+The update-agent prototype discovers Arch package updates. It does not yet update the signed Ready OS release channel or perform a production graphical transaction.
 
+## Visual and legal direction
 
-## The next product direction
+- Status icons use transparent SVG and currentColor so Plasma can render them with light or dark foreground colors.
+- The panel theme follows the Plasma 6 SVG format and system color scheme.
+- Gel is subtle: solid palette-derived surfaces, restrained edge highlights and small corner radii. No neon gradients or oversized decorative elements.
+- Original artwork is licensed and recorded separately from upstream software.
+- About/Credits must be generated from the exact shipped package and asset manifest.
+- Arch Linux is credited as the upstream base; no endorsement is implied.
 
-Ready OS is being designed in small, testable layers. The next development direction is documented in [First-party applications](docs/READY_APPS.md):
-- new Ready OS-owned desktop utilities in Rust with a shared GTK 4 UI system;
-- touch-aware controls, keyboard-first input recovery and clear microphone/camera activity indicators;
-- Ready Settings, Capture, Gallery, Calc, Notes, Clock, Recorder, Credits and Help;
-- GNOME and LXQt as proposed additional desktop choices after the current Openbox, XFCE and KDE adapters;
-- an application catalogue that clearly distinguishes official signed packages, Ready OS packages, community sources and proprietary add-ons.
+## Repository map
 
-These are product decisions and proposals, not features already present in the ISO. The live preview and installation status above remains unchanged until each component passes CI and virtual-machine testing.
+- apps/ — source for first-party apps and system utilities.
+- branding/ — logo, icons, Plasma theme/layout, colors, wallpaper and Plymouth.
+- docs/ — product plan, architecture, installer, application, licensing and test specifications.
+- iso/ — Archiso package list and live filesystem overlay.
+- packaging/ — Arch PKGBUILD recipes.
+- profiles/ — current product/profile metadata.
+- scripts/ — validation and ISO build scripts.
+- .github/workflows/ — CI and live-image build workflows.
 
-## Branding and upstream credits
+## Development and testing
 
-The interface uses the **Ready OS** name. About and Credits will say **“Ready OS is based on Arch Linux”**, identify the upstream projects and licences, and avoid any suggestion that Arch Linux endorses or sponsors Ready OS. Upstream names remain intact where required in technical files, package metadata and legal notices.
+Use a disposable virtual machine for live-image and installer tests. Keep host disks with personal data disconnected from destructive installation experiments.
+
+Start with:
+- [Master Product Plan](READY_OS_MASTER_PLAN.md)
+- [Architecture and repository responsibilities](docs/ARCHITECTURE.md)
+- [Application family](docs/READY_APPS.md)
+- [Installation status](docs/INSTALLATION.md)
+- [Visual design rules](docs/VISUAL_DESIGN.md)
+- [Security and signing model](docs/SECURITY_AND_SIGNING.md)
+- [Development log](docs/DEVLOG.md)
+
+Ready OS is experimental. A passing CI job is necessary, but it does not replace boot, installation, update and runtime testing in virtual machines.
