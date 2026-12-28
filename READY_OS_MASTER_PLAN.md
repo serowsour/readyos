@@ -107,9 +107,11 @@ The visual layout is separate from user mode and hardware profile.
 #### Regular
 - Signature Ready OS design.
 - Two-bar composition: top information/control bar and bottom application dock/taskbar.
-- Dark theme by default.
-- Original futuristic visual language: controlled glass/translucency, depth, typography, spacing, iconography and animations.
-- KDE Plasma is the first flagship target.
+- Near-black graphite by default, with restrained forest-green and muted-sage accents. Avoid blue, neon and decorative glow.
+- Keep surfaces simple and readable; blur is off by default and translucency is limited to the floating top panel.
+- The top bar is one continuous floating surface. Plasma's adaptive panel state should remove its floating margin and become opaque when a window touches it; the bottom dock uses dodge-windows behavior and should stay out of fullscreen content.
+- The launcher uses the standalone Ready R mark; the complete white night wordmark is used at boot, with a matching black day variant for light surfaces.
+- Original typography, spacing, iconography and restrained transitions remain part of the design system.
 - Not a macOS clone: no Apple branding, exact menu-bar/dock design, icons, artwork, sounds or distinctive trade dress. The two bars must have original geometry, behavior and visual identity.
 
 #### Custom
@@ -377,15 +379,15 @@ Live previews should not require every desktop and application bundle to be pack
 
 ## 10. Visual identity and originality
 
-Default theme: dark.
+Default theme: near-black dark, with forest-green/sage accents and no blue. The design prioritises quiet contrast and plain, useful surfaces over a glass-heavy or futuristic appearance.
 
 Ready OS must create an original identity rather than directly recreating Windows or macOS. General desktop conventions such as taskbars, docks, top bars and launchers can be used, but Ready OS must create its own:
-- logo and brand assets;
-- icon set (expanded original SVG family across applications, actions, status, devices and places; package recipe exists, visual runtime validation pending);
+- logo and brand assets (flat transparent SVGs with white night and black day wordmarks/marks, plus a standalone Ready R launcher icon);
+- icon set (expanded original SVG family across applications, actions, status, devices and places; theme normalisation replaces fixed Ready OS icon paints with currentColor during packaging; visual runtime validation pending);
 - panel geometry and behavior;
 - typography and spacing;
-- colors and accent system;
-- animations and transitions;
+- colors and accent system (near-black graphite, forest green and muted sage; no blue);
+- restrained animations and transitions;
 - widgets and control center;
 - wallpapers and optional sounds.
 
