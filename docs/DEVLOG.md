@@ -671,3 +671,68 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 - Ready OS CI run 305 completed successfully, including shell syntax, profile checks and ShellCheck after XFCE/Openbox were removed from the current preview package list.
 - Ready OS Live Beta Build run 198 was still running; no artifact result is claimed for that run yet.
 - Ready Apps CI run 18 completed with a Clippy failure. Follow-up fixes were committed, and Ready Apps CI run 20 was still running; no post-fix pass is claimed yet.
+
+
+## 2026-12-28 — Cross-repository source audit and application CI formatting correction
+
+**Work type:** Source inspection, CI-log analysis, limited source correction and audit documentation  
+**Status:** Audit recorded; formatting corrections committed; post-correction CI and runtime validation remain pending
+
+### Planned scope and sequencing note
+
+- Inspect the active KDE-only live-media source, ISO builder, package list, validation workflow, installation status and the Rust application workspace.
+- Read the actual failing Actions job log before changing source.
+- Correct only the formatting errors confirmed by the run log, then record functional/data-loss risks separately.
+- Sequencing deviation: the initial formatting corrections were committed during the immediate CI investigation before this cross-repository audit entry was added. This is recorded rather than backdated.
+
+### CI evidence and correction
+
+- Ready Apps workspace run 20 (ID `52387846292`) on commit `57d4fbd9ad1811c45590e08e8783285251d52f9e` failed in `cargo fmt --all -- --check`.
+- Its job log showed formatting differences in the accepted-file handler in `apps/ready-gallery/src/main.rs` and in both Open/Save handlers in `apps/ready-notes/src/main.rs`.
+- Because the first step failed, catalog validation, desktop-entry validation, unit tests, workspace compilation and Clippy were skipped. Run 20 is not evidence that those later steps failed.
+- Corrected Gallery formatting in commit `f4205b5a3c3f2d6fb780201d013236130e640a38`.
+- Corrected Notes formatting in final commit `28ac6cd0ed888daedb742727dd969c754307aefb`. An intermediate formatting attempt, `1e9b72efc4e681a89dd012b4539c5f553a53ebc1`, was superseded.
+- No post-correction Actions run or successful status check was returned for the final corrections during this session. The source fix is therefore unverified until a new full workflow completes.
+
+### Code audit findings
+
+- Added `docs/CODE_AUDIT.md` to this repository with source-level findings for the Archiso builder, profile checks, package list, live-session overlay, installer boundary, update/signing and recovery paths.
+- Added `docs/CODE_AUDIT.md` to `serowsour/ready_apps` with application-by-application findings for Ready Settings, Calc, Gallery, Notes, Clock, Update Agent, shared GTK style and workspace/packaging.
+- Ready Notes has a high-priority unsaved-data-loss path: New clears the buffer and Open replaces it without confirming unsaved changes. Direct `fs::write` also truncates the target before the save is known to have completed.
+- Ready Calc's `±` control changes the sign at the beginning of the whole expression rather than toggling the current operand; entering a digit immediately after `=` also appends to the previous result.
+- Ready Gallery's production image filter is MIME-based, while its current extension tests duplicate a separate list and do not test the actual production filter. The preview has no explicit decode-failure feedback path.
+- Ready Clock refreshes the wall-clock/date display every 100 ms even though it only needs second-level updates; countdown timers and alarms are not yet implemented.
+- Ready Settings is still a navigation shell. Its KDE launch action opens generic System Settings rather than deep-linking to specific modules; Privacy and Touch/Input remain inactive.
+- Update Agent is not packaged or installed by the current ISO profile. The live package list does not include `pacman-contrib`, so `checkupdates` is not guaranteed to be present. The agent checks Arch package updates only, not Ready OS release manifests or major/minor OS updates.
+- Update Agent state persistence records only the pending count, uses non-atomic writes and can fall back to `/tmp`; notifications are based on count increases, command calls have no timeout, and the follow-up check timer begins after spawning the terminal rather than after the update process exits.
+- Workspace `Cargo.lock` and application PKGBUILDs were not found. The catalog explicitly marks current app sources as prototypes/planned, and the default app bundle as planned.
+- The current shared GTK stylesheet uses a fixed dark palette; light-theme and wallpaper-accent adaptation are not implemented.
+- The ISO builder and profile checks are static build logic. They do not prove graphical correctness, real hardware handling, successful installed-system GRUB configuration, safe installation, update behavior or recovery.
+
+### Existing release evidence and limitations
+
+- The development log already records Live Beta Build run 156 and Preview 0.2 artifact `readyos-live-preview-0.2`, artifact ID `18072960297`, size `1,602,389,114` bytes, recorded SHA-256 `b9cec3e8a8ce30544bd711100f9762269d30ae487ba01cdc62dbfa5a833b1481`.
+- This is evidence of an ISO build and artifact upload only, not a successful live boot, installer test or screenshot.
+- Current `docs/INSTALLATION.md` correctly states there is no supported graphical installer yet.
+- `iso/packages.x86_64` still has a stale comment mentioning the deferred XFCE session. The current ISO package list also does not include the Ready Apps packages or the update agent.
+- Product documentation needs reconciliation: the master plan still records UFW as the firewall direction while the later product addendum records firewalld/Plasma Firewall as the current candidate. Older Calamares wording also needs reconciliation with the later Archinstall-engine evaluation.
+
+### Commands and tests actually run in this environment
+
+- Read the exact GitHub Actions run 20 job log and identified the formatter-only failure described above.
+- Checked local tool availability: `rustc`, `cargo`, `qemu-system-x86_64` and `shellcheck` are unavailable; GTK 4 development files are not installed; `/dev/kvm` is absent.
+- No local Rust compilation, unit-test execution, GTK launch, ISO build, VM boot or genuine desktop screenshot was performed.
+- GitHub confirmed the source/document commits listed above. No post-fix app CI pass is claimed.
+
+### Next required work
+
+1. Run the full Ready Apps workflow on the final app-repository head and fix subsequent test/compile/Clippy errors before touching more app behavior.
+2. Fix Ready Notes' unsaved-data-loss and safe-save behavior, then test failure paths.
+3. Fix Ready Calc operand-sign handling and post-equals input state; add parser/input limits.
+4. Implement Gallery decoding errors and tests that exercise the production filter.
+5. Reduce unnecessary Clock wakeups and implement timers/alarms only with persistence and notification tests.
+6. Redesign Update Agent state, command timeouts, packaging and session integration; keep Arch package updates separate from signed Ready OS release updates.
+7. Reconcile the master plan with the current firewall and installer-engine decisions.
+8. Keep the graphical installer, signed Ready OS repository, installed-system GRUB path and recovery system blocked from release claims until implemented and tested in disposable VMs.
+9. Capture genuine screenshots only from a successfully booted exact ISO artifact; do not use concept images as evidence of a running system.
+
