@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ready OS Terminal
+Comment=Open Konsole
+Exec=konsole
+Icon=readyos-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
