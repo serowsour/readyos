@@ -28,7 +28,7 @@
 
 - The current live list contains the KDE Plasma desktop and upstream tools such as Dolphin, Konsole, Spectacle, Gwenview, VLC and KCalc.
 - It does not contain the compiled Rust Ready Apps packages or a graphical installer package. Source code in a separate repository does not make an application available in the ISO.
-- The comment describing an “Oh My PC XFCE session” is stale; XFCE and Openbox are deferred from the current KDE-only preview.
+- The stale comment mentioning an “Oh My PC XFCE session” was corrected in commit `a496c57f888fd84d6f949fcf2274371dc8f23c29`. XFCE and Openbox remain deferred from the current KDE-only preview.
 - The update agent requires `checkupdates` from `pacman-contrib`, but `pacman-contrib` is not present in the current live package list. The agent is not packaged or installed by this profile either.
 - Required work: remove stale XFCE wording; only add first-party packages after package recipes, signatures and runtime checks exist; add dependencies and service/autostart integration together rather than listing source-only features.
 
@@ -44,7 +44,8 @@
 - `docs/INSTALLATION.md` correctly states that no supported Ready OS graphical installer exists.
 - No tested partitioning, formatting, account creation, encryption setup, installed-system GRUB configuration, recovery or rollback path is available.
 - The ISO bootloader is not the installed-system bootloader. The upstream Archiso UEFI GRUB menu does not prove that an installed Ready OS system has GRUB configured correctly.
-- Product documentation contains decisions that need reconciliation before implementation: the master plan still describes UFW as the firewall direction while the later product addendum records firewalld/Plasma Firewall as the current candidate; the installer section must also be aligned with the later decision to evaluate Archinstall as an engine with a Ready OS front end, rather than treating older Calamares wording as current.
+- The earlier product-documentation conflict has been reconciled in `READY_OS_MASTER_PLAN.md` commit `586438590777467cacd12993172315b95e56669d`: firewalld/Plasma Firewall is the current unvalidated candidate, and the installer candidate is Archinstall behind a Ready OS GUI. The plan explicitly keeps both decisions provisional pending integration and VM tests.
+- The official Archinstall documentation describes it as a Python library suitable for a custom front end, but ArchWiki warns that manual partitioning does not protect against overlapping/misaligned layouts. The installer must add an independent preflight and disposable-VM test suite. Calamares' former GitHub repository is archived and points contributors to its moved Codeberg project.
 - Required work: settle these architecture decisions in one authoritative ADR; then implement a minimal, safe installer and test every partition action only against disposable virtual disks.
 
 ### 6. Updates, package repository and recovery
@@ -66,7 +67,7 @@ The repository's current development log records a successful Live Beta Build ru
 
 This proves that CI produced and uploaded an ISO artifact. It does **not** prove a successful live boot, correct graphics, working controls, installation or recovery.
 
-The audit environment had no Rust/Cargo toolchain, GTK 4 development files, QEMU or KVM device. No local compile, VM boot or genuine desktop screenshot was performed during this session.
+The audit environment had no Rust/Cargo toolchain, GTK 4 development files, QEMU or KVM device. No local compile, VM boot or genuine desktop screenshot was performed during this session. Ready OS CI run 325 passed shell syntax, profile checks and ShellCheck after the documentation/package-comment updates; this still is not an ISO runtime test. The next Live Beta Build run 199 was in progress when this report was refreshed.
 
 ## Release gate
 
