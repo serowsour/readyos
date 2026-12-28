@@ -40,6 +40,20 @@ def main() -> None:
     hardware = unique_ids(catalog.get("hardware_profiles", []), "hardware_profiles")
     experiences = unique_ids(catalog.get("experience_profiles", []), "experience_profiles")
     bundles = unique_ids(catalog.get("application_bundles", []), "application_bundles")
+    visual_presets = unique_ids(catalog.get("visual_layout_presets", []), "visual_layout_presets")
+
+    required_experiences = {"beginner", "regular-gui", "producer", "gamer", "streamer"}
+    missing_experiences = required_experiences - experiences
+    if missing_experiences:
+        fail(f"Missing required experience profiles: {sorted(missing_experiences)}")
+
+    required_visual_presets = {"simple", "regular", "custom"}
+    missing_visual_presets = required_visual_presets - visual_presets
+    if missing_visual_presets:
+        fail(f"Missing required visual presets: {sorted(missing_visual_presets)}")
+
+    if "gaming-tools" not in bundles or "streaming-tools" not in bundles:
+        fail("Gaming and streaming application bundles must be defined")
 
     defaults = catalog.get("defaults", {})
     if defaults.get("hardware_profile") not in hardware:
