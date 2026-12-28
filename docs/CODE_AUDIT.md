@@ -30,7 +30,8 @@
 - It does not contain the compiled Rust Ready Apps packages or a graphical installer package. Source code in a separate repository does not make an application available in the ISO.
 - The stale comment mentioning an “Oh My PC XFCE session” was corrected in commit `a496c57f888fd84d6f949fcf2274371dc8f23c29`. XFCE and Openbox remain deferred from the current KDE-only preview.
 - The update agent requires `checkupdates` from `pacman-contrib`, but `pacman-contrib` is not present in the current live package list. The agent is not packaged or installed by this profile either.
-- Required work: remove stale XFCE wording; only add first-party packages after package recipes, signatures and runtime checks exist; add dependencies and service/autostart integration together rather than listing source-only features.
+- The stale XFCE package-list comment and stale Live Preview card have been corrected. The current source also has a compact desktop clock without a drawn background card and a separate floating-panel request; this has passed static profile CI but has not been tested inside Plasma Shell.
+- Required work: only add first-party packages after package recipes, signatures and runtime checks exist; add dependencies and service/autostart integration together rather than listing source-only features.
 
 ### 4. Live-session overlay
 
@@ -44,7 +45,8 @@
 - `docs/INSTALLATION.md` correctly states that no supported Ready OS graphical installer exists.
 - No tested partitioning, formatting, account creation, encryption setup, installed-system GRUB configuration, recovery or rollback path is available.
 - The ISO bootloader is not the installed-system bootloader. The upstream Archiso UEFI GRUB menu does not prove that an installed Ready OS system has GRUB configured correctly.
-- The earlier product-documentation conflict has been reconciled in `READY_OS_MASTER_PLAN.md` commit `586438590777467cacd12993172315b95e56669d`: firewalld/Plasma Firewall is the current unvalidated candidate, and the installer candidate is Archinstall behind a Ready OS GUI. The plan explicitly keeps both decisions provisional pending integration and VM tests.
+- The product plan has been reconciled in `READY_OS_MASTER_PLAN.md`: firewalld/Plasma Firewall remains an unvalidated candidate, and the installer candidate is Archinstall behind a Ready OS GUI. The plan explicitly keeps both decisions provisional pending integration and VM tests.
+- The master plan, app architecture and root README now explicitly state that KDE Plasma is the only current desktop target. XFCE/Openbox remain long-term deferred profiles; GNOME/LXQt are proposals.
 - The official Archinstall documentation describes it as a Python library suitable for a custom front end, but ArchWiki warns that manual partitioning does not protect against overlapping/misaligned layouts. The installer must add an independent preflight and disposable-VM test suite. Calamares' former GitHub repository is archived and points contributors to its moved Codeberg project.
 - Required work: settle these architecture decisions in one authoritative ADR; then implement a minimal, safe installer and test every partition action only against disposable virtual disks.
 
@@ -52,22 +54,23 @@
 
 - The underlying package manager remains pacman, as it should for an Arch-based distribution. Complete transactions are required; partial upgrades must not be introduced.
 - `readyupdates` does not yet provide a production signed package database, package archive publication, channel metadata or rollback-tested packages.
-- The current Ready Apps update agent only checks Arch package updates. It is not a Ready OS release manager and is not integrated into this ISO.
+- The Ready Apps Update Agent now has merged source hardening (timeouts, atomic user-state persistence, full package/version snapshots and waiting for the pacman terminal process to finish). It still only checks Arch package updates, is not packaged/installed in this ISO and is not a Ready OS release manager.
 - A checksum file is not a package signature, and Git commit signing does not sign pacman package payloads or repository metadata.
 - No protected signing key, signed Ready OS repository, update transaction frontend, tested snapshots or restore workflow is available.
 - Required work: implement package recipes and reproducible builds; configure protected offline/restricted signing; sign packages and repository metadata; validate signature rejection; implement update transaction and recovery tests.
 
 ## Verified artifacts and test boundaries
 
-The repository's current development log records a successful Live Beta Build run 156 and an uploaded Preview 0.2 artifact:
+The latest completed Live Beta Build during this audit was run 200:
 - Artifact: `readyos-live-preview-0.2`
-- Artifact ID: `18072960297`
-- Size: `1,602,389,114` bytes
-- Recorded SHA-256: `b9cec3e8a8ce30544bd711100f9762269d30ae487ba01cdc62dbfa5a833b1481`
+- Artifact ID: `18088264945`
+- Size: `1,569,758,514` bytes
+- SHA-256: `dc7e7ba73b366d4213ffede8e8cc75b490762aca921cd2600cfb7110ea6b9577`
+- Source commit: `a336d4493649f5053cb071726871e6cdc02abbd7`
 
-This proves that CI produced and uploaded an ISO artifact. It does **not** prove a successful live boot, correct graphics, working controls, installation or recovery.
+This proves that CI produced and uploaded an ISO artifact. It does **not** prove a successful live boot, correct graphics, working controls, installation or recovery. It also predates the later Plasma clock/panel source merge `79bc09f4b9b8d03461eef044a786ef5e74bd5464`; the latest main source therefore still needs its own ISO rebuild before screenshots or runtime claims.
 
-The audit environment had no Rust/Cargo toolchain, GTK 4 development files, QEMU or KVM device. No local compile, VM boot or genuine desktop screenshot was performed during this session. Ready OS CI run 325 passed shell syntax, profile checks and ShellCheck after the documentation/package-comment updates; this still is not an ISO runtime test. The next Live Beta Build run 199 was in progress when this report was refreshed.
+The Plasma clock/panel PR #3 passed Ready OS CI run 331 (shell syntax, profile checks and ShellCheck). That workflow does not lint or execute Plasma QML/desktop scripting. The audit environment had no Rust/Cargo toolchain, GTK 4 development files, QEMU or KVM device. No local compile, VM boot or genuine desktop screenshot was performed during this session.
 
 ## Release gate
 
