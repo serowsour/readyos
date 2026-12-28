@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ready OS Optimizer
+Comment=Review safe optimization recommendations
+Exec=readyos-optimizer
+Icon=readyos-system-monitor
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true
