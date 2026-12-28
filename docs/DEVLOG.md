@@ -430,3 +430,41 @@ Begin the system-utility layer requested by the project owner while preparing th
 ### Validation update — GitHub Actions run 144
 - The validation job's substantive steps completed successfully: shell syntax, profile checks and ShellCheck all passed. The job was still finishing post-job cleanup when checked.
 - The separate live ISO build run 37 remained queued; no successful rebuilt ISO is claimed yet.
+
+
+## 2026-12-28 — Phase 4 planned: Ready OS visual identity and live-session polish
+
+**Work type:** Original SVG icon family, wallpaper set, Plasma clock widget/layout, native Welcome app, boot splash preparation and bootloader review  
+**Status:** Planned; implementation not yet started
+
+### Goal
+Turn the existing functional KDE live preview into a calmer, more cohesive Ready OS visual preview without replacing the upstream desktop or risking the live boot path.
+
+### Planned scope
+- Expand the original CC0 ReadyOS SVG icon theme with readable dual-tone icons for apps, panel/status indicators and common system actions. Icons must remain visible on dark and light backgrounds and must not reproduce upstream brand artwork.
+- Add a small original SVG wallpaper collection with subdued contrast and consistent teal/graphite palette.
+- Add a large date/time desktop widget positioned above the vertical center, with legible typography and a restrained translucent surface.
+- Refine the Plasma layout toward rounded, uncluttered panels and a dock without application-name labels where the Plasma task-manager API supports it.
+- Replace the browser-launched HTML live welcome page with a native Ready OS GTK 4 Live Preview window. Keep the HTML only as separate future website material; stop auto-launching it in the live session.
+- Investigate Plymouth as the graphical boot splash for the live ISO. Preserve an escape path to detailed boot logs and verify the actual Archiso initramfs/bootloader integration before claiming animated boot.
+- Review GRUB support in Archiso. Distinguish the live ISO boot menu from the installed-system bootloader; do not make unsupported profile changes merely to claim GRUB is the default.
+- Remove Firefox from the live package selection and prepare a transparent Brave installation path. Brave for Arch is delivered through community/AUR packaging rather than an official Arch repository package; do not silently add an unreviewed AUR helper or disable package review.
+- Keep Dolphin and Konsole as core visible applications.
+- Record the ownership/licensing status of new first-party UI source separately from the licenses of upstream packages.
+- Reconcile README, roadmap, installation and live-test documentation with the actual preview scope.
+
+### Safety and technical constraints
+- Never apply automatic destructive cleanup, process termination or service disabling as an "optimizer".
+- Never run pacman partial upgrades. AUR helper convenience must not bypass full-upgrade discipline or PKGBUILD review.
+- Do not silently include proprietary binaries, unreviewed AUR packages or third-party repositories in the FOSS-first base.
+- Keep the existing temporary live account boundary. Do not copy its passwordless sudo policy into an installed system.
+- Prefer a safe boot fallback if Plymouth/KMS or a custom theme is unavailable.
+- Do not claim a tested GRUB boot path for the installed system based only on the ISO boot menu.
+
+### Validation planned
+- Parse all SVG assets with an XML parser and verify icon-theme paths.
+- Run Python compilation and desktop-entry validation.
+- Run the existing profile and ShellCheck CI.
+- Run an Archiso package-resolution/build check.
+- Inspect actual CI results before claiming success.
+- Mark all graphical/VM tests as pending until an updated ISO is tested by the project owner in VirtualBox.
