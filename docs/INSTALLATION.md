@@ -8,8 +8,7 @@ The current project produces experimental Archiso live media for testing in disp
 
 - Archiso live boot environment;
 - temporary live user for the preview;
-- KDE Plasma as the default desktop;
-- initial XFCE session packages for the Oh My PC option;
+- KDE Plasma as the only currently supported preview desktop;
 - early Ready OS system utility prototypes.
 
 ## What is not available
