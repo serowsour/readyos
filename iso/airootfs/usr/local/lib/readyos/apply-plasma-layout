@@ -5,8 +5,8 @@ set -Eeuo pipefail
 LAYOUT_SCRIPT="/usr/share/plasma/layout-templates/org.readyos.regular/contents/layout.js"
 STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 STATE_DIR="$STATE_HOME/readyos"
-MARKER="$STATE_DIR/plasma-regular-layout-v1.applied"
-LOG_FILE="$STATE_DIR/plasma-regular-layout-v1.log"
+MARKER="$STATE_DIR/plasma-regular-layout-v2.applied"
+LOG_FILE="$STATE_DIR/plasma-regular-layout-v2.log"
 
 [[ -e "$MARKER" ]] && exit 0
 [[ -r "$LAYOUT_SCRIPT" ]] || exit 0
@@ -22,7 +22,7 @@ for attempt in {1..20}; do
       --dest org.kde.plasmashell \
       --object-path /PlasmaShell \
       --method org.kde.PlasmaShell.evaluateScript "$(cat "$LAYOUT_SCRIPT")" \
-      >"$LOG_FILE" 2>&1; then
+      >>"$LOG_FILE" 2>&1; then
     touch "$MARKER"
     exit 0
   fi
