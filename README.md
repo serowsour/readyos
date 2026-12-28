@@ -53,7 +53,7 @@ Ready OS is being designed in small, testable layers. The next development direc
 - new Ready OS-owned desktop utilities in Rust with a shared GTK 4 UI system;
 - touch-aware controls, keyboard-first input recovery and clear microphone/camera activity indicators;
 - Ready Settings, Capture, Gallery, Calc, Notes, Clock, Recorder, Credits and Help;
-- GNOME and LXQt as proposed additional desktop choices after the current Openbox, XFCE and KDE adapters;
+- GNOME and LXQt as possible future desktop choices; KDE Plasma is the current preview target, while XFCE and Openbox remain deferred;
 - an application catalogue that clearly distinguishes official signed packages, Ready OS packages, community sources and proprietary add-ons.
 
 These are product decisions and proposals, not features already present in the ISO. The live preview and installation status above remains unchanged until each component passes CI and virtual-machine testing.
