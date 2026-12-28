@@ -2,11 +2,15 @@
 set -Eeuo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-ARCHISO_RELENG="${ARCHISO_RELENG:-/usr/share/archiso/configs/releng}"
+# Prefer the upstream baseline profile. The older ARCHISO_RELENG variable is
+# still accepted as an override for developers who need to compare profiles.
+ARCHISO_PROFILE="${READYOS_ARCHISO_PROFILE:-${ARCHISO_BASELINE:-${ARCHISO_RELENG:-/usr/share/archiso/configs/baseline}}}"
 BUILD_ROOT="${READYOS_BUILD_ROOT:-$ROOT_DIR/.build}"
 WORK_DIR="$BUILD_ROOT/work"
 OUT_DIR="$BUILD_ROOT/out"
 EXTRA_PACKAGES="$ROOT_DIR/iso/packages.x86_64"
+OVERLAY_DIR="$ROOT_DIR/iso/airootfs"
+ICON_THEME_DIR="$ROOT_DIR/branding/icons/ReadyOS"
 
 fail() {
   printf 'ERROR: %s\n' "$*" >&2
@@ -20,17 +24,23 @@ info() {
 [[ "$(uname -m)" == "x86_64" ]] || fail "Ready OS currently targets x86_64."
 [[ "$EUID" -eq 0 ]] || fail "Run this build script as root (for example, with sudo)."
 command -v mkarchiso >/dev/null 2>&1 || fail "mkarchiso is missing. Install the archiso package on Arch Linux."
-[[ -d "$ARCHISO_RELENG" ]] || fail "Archiso releng profile not found at: $ARCHISO_RELENG"
+[[ -d "$ARCHISO_PROFILE" ]] || fail "Archiso profile not found at: $ARCHISO_PROFILE"
+[[ -f "$ARCHISO_PROFILE/profiledef.sh" ]] || fail "The selected Archiso profile has no profiledef.sh."
+[[ -f "$ARCHISO_PROFILE/packages.x86_64" ]] || fail "The selected Archiso profile has no packages.x86_64."
 [[ -f "$EXTRA_PACKAGES" ]] || fail "Missing package list: $EXTRA_PACKAGES"
+[[ -d "$OVERLAY_DIR" ]] || fail "Missing Ready OS root filesystem overlay: $OVERLAY_DIR"
+[[ -d "$ICON_THEME_DIR" ]] || fail "Missing ReadyOS icon theme: $ICON_THEME_DIR"
+
+bash "$ROOT_DIR/scripts/check-profile.sh"
 
 mkdir -p -- "$BUILD_ROOT" "$OUT_DIR" "$WORK_DIR"
 PROFILE_DIR="$(mktemp -d "$BUILD_ROOT/profile.XXXXXX")"
 trap 'rm -rf -- "$PROFILE_DIR"' EXIT
 
-info "Preparing an isolated build profile"
-cp -a -- "$ARCHISO_RELENG/." "$PROFILE_DIR/"
+info "Preparing an isolated copy of the upstream Archiso profile"
+cp -a -- "$ARCHISO_PROFILE/." "$PROFILE_DIR/"
 
-info "Adding Ready OS packages"
+info "Adding Ready OS packages from official Arch repositories"
 while IFS= read -r package || [[ -n "$package" ]]; do
   package="${package%%#*}"
   package="${package//[[:space:]]/}"
@@ -38,19 +48,52 @@ while IFS= read -r package || [[ -n "$package" ]]; do
   grep -Fxq -- "$package" "$PROFILE_DIR/packages.x86_64" || printf '%s\n' "$package" >> "$PROFILE_DIR/packages.x86_64"
 done < "$EXTRA_PACKAGES"
 
-info "Applying Ready OS image metadata"
-# The date expression is intentionally written into profiledef.sh for mkarchiso to evaluate.
+info "Applying Ready OS root filesystem overlay"
+mkdir -p -- "$PROFILE_DIR/airootfs"
+cp -a -- "$OVERLAY_DIR/." "$PROFILE_DIR/airootfs/"
+
+info "Installing the original ReadyOS icon theme into the live image"
+install -d -- "$PROFILE_DIR/airootfs/usr/share/icons"
+cp -a -- "$ICON_THEME_DIR" "$PROFILE_DIR/airootfs/usr/share/icons/ReadyOS"
+
+info "Enabling the live desktop services in the image"
+SYSTEMD_DIR="$PROFILE_DIR/airootfs/etc/systemd/system"
+install -d -- \
+  "$SYSTEMD_DIR/graphical.target.wants" \
+  "$SYSTEMD_DIR/multi-user.target.wants"
+
+ln -sfn /usr/lib/systemd/system/graphical.target "$SYSTEMD_DIR/default.target"
+ln -sfn /usr/lib/systemd/system/sddm.service "$SYSTEMD_DIR/display-manager.service"
+ln -sfn /usr/lib/systemd/system/NetworkManager.service \
+  "$SYSTEMD_DIR/multi-user.target.wants/NetworkManager.service"
+ln -sfn /etc/systemd/system/readyos-live-user.service \
+  "$SYSTEMD_DIR/graphical.target.wants/readyos-live-user.service"
+
+info "Applying Ready OS image metadata and file permissions"
+# Keep the boot architecture, bootloaders, kernel hooks and pacman.conf from
+# the selected upstream profile; only change the human-visible image identity.
 # shellcheck disable=SC2016
 sed -i \
-  -e 's/^iso_name=.*/iso_name="readyos"/' \
+  -e 's/^iso_name=.*/iso_name="readyos-live"/' \
   -e 's/^iso_label=.*/iso_label="READYOS_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"/' \
   -e 's|^iso_publisher=.*|iso_publisher="Ready OS Project"|' \
-  -e 's|^iso_application=.*|iso_application="Ready OS Live Environment"|' \
+  -e 's|^iso_application=.*|iso_application="Ready OS KDE Live Beta 0.1"|' \
   "$PROFILE_DIR/profiledef.sh"
 
-info "Building the ISO"
+sed -i '/^)/i\  ["/etc/sudoers.d/10-readyos-live"]="0:0:440"\n  ["/usr/local/lib/readyos/prepare-live-user"]="0:0:755"' \
+  "$PROFILE_DIR/profiledef.sh"
+
+info "Building the Ready OS Live Beta ISO with mkarchiso"
 mkarchiso -v -w "$WORK_DIR" -o "$OUT_DIR" "$PROFILE_DIR"
+
+mapfile -t ISO_FILES < <(find "$OUT_DIR" -maxdepth 1 -type f -name 'readyos-live-*.iso' -print | sort)
+(("${#ISO_FILES[@]}" > 0)) || fail "mkarchiso returned without a Ready OS ISO in $OUT_DIR."
+
+for iso_file in "${ISO_FILES[@]}"; do
+  sha256sum "$iso_file" > "${iso_file}.sha256"
+  printf 'ISO: %s\n' "$iso_file"
+  printf 'SHA256: %s\n' "$(awk '{print $1}' "${iso_file}.sha256")"
+done
 
 info "Build finished"
 printf 'ISO output directory: %s\n' "$OUT_DIR"
-find "$OUT_DIR" -maxdepth 1 -type f -name '*.iso' -printf '%f\n'
