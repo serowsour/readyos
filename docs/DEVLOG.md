@@ -63,3 +63,27 @@ Record the owner's latest product direction as the central Ready OS specificatio
 - Owner approval or revision of the master plan.
 - Confirm the third visual preset and remaining open decisions listed in the master plan.
 - No implementation work was performed as part of this entry.
+
+
+## 2026-12-28 — Phase 1 planned: Ready OS icon system and licensing guardrails
+
+**Work type:** Visual exploration, original vector assets, licensing documentation  
+**Status:** Planned; implementation not yet started
+
+### Planned task
+- Establish an original Ready OS application-icon language from the generated concept reference.
+- Create a first coherent set of standalone, scalable SVG icons and freedesktop icon-theme metadata.
+- Document a FOSS-first intake and redistribution policy so no third-party component is included without a recorded license and compliance review.
+- Keep generated concept artwork separate from production SVGs; the production icons will be authored as independent vector files.
+
+### Sequence disclosure
+A generated visual concept sheet was created before this planned entry was added. It is an exploratory reference only, is not being committed as a production asset, and is not being represented as a third-party licensed icon pack. This sequencing deviation is recorded explicitly.
+
+### Planned validation
+- Parse every SVG and the theme metadata as XML.
+- Check every icon has the expected viewBox and independent vector content.
+- Review paths, names and license metadata before committing.
+- Re-read this log after recording the actual results.
+
+### Scope boundary
+This phase does not implement a desktop shell, installer, package manager, ISO, update client or full OS. No performance, security or bootability claims are made.
