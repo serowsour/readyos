@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ready OS Files
+Comment=Browse files with Dolphin
+Exec=dolphin
+Icon=readyos-files
+Terminal=false
+Categories=System;FileManager;
