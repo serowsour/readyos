@@ -30,7 +30,7 @@ required_packages=(
   plasma-desktop
   sddm
   networkmanager
-  firefox
+  plymouth
   pipewire
   pipewire-audio
   pipewire-pulse
@@ -72,6 +72,11 @@ required_files=(
   "$OVERLAY/etc/plymouth/plymouthd.conf"
   "$ROOT_DIR/branding/plasma/ReadyOS-Clock/metadata.json"
   "$ROOT_DIR/branding/plasma/ReadyOS-Clock/contents/ui/main.qml"
+  "$ROOT_DIR/branding/plasma/ReadyOS-Theme/metadata.json"
+  "$ROOT_DIR/branding/plasma/ReadyOS-Theme/widgets/panel-background.svg"
+  "$ROOT_DIR/branding/wallpapers/ReadyOS/misted-ridges.svg"
+  "$ROOT_DIR/branding/plymouth/ReadyOS/readyos.script"
+  "$ROOT_DIR/scripts/validate-visual-assets.py"
   "$ROOT_DIR/branding/wallpapers/ReadyOS/quiet-fjord.svg"
   "$ROOT_DIR/branding/colors/ReadyOS.colors"
   "$ROOT_DIR/branding/plymouth/ReadyOS/readyos.plymouth"
@@ -98,9 +103,13 @@ grep -Fq 'Theme=ReadyOS' "$OVERLAY/etc/plymouth/plymouthd.conf" || fail "The Rea
 grep -Fq 'X-KDE-autostart-after=panel' "$OVERLAY/etc/skel/.config/autostart/readyos-regular-layout.desktop" || fail "ReadyOS layout must run after the Plasma panel."
 grep -Fq 'gdbus call' "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fail "ReadyOS layout applier must use gdbus."
 grep -Fq 'org.kde.plasma.kickoff' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must include the KDE launcher."
-grep -Fq 'org.kde.plasma.taskmanager' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS bottom dock must include the task manager."
+grep -Fq 'org.kde.plasma.icontasks' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS bottom dock must use the icons-only task manager."
+grep -Fq 'org.readyos.clock' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS desktop layout must include the large clock widget."
 if grep -Eq '\\.(floating|opacity)[[:space:]]*=' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"; then
   fail "The Plasma scripting API does not expose these unsupported panel properties."
+fi
+if grep -Fxq 'firefox' "$PACKAGE_LIST"; then
+  fail "Firefox must not be included in the Ready OS live package set."
 fi
 grep -Fq 'NOPASSWD' "$OVERLAY/etc/sudoers.d/10-readyos-live" || fail "The live sudoers rule is missing."
 grep -Fq 'live image only' "$OVERLAY/etc/sudoers.d/10-readyos-live" || fail "The live sudoers rule must be labelled as live-only."
