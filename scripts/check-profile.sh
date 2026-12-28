@@ -51,10 +51,6 @@ required_packages=(
   gtk4
   python
   python-gobject
-  xfce4-session
-  xfce4-panel
-  xfdesktop
-  xfwm4
 )
 for package in "${required_packages[@]}"; do
   grep -Fxq -- "$package" "$PACKAGE_LIST" || fail "Required beta package is missing: $package"
@@ -113,7 +109,7 @@ grep -Fq 'X-KDE-autostart-after=panel' "$OVERLAY/etc/skel/.config/autostart/read
 grep -Fq 'gdbus call' "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fail "ReadyOS layout applier must use gdbus."
 grep -Fq 'org.kde.plasma.kickoff' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must include the KDE launcher."
 grep -Fq 'org.kde.plasma.icontasks' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS bottom dock must use the icons-only task manager."
-grep -Fq 'org.readyos.clock' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS desktop layout must include the large clock widget."
+grep -Fq 'org.readyos.clock' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS desktop layout must include the compact clock widget."
 if grep -Eq '\\.(floating|opacity)[[:space:]]*=' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"; then
   fail "The Plasma scripting API does not expose these unsupported panel properties."
 fi
