@@ -32,8 +32,8 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 - [ ] Add a Profile Manager with safe, reversible changes.
 
 ## Milestone 4 — Other hardware profiles
-- [x] Add the initial XFCE/Oh My PC session package set (visual adapter and VM validation pending).
-- [ ] Add Openbox/Potato with required desktop components.
+- [ ] Add XFCE/Oh My PC as a separately tested desktop profile (deferred by owner).
+- [ ] Add Openbox/Potato with required desktop components (deferred by owner).
 - [ ] Implement hardware recommendations with manual override.
 - [ ] Test all profile and experience combinations.
 
