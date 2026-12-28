@@ -36,7 +36,7 @@ wireplumber
 alsa-utils
 
 # Browser
-firefox
+# Brave is a planned optional non-FOSS component; no unreviewed AUR binary is embedded.
 
 # Wayland and open graphics stack
 qt6-wayland
@@ -72,7 +72,9 @@ pciutils
 usbutils
 ethtool
 
-# Ready OS system utilities and Oh My PC XFCE session (GTK apps are shared across desktops)
+# Ready OS system utilities, boot splash and Oh My PC XFCE session
+plymouth
+
 # Shared GTK 4 runtime for Ready OS system utilities
 gtk4
 python
