@@ -736,3 +736,86 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 8. Keep the graphical installer, signed Ready OS repository, installed-system GRUB path and recovery system blocked from release claims until implemented and tested in disposable VMs.
 9. Capture genuine screenshots only from a successfully booted exact ISO artifact; do not use concept images as evidence of a running system.
 
+
+
+## 2026-12-28 — Follow-up application fixes and Plasma panel validator correction
+
+**Work type:** Application bug fixes, upstream API verification, Plasma layout correction, CI verification and documentation  
+**Status:** Calc, Notes, Clock, Gallery, Update Agent hardening, and Plasma layout validator changes merged; Konsole process-lifetime follow-up is under CI; latest ISO rebuild was in progress at this entry.
+
+### Planned scope and sequencing note
+
+- Continue the cross-repository code audit by checking source and actual CI job logs rather than relying on summaries.
+- Fix concrete behavior defects in the first-party apps and Plasma layout.
+- Verify API assumptions against upstream KDE source before making the CI validator enforce them.
+- Sequencing deviation: several small source corrections and PR merges happened while investigating the failing workflows; this DEVLOG entry consolidates the exact observed result after the work rather than pretending the plan was recorded before every individual patch.
+
+### Ready Apps fixes merged and verified
+
+All of the following PR-head workflows completed formatting, catalog validation, desktop-entry validation, unit tests, workspace compilation and Clippy successfully:
+
+- Ready Calc — PR #2, head `4de88aff9c97f5cb2982b01de66b6376cca6466e`, merge commit `8d615a7ceb04e73ac75375fd63b13ce6e0156fab`, CI run 30 (ID `52390017952`). Fixed operand-level sign toggling, the post-equals input state and decimal-entry behavior; added focused tests.
+- Ready Notes — PR #1, head `95b7071f4863e8b15eebbcefde9f8008a5942b61`, merge commit `bdd27d1cb5839e1351f1c73ec0bb200ea256de99`, CI run 31 (ID `52390144676`). Added dirty-buffer confirmation before New/Open, bounded file reads, invalid UTF-8 reporting and temp-file/sync/rename saving.
+- Ready Clock — PR #3, head `a0b2c82ab8566a78aa03c39b255b999a630c60fb`, merge commit `1283dc8a486519b70b25f3baf3d5676cd7a10f81`, CI run 35 (ID `52390798054`). The wall clock now refreshes once per second; the stopwatch's 100 ms timer exists only while it is running and is removed on Pause/Reset.
+- Ready OS Update Agent — PR #5, head `d23c33aca605de8c8f86e60c90e5428a52bf8be8`, merge commit `810f8edfd3b3391270bdebbc6f9ebf405ba6bf3e`, CI run 40 (ID `52391274344`). Added helper-command timeouts with process cleanup, package/version snapshots, last-check timestamp, atomic user-state persistence and a follow-up check after the user-initiated terminal transaction process ends.
+- Ready Gallery — mainline-based PR #6, head `7fb661f2e67b043415b10a1d5ee543222392675b`, merge commit `119ba1788bda1269b1d1fa436f425f48e1323729`, CI run 42 (ID `52391735450`). Shared the production MIME list with tests, rejects non-local/non-regular file selections, imposes a 64 MiB compressed-file limit and reports decode failures while preserving the previous preview.
+
+The post-merge Ready Apps main-branch workflow run 44 (ID `52392159533`) was cancelled during unit tests by later pushes; workspace compilation and Clippy were skipped on that particular run. The individual PR-head runs above did complete successfully, so those are the verified checks for these merged changes.
+
+### Update Agent follow-up: Konsole process lifetime
+
+- Further source review found that the agent waited for the child process launched by `konsole`, but did not request a dedicated process instance.
+- KDE's current Konsole handbook defines `--separate` / `--nofork` as running the new instance in a separate process: https://docs.kde.org/stable_kf6/en/konsole/konsole/command-line-options.html
+- Added `--separate` before `-e` in the user-initiated `sudo pacman -Syu` launch. PR #7: https://github.com/serowsour/ready_apps/pull/7
+- Head commit: `eeaa3f3085d06cb7533efa873b820a74e0bf1de8`. CI run 46 (ID `52392944469`) had passed formatting, catalog and desktop-entry validation and was running unit tests when this log was written; workspace compilation and Clippy had not yet completed. Do not mark the PR merged or verified until all stages finish.
+- The agent still checks Arch package updates only. It is not packaged into the ISO and does not check Ready OS release manifests/channels.
+
+### Plasma compact clock and floating panel correction
+
+- The earlier Plasma clock/panel change (root PR #3, merge commit `79bc09f4b9b8d03461eef044a786ef5e74bd5464`) made the desktop widget 268×76 and removed its drawn background, but source inspection found that the top panel still added KDE's own digital-clock widget. This created a duplicate clock.
+- The earlier profile validator also contained an incorrectly escaped/inverted condition that did not correctly validate the use of `floating` and `opacity`, so a green check did not prove the desired panel properties.
+- Inspected upstream KDE `plasma-workspace/shell/scripting/panel.h` and `panel.cpp`. The current `WorkspaceScripting::Panel` API explicitly exposes `floating` and `opacity` properties and setters; the correct layout values are `floating = true` and `opacity = "adaptive"`.
+- Fixed the layout to remove the duplicate digital clock and apply floating/adaptive properties directly to both the top panel and bottom dock.
+- Replaced the incorrect profile condition with explicit checks for both panel properties, no duplicated `org.kde.plasma.digitalclock`, a no-background clock and the expected 268×76 size.
+- Root PR #4 was merged at `434c003fd28c991f159c3c76a5ad9d492a6d3b68`. PR CI run 338 (ID `52392621893`) passed shell syntax, profile checks and ShellCheck. Root post-merge CI run 339 (ID `52392808986`) also passed all three validation steps.
+- Static CI does not execute Plasma Shell, render QML or prove the panels visually float on the target Plasma build. VM validation is still required.
+
+### Current ISO build
+
+- Root Live Beta Build run 202 (ID `52392808956`) was triggered on the updated main branch after the Plasma validator/layout merge.
+- At the time of this entry, the workflow was still in the `Build ISO in an official Arch Linux container` step; upload had not started. No new artifact, hash or build success is claimed here.
+- The previous confirmed artifact remains run 200: `readyos-live-preview-0.2`, artifact ID `18088264945`, size `1,569,758,514` bytes, SHA-256 `dc7e7ba73b366d4213ffede8e8cc75b490762aca921cd2600cfb7110ea6b9577`, built from source commit `a336d4493649f5053cb071726871e6cdc02abbd7`. That artifact predates the compact clock/panel source changes and must not be presented as containing them.
+
+### Documentation and audit files
+
+- Updated `docs/CODE_AUDIT.md` to record the merged Plasma validator correction, the new ISO build status and the static/runtime validation boundary (commit `3ff7d42ae2237b68241d2ad9af0c024312c34489`).
+- The separate application audit in `serowsour/ready_apps/docs/CODE_AUDIT.md` records the app-by-app code findings and the above merged PRs.
+- Product docs now describe KDE Plasma as the only current desktop target. XFCE/Openbox are deferred; GNOME/LXQt are proposals.
+- The public website repo remains deferred; no website work was performed in this session.
+
+### Remaining release blockers
+
+- No graphical Ready OS installer has been implemented or tested.
+- No installed-system GRUB configuration, encrypted install, partition preflight, cancellation/recovery or dual-boot workflow has passed disposable-VM tests.
+- The first-party applications are not yet packaged as signed Arch packages, and the complete default app bundle remains marked `planned` in `apps/catalog.json`.
+- Ready Gallery remains a single-image preview; zoom, rotate, directory navigation, EXIF handling and decompressed pixel-dimension limits are missing.
+- Ready Clock still has no alarms or countdown timers.
+- Ready Settings is still a navigation shell; Privacy and Touch/Input are inactive and enabled links do not yet open specific KDE modules.
+- Ready Notes still needs failure-path tests for failed write/rename cleanup, dirty-dialog responses and preserving file permissions on overwrite.
+- Ready Calc still needs a defined precision/rounding policy and an expression-length limit.
+- Update Agent still needs its separate-process Konsole PR #7 CI result, package recipe, dependency integration (including `pacman-contrib`), login-session service/autostart and signed Ready OS release checking.
+- The shared GTK design remains dark-palette-only; light mode, wallpaper-derived accent, contrast, high-DPI, screen-reader and reduced-motion validation are not complete.
+- `readyupdates` still has no published signed package database, package artifacts, protected signing key or tested snapshot/rollback workflow.
+- No detached ISO signature is published; SHA-256 is only an integrity checksum.
+- The execution environment has no local Rust/Cargo/GTK development toolchain, QEMU or KVM device. No local GUI launch, VM boot, installer test or genuine desktop screenshot was performed.
+
+### Next required work
+
+1. Recheck Ready Apps CI run 46 and merge PR #7 only if every stage, including Clippy, passes.
+2. Recheck Ready OS Live Beta Build run 202 and record the uploaded artifact/hash only if the workflow completes.
+3. Boot the exact latest ISO in disposable UEFI and BIOS virtual machines and capture genuine screenshots; do not present a mockup as runtime evidence.
+4. Implement package recipes for the default first-party app set and integrate the packages only after runtime tests and signature verification.
+5. Implement the Ready OS GUI installer as a separate guarded project with storage preflight and disposable-disk test coverage before any destructive disk operation is enabled.
+6. Implement signed Ready OS release manifests and update repository publication; preserve pacman full-upgrade semantics and recovery guarantees.
+7. Keep every item labelled beta/prototype until the corresponding runtime and security gates pass.
+
