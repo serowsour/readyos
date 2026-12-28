@@ -38,6 +38,7 @@ required_packages=(
   konsole
   systemsettings
   plasma-systemmonitor
+  qt6-tools
 )
 for package in "${required_packages[@]}"; do
   grep -Fxq -- "$package" "$PACKAGE_LIST" || fail "Required beta package is missing: $package"
@@ -48,6 +49,8 @@ required_files=(
   "$OVERLAY/etc/systemd/system/readyos-live-user.service"
   "$OVERLAY/etc/sudoers.d/10-readyos-live"
   "$OVERLAY/usr/local/lib/readyos/prepare-live-user"
+  "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout"
+  "$OVERLAY/etc/skel/.config/autostart/readyos-regular-layout.desktop"
   "$OVERLAY/etc/skel/.config/kdeglobals"
   "$OVERLAY/usr/share/readyos/welcome.html"
   "$OVERLAY/usr/share/readyos/beta-info.txt"
@@ -60,6 +63,8 @@ done
 grep -Fq 'User=readyos' "$OVERLAY/etc/sddm.conf.d/10-readyos-live.conf" || fail "SDDM must autologin the temporary readyos account."
 grep -Fq 'Session=plasma' "$OVERLAY/etc/sddm.conf.d/10-readyos-live.conf" || fail "SDDM must start the Plasma session."
 grep -Fq 'Theme=ReadyOS' "$OVERLAY/etc/skel/.config/kdeglobals" || fail "New live users must receive the ReadyOS icon theme."
+grep -Fq 'X-KDE-autostart-after=panel' "$OVERLAY/etc/skel/.config/autostart/readyos-regular-layout.desktop" || fail "ReadyOS layout must run after the Plasma panel."
+grep -Fq 'qdbus6' "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fail "ReadyOS layout applier must use qdbus6."
 grep -Fq 'NOPASSWD' "$OVERLAY/etc/sudoers.d/10-readyos-live" || fail "The live sudoers rule is missing."
 grep -Fq 'live image only' "$OVERLAY/etc/sudoers.d/10-readyos-live" || fail "The live sudoers rule must be labelled as live-only."
 
