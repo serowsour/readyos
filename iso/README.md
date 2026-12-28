@@ -68,7 +68,7 @@ Each build uses a fresh temporary profile and work directory under `.build/`; bo
 
 ## Live account and privileges
 
-The image creates the `readyos` account during boot and SDDM automatically opens a Plasma session for that account. The live-only sudoers rule grants passwordless sudo to the wheel group to support local preview tasks. This is confined to the ephemeral live medium and must never be copied into an installed system.
+The image creates the `readyos` account during boot and SDDM automatically opens a Plasma session for that account. The first-run layout helper uses `gdbus` from the standard Arch `glib2` package to call Plasma's documented scripting D-Bus method; it does not install Qt development tools solely to gain a D-Bus client. The live-only sudoers rule grants passwordless sudo to the wheel group to support local preview tasks. This is confined to the ephemeral live medium and must never be copied into an installed system.
 
 The upstream baseline enables SSH by default and includes a permissive Archiso SSH configuration; the Ready OS build removes the `openssh` package, its enabled service link and that configuration drop-in. The same build removes cloud-init and baseline systemd-networkd/resolved startup links. This intended service state must still be confirmed in the VM test.
 
