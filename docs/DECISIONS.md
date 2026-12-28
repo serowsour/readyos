@@ -45,3 +45,11 @@ The first bootable prototype will target Normal/KDE with a minimal Regular GUI p
 **Status:** Accepted
 
 The default Ready OS image and official Ready OS package repository will contain only software and assets whose exact versions, licenses, provenance and redistribution conditions have been reviewed. Copyleft licenses are allowed when their obligations are met; proprietary applications and assets are not part of the FOSS default. Firmware or other non-free hardware-compatibility exceptions, if ever offered, must be separately identified and opt-in. The repository-wide Ready OS code license remains a separate decision. See `docs/LICENSING_POLICY.md`.
+
+
+## ADR-009: Build the first desktop preview from Archiso baseline
+**Status:** Accepted
+
+Ready OS will reuse the installed upstream Archiso `baseline` profile for bootloader, kernel, live-medium and pacman infrastructure, then apply a Ready OS package list and root-filesystem overlay. The first target is Normal/KDE Plasma. The Ready OS build removes baseline SSH, cloud-init and systemd-networkd/resolved startup presets and enables NetworkManager for the desktop. It keeps official Arch repositories and pacman; Ready OS is a layer over Arch, not a fork or replacement package manager.
+
+The first deliverable is an ephemeral live desktop preview, not an installer. It must not be described as a validated beta until the ISO is built and passes the disposable-VM test plan.
