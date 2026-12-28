@@ -103,3 +103,17 @@ This policy does not choose the final license for all Ready OS source code. That
 - CC0-1.0 legal code: <https://creativecommons.org/publicdomain/zero/1.0/legalcode>
 
 Last reviewed: 2026-12-28.
+
+
+## Optional proprietary components
+
+Ready OS may eventually offer a separately named and clearly labelled **Optional / Non-free Add-ons** channel for proprietary applications requested by the owner or user. This does not change the FOSS-first base image or the Ready OS visual-asset licenses.
+
+Before a proprietary add-on is published, record:
+- the exact upstream source and publisher;
+- the license/EULA and redistribution rights;
+- package provenance and cryptographic integrity checks;
+- update and removal behavior;
+- whether the component is fetched directly from the vendor or built through a community recipe such as an AUR PKGBUILD.
+
+The user must be told when an application is proprietary and must explicitly select it. AUR helpers are convenience tools, not trust or signature mechanisms. Unreviewed AUR build recipes must not be added to the default image.
