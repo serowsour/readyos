@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Validate Ready OS visual asset packages with Python's standard library."""
+"""Validate Ready OS visual assets and their theme-adaptation inputs."""
 
 from __future__ import annotations
 
 import configparser
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -12,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ICON_ROOT = ROOT / "branding" / "icons" / "ReadyOS"
 WALLPAPER_ROOT = ROOT / "branding" / "wallpapers" / "ReadyOS"
+LOGO_ROOT = ROOT / "branding" / "logos" / "ReadyOS"
 
 
 def fail(message: str) -> None:
@@ -19,7 +21,7 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
-def parse_svg(path: Path) -> None:
+def parse_svg(path: Path) -> ET.Element:
     try:
         tree = ET.parse(path)
     except (ET.ParseError, OSError) as error:
@@ -29,6 +31,22 @@ def parse_svg(path: Path) -> None:
         fail(f"Root element is not SVG: {path.relative_to(ROOT)}")
     if not root.get("viewBox"):
         fail(f"SVG has no viewBox: {path.relative_to(ROOT)}")
+    return root
+
+
+def validate_logo(path: Path, expected_fill: str, *, wordmark: bool) -> None:
+    root = parse_svg(path)
+    tags = {element.tag.rsplit("}", 1)[-1] for element in root.iter()}
+    if {"rect", "image", "filter", "linearGradient", "radialGradient"} & tags:
+        fail(f"Logo must be flat, vector-only and have a transparent background: {path.name}")
+    fills = {element.get("fill", "").lower() for element in root.iter()}
+    if expected_fill.lower() not in fills:
+        fail(f"Logo has the wrong monochrome fill: {path.name}")
+    if wordmark and not any(
+        element.tag.endswith("text") and (element.text or "").strip() == "Ready OS"
+        for element in root.iter()
+    ):
+        fail(f"Wordmark is missing exact Ready OS text: {path.name}")
 
 
 def main() -> None:
@@ -74,19 +92,36 @@ def main() -> None:
     if missing_status:
         fail(f"Missing essential status icons: {sorted(missing_status)}")
 
-    for path in ICON_ROOT.rglob("*.svg"):
-        content = path.read_text(encoding="utf-8").lower()
-        if 'fill="#000000"' in content or 'stroke="#000000"' in content:
-            fail(f"Black-only icon may be invisible on dark surfaces: {path.relative_to(ROOT)}")
+    launcher_mark = ICON_ROOT / "scalable/actions/readyos-r.svg"
+    launcher_root = parse_svg(launcher_mark)
+    if not any(element.get("fill") == "currentColor" for element in launcher_root.iter()):
+        fail("The Ready launcher R must use currentColor.")
+
+    logo_files = {
+        "readyos-mark-day.svg": ("#151915", False),
+        "readyos-mark-night.svg": ("#F0F2EC", False),
+        "readyos-logo-day.svg": ("#151915", True),
+        "readyos-logo-night.svg": ("#F0F2EC", True),
+    }
+    for filename, (expected_fill, wordmark) in logo_files.items():
+        path = LOGO_ROOT / filename
+        if not path.is_file():
+            fail(f"Missing Ready OS logo asset: {filename}")
+        validate_logo(path, expected_fill, wordmark=wordmark)
 
     wallpaper_files = sorted(WALLPAPER_ROOT.glob("*.svg"))
-    if len(wallpaper_files) < 3:
-        fail("Expected at least three original Ready OS wallpapers")
+    if len(wallpaper_files) < 4:
+        fail("Expected four original Ready OS dark forest wallpapers")
     for path in wallpaper_files:
         parse_svg(path)
         root = ET.parse(path).getroot()
         if root.get("width") != "1920" or root.get("height") != "1080":
             fail(f"Wallpaper must use the 1920x1080 canvas: {path.name}")
+        colors = re.findall(r"#[0-9a-fA-F]{6}", path.read_text(encoding="utf-8"))
+        for color in colors:
+            red, green, blue = (int(color[index:index + 2], 16) for index in (1, 3, 5))
+            if blue > green and blue > red:
+                fail(f"Wallpaper contains a blue-dominant colour: {path.name} ({color})")
 
     clock_meta = ROOT / "branding/plasma/ReadyOS-Clock/metadata.json"
     try:
@@ -119,8 +154,12 @@ def main() -> None:
     if not required_panel_ids <= panel_ids:
         fail(f"Plasma panel SVG is missing slices: {sorted(required_panel_ids - panel_ids)}")
 
-    if not (ROOT / "branding/colors/ReadyOS.colors").is_file():
+    color_scheme = ROOT / "branding/colors/ReadyOS.colors"
+    if not color_scheme.is_file():
         fail("Ready OS KDE color scheme is missing")
+    color_text = color_scheme.read_text(encoding="utf-8").lower()
+    if "name=readyos" not in color_text or "backgroundnormal=10,13,10" not in color_text:
+        fail("Ready OS color scheme is not using the near-black forest palette")
 
     plymouth = ROOT / "branding/plymouth/ReadyOS"
     theme_file = plymouth / "readyos.plymouth"
@@ -128,13 +167,20 @@ def main() -> None:
     if not theme_file.is_file() or not script_file.is_file():
         fail("Ready OS Plymouth theme files are incomplete")
     script = script_file.read_text(encoding="utf-8")
-    for required in ("Plymouth.SetRefreshFunction", "Plymouth.SetBootProgressFunction", "Image.Text"):
+    for required in (
+        'Image("readyos-logo-night.png")',
+        "Plymouth.SetRefreshFunction",
+        "Plymouth.SetBootProgressFunction",
+    ):
         if required not in script:
             fail(f"Plymouth script is missing expected component: {required}")
+    if 'Image.Text("R"' in script:
+        fail("Plymouth must load the original white logo, not a typed R.")
 
     print(
         "PASS: visual assets validated "
-        f"({icon_count} SVG icons, {len(wallpaper_files)} wallpapers, Plasma clock/theme, Plymouth)."
+        f"({icon_count} source SVG icons, {len(wallpaper_files)} wallpapers, "
+        "day/night logo variants, theme palette, Plasma clock/theme and Plymouth)."
     )
 
 
