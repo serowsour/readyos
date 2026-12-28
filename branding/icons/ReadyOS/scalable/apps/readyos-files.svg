@@ -1,23 +1,3 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: CC0-1.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">Ready Files</title>
-  <defs>
-    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#172638"/>
-      <stop offset="1" stop-color="#09131f"/>
-    </linearGradient>
-    <linearGradient id="aqua" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#65f4d5"/>
-      <stop offset="1" stop-color="#20b9d1"/>
-    </linearGradient>
-    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#b39aff"/>
-      <stop offset="1" stop-color="#7166e9"/>
-    </linearGradient>
-  </defs>
-  <rect x="7" y="7" width="114" height="114" rx="27" fill="url(#tile)" stroke="#40536a" stroke-width="2"/>
-  <path d="M24 17h80" stroke="#9eb1c5" stroke-width="2" opacity=".12" stroke-linecap="round"/>
-  <path d="M27 43c0-5 4-9 9-9h24l10 10h22c5 0 9 4 9 9v32c0 6-4 10-10 10H37c-6 0-10-4-10-10V43Z" fill="url(#aqua)"/>
-  <path d="M29 55h69v30c0 6-4 10-10 10H39c-6 0-10-4-10-10V55Z" fill="#1a2e42" stroke="#73899f" stroke-width="4" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17h20l5 6h25v28H7Z"/><path d="M7 23h50"/></g></svg>
