@@ -6,9 +6,12 @@ a previously inspected disk layout into a reviewed Archinstall JSON plan.
 """
 from __future__ import annotations
 
+import json
 import re
+import shutil
+import subprocess
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 MIB = 1024 * 1024
@@ -399,6 +402,110 @@ def build_archinstall_config(
         "ntp": True,
     }
 
+
+
+def list_disk_layouts() -> list[DiskLayout]:
+    """Inspect candidate disks using read-only lsblk and parted commands."""
+    if not shutil.which("lsblk") or not shutil.which("parted"):
+        raise PlanError("lsblk and parted are required for disk inspection.")
+
+    command = [
+        "lsblk", "--json", "--bytes",
+        "--output",
+        "PATH,NAME,SIZE,TYPE,FSTYPE,PARTTYPE,PARTFLAGS,PARTUUID,PARTLABEL,"
+        "MOUNTPOINTS,RO,RM,MODEL,SERIAL,TRAN,PTTYPE",
+    ]
+    try:
+        result = subprocess.run(
+            command, capture_output=True, text=True, timeout=10, check=True
+        )
+        tree = json.loads(result.stdout)
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError) as error:
+        raise PlanError(f"Unable to inspect disks: {error}") from error
+
+    layouts: list[DiskLayout] = []
+    for item in tree.get("blockdevices", []):
+        if item.get("type") != "disk" or not item.get("path"):
+            continue
+        path = str(item["path"])
+        if path.startswith(("/dev/loop", "/dev/ram", "/dev/zram")):
+            continue
+        if bool(item.get("rm")) or bool(item.get("ro")):
+            continue
+
+        children = item.get("children") or []
+        mounted_current = any(
+            mount in ("/", "/boot", "/boot/efi", "/run/archiso/bootmnt")
+            for child in children
+            for mount in (child.get("mountpoints") or [])
+            if mount
+        )
+        if mounted_current:
+            continue
+
+        model = str(item.get("model") or "").strip()
+        serial = str(item.get("serial") or "").strip()
+        removable = bool(item.get("rm"))
+        read_only = bool(item.get("ro"))
+        parted_command = ["parted", "--machine", "--script", path, "unit", "B", "print", "free"]
+
+        try:
+            parted = subprocess.run(
+                parted_command, capture_output=True, text=True, timeout=10, check=True
+            )
+            layout = parse_parted_machine(
+                path,
+                parted.stdout,
+                model=model,
+                serial=serial,
+                removable=removable,
+                read_only=read_only,
+            )
+        except subprocess.CalledProcessError:
+            # A disk with no partition table may make parted exit non-zero.
+            # Accept it as blank only if lsblk independently reports no child
+            # partitions and no partition table.
+            if children or item.get("pttype"):
+                continue
+            try:
+                total = int(item.get("size") or 0)
+            except (TypeError, ValueError):
+                continue
+            if total < ROOT_MIN + 2 * GIB:
+                continue
+            start = MIB
+            end = total - MIB
+            layout = DiskLayout(
+                device=path,
+                size=total,
+                table=None,
+                sector_size=512,
+                model=model,
+                serial=serial,
+                partitions=(),
+                free_spaces=(FreeSpace(start, end - start),),
+                removable=removable,
+                read_only=read_only,
+            )
+        except (OSError, subprocess.SubprocessError, PlanError):
+            continue
+
+        mount_map: dict[str, tuple[str, ...]] = {}
+        for child in children:
+            child_path = child.get("path")
+            mountpoints = tuple(
+                str(mount) for mount in (child.get("mountpoints") or []) if mount
+            )
+            if child_path:
+                mount_map[str(child_path)] = mountpoints
+
+        partitions = tuple(
+            replace(part, mounted_at=mount_map.get(part.path, ()))
+            for part in layout.partitions
+        )
+        layouts.append(replace(layout, partitions=partitions))
+
+    return layouts
 
 def validate_archinstall_config(config: dict[str, Any], disk: DiskLayout) -> None:
     """Fail closed if a generated plan asks Archinstall to wipe the disk."""
