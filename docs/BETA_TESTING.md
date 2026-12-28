@@ -55,6 +55,11 @@ Do not use a physical disk containing personal data for destructive installation
 - [ ] System Settings opens.
 - [ ] Plasma System Monitor opens.
 - [ ] ReadyOS icon names resolve and missing icons fall back cleanly to Breeze/hicolor.
+- [ ] The Ready OS Regular layout creates a top panel with Kickoff, system tray and clock.
+- [ ] The bottom dock contains the Plasma task manager and is centered.
+- [ ] No duplicate stock panel remains after the layout is applied.
+- [ ] If the required Plasma widgets are unavailable, the original Plasma panel remains intact and the session is usable.
+- [ ] The initial layout is recognized as a geometry/widget preview; the custom translucent Plasma Style is still pending.
 
 ## Live-user privilege boundary
 
