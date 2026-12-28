@@ -1,8 +1,8 @@
 # Ready OS
 
-**Ready OS** is a planned Arch Linux-based distribution focused on adaptable desktop experiences, sensible resource usage, useful preinstalled software, and maintainable updates.
+**Ready OS** is an experimental Arch Linux-based distribution focused on adaptable desktop experiences, sensible resource usage, useful preinstalled software, and maintainable updates.
 
-> Project status: **architecture and early prototyping**. Ready OS is not yet a usable distribution. Do not install it on production hardware.
+> Project status: **Archiso KDE live-preview scaffold in development**. No ISO build or VM boot test has been completed yet. It is not an installable distribution; do not install it on production hardware.
 
 ## Project goals
 
@@ -30,15 +30,17 @@ These choices are related, but they are not the same setting.
 - `docs/ARCHITECTURE.md` — system architecture and design constraints.
 - `docs/ROADMAP.md` — staged development plan.
 - `docs/DECISIONS.md` — important technical decisions and their rationale.
-- `profiles/` — planned hardware and experience profile definitions.
+- `profiles/` — hardware, experience and visual-layout catalog.
+- `iso/` — Archiso baseline overlay, KDE package selection and live Welcome page.
+- `docs/BETA_TESTING.md` — required VM verification checklist.
 - `packaging/readyos-icons/` — initial Arch PKGBUILD recipe for the icon theme; a binary package has not yet been built.
 - `installer/` — planned installer configuration and implementation.
 - `branding/icons/ReadyOS/` — initial set of 16 original SVG app icons and freedesktop theme metadata; not yet integrated into a desktop image.
 - `docs/LICENSING_POLICY.md` — FOSS-first package, asset and trademark review policy.
 - `apps/` — planned Ready OS applications and utilities.
-- `.github/workflows/` — planned CI and release automation.
+- `.github/workflows/` — CI checks and manual Arch-container live ISO build workflow.
 
-Some planned directories and applications do not exist yet. The initial icon theme is the first implemented visual asset set; the full desktop experience is still not implemented.
+The first live desktop preview is being assembled by layering official Arch packages and Ready OS configuration over the upstream Archiso `baseline` profile. The custom two-panel shell, installer and full desktop application suite are not implemented.
 
 ## Development principles
 
@@ -51,4 +53,4 @@ Some planned directories and applications do not exist yet. The initial icon the
 
 ## Status
 
-The repository now includes an initial 16-icon ReadyOS SVG theme, an Arch PKGBUILD recipe (not yet built), and a draft FOSS-first licensing policy. A PKGBUILD recipe exists, but no binary package has been built and the icons have not yet been visually tested in KDE/XFCE/Openbox. No installer, custom desktop shell, signed package repository, or update client is implemented yet.
+The repository contains an Archiso KDE live-preview build scaffold, a 16-icon ReadyOS SVG theme, an icon PKGBUILD recipe, a FOSS-first licensing policy, a beta test plan and a manual GitHub Actions build workflow. The ISO and icon package have not yet been built; no VM boot test has passed. There is no Ready OS installer, custom two-panel shell, signed Ready OS repository or Update Center yet.
