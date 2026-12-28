@@ -14,11 +14,11 @@ The project is being built in small, testable steps. This repository contains th
 ## The next visual preview, in source
 
 - A native GTK 4 Ready OS Live Preview window. The live session is being changed so it no longer opens the HTML welcome page.
-- A larger original SVG icon family for applications, volume, battery, network, Bluetooth, power, devices and folders.
-- Three quiet desktop wallpapers, a dark teal color scheme, a compact localized clock and a rounded Plasma theme.
+- An original SVG icon family for applications, volume, battery, network, Bluetooth, power, devices and folders.
+- Three quiet desktop wallpapers, a dark teal color scheme, and a compact, background-free desktop clock positioned near the upper centre. The latest source also requests separate floating top and bottom panels; actual Plasma runtime behavior still needs VM validation.
 - A Plymouth startup animation, with the upstream Archiso bootloader configuration retained (GRUB for UEFI; the upstream BIOS path).
 
-GitHub Actions built and uploaded the Preview 0.2 ISO (run 156). The image includes these source changes, but a fresh VM boot and graphical runtime test are still required.
+GitHub Actions Live Beta Build run 200 successfully built and uploaded `readyos-live-preview-0.2` (artifact ID `18088264945`, 1,569,758,514 bytes, SHA-256 `dc7e7ba73b366d4213ffede8e8cc75b490762aca921cd2600cfb7110ea6b9577`). It was built from source commit `a336d4493649f5053cb071726871e6cdc02abbd7`. The current `main` branch contains a later compact-clock and panel-layout correction (merge commit `79bc09f4b9b8d03461eef044a786ef5e74bd5464`), so the run-200 ISO does **not** contain that latest change. Rebuild and boot the latest main commit before treating the new clock/panels as part of the ISO. No VM boot or graphical runtime test is claimed.
 
 ## What is not ready yet
 
