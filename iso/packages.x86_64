@@ -4,7 +4,6 @@
 # Firmware and CPU microcode bundles are deliberately not requested in this FOSS-first preview.
 
 # KDE Plasma desktop and core applications
-qt6-tools
 plasma-desktop
 plasma-workspace
 sddm
@@ -21,6 +20,7 @@ plasma-pa
 polkit-kde-agent
 
 # Network and desktop portals
+glib2
 networkmanager
 wpa_supplicant
 xdg-desktop-portal
