@@ -1,15 +1,19 @@
-# ReadyOS icon theme
+# Ready OS icon theme
 
-**Ready OS Visual System — icon family v0.2**
+Original Ready OS-owned SVG icons for applications, actions, status, devices and places.
 
-Original scalable SVG icons with a consistent rounded line language, teal highlights, pale neutral contours and restrained violet secondary accents. The icons use transparent backgrounds and no black-filled silhouettes, so they remain legible on dark graphite surfaces.
+## Theme adaptation
+
+All Ready OS-owned SVG artwork is normalised during Arch package/image assembly: fixed paint colours, including the former teal and violet details, are replaced with SVG `currentColor`. Plasma can then render the same icon artwork using the foreground colour of the active desktop theme instead of baking a dark-mode colour into the file.
+
+The normalizer preserves `none`, transparent paints and layout geometry. This transformation is applied only to the Ready OS-owned icon theme. Third-party application logos and upstream icon artwork are not recoloured.
 
 ## Families
 
 - `scalable/apps`: Ready OS applications and main navigation.
-- `scalable/actions`: volume, search, power, notifications and common actions.
+- `scalable/actions`: volume, search, power, notifications and common actions. Includes the standalone Ready `R` launcher mark.
 - `scalable/status`: battery, network, Bluetooth and microphone status.
 - `scalable/devices`: audio devices, display, keyboard, mouse and camera.
 - `scalable/places`: home, folders and trash.
 
-Icons are authored as independent SVG artwork, not crops of a generated mock-up or copies of third-party brand marks. The artwork is dedicated under CC0-1.0; this does not change the license of the Ready OS source code, upstream apps or trademarks.
+Original artwork is dedicated under CC0-1.0. This does not change the license of Ready OS source code, upstream apps or trademarks.
