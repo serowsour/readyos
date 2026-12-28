@@ -1,8 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Ready OS Welcome
-Comment=Read about the Ready OS Live Beta preview
-Exec=firefox --new-window file:///usr/share/readyos/welcome.html
+Name=Ready OS Live Preview
+Comment=Explore this experimental Ready OS desktop preview
+Exec=readyos-welcome
 Icon=readyos-welcome
 Terminal=false
 Categories=System;Documentation;
+StartupNotify=true
