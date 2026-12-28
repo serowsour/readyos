@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: 0BSD
+# One-shot, read-only health scan. It exits immediately and leaves no daemon.
+
+set -Eeuo pipefail
+umask 077
+
+STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+STATE_DIR="$STATE_HOME/readyos"
+OUTPUT="$STATE_DIR/health-report.txt"
+TMP_FILE=""
+
+cleanup() {
+  [[ -n "$TMP_FILE" && -e "$TMP_FILE" ]] && rm -f -- "$TMP_FILE"
+}
+trap cleanup EXIT
+
+mkdir -p -m 0700 -- "$STATE_DIR"
+TMP_FILE="$(mktemp "$STATE_DIR/.health-report.XXXXXX")"
+
+{
+  printf 'READY OS SYSTEM HEALTH\n'
+  printf 'Generated: %s\n\n' "$(date --iso-8601=seconds 2>/dev/null || date)"
+
+  printf '[LOAD]\n'
+  if [[ -r /proc/loadavg ]]; then
+    IFS= read -r line < /proc/loadavg
+    printf '%s\n' "$line"
+  else
+    printf 'Unavailable\n'
+  fi
+  printf '\n[MEMORY]\n'
+  if [[ -r /proc/meminfo ]]; then
+    awk '
+      /^MemTotal:/ { total=$2 }
+      /^MemAvailable:/ { available=$2 }
+      END {
+        if (total > 0) {
+          printf "Total: %.1f MiB\n", total / 1024
+          printf "Available: %.1f MiB\n", available / 1024
+          if (available > 0) printf "Available ratio: %.0f%%\n", 100 * available / total
+        } else {
+          print "Unavailable"
+        }
+      }
+    ' /proc/meminfo
+  else
+    printf 'Unavailable\n'
+  fi
+
+  printf '\n[STORAGE]\n'
+  if command -v df >/dev/null 2>&1; then
+    df -hP "$HOME" 2>/dev/null | tail -n 1 || printf 'Unavailable\n'
+  else
+    printf 'Unavailable\n'
+  fi
+
+  printf '\n[FAILED SYSTEM UNITS]\n'
+  if command -v systemctl >/dev/null 2>&1; then
+    failed="$(systemctl --failed --no-legend --no-pager 2>/dev/null || true)"
+    printf '%s\n' "${failed:-None reported}"
+  else
+    printf 'Unavailable\n'
+  fi
+
+  printf '\n[SAFE GUIDANCE]\n'
+  printf '%s\n'     '- No process was terminated.'     '- No service, kernel setting or power profile was changed.'     '- No cache, temporary directory or user file was deleted.'     '- Review memory pressure and failed units before making a change.'
+} > "$TMP_FILE"
+
+chmod 0600 "$TMP_FILE"
+mv -f -- "$TMP_FILE" "$OUTPUT"
+TMP_FILE=""
+exit 0
