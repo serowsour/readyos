@@ -53,3 +53,21 @@ The default Ready OS image and official Ready OS package repository will contain
 Ready OS will reuse the installed upstream Archiso `baseline` profile for bootloader, kernel, live-medium and pacman infrastructure, then apply a Ready OS package list and root-filesystem overlay. The first target is Normal/KDE Plasma. The Ready OS build removes baseline SSH, cloud-init and systemd-networkd/resolved startup presets and enables NetworkManager for the desktop. It keeps official Arch repositories and pacman; Ready OS is a layer over Arch, not a fork or replacement package manager.
 
 The first deliverable is an ephemeral live desktop preview, not an installer. It must not be described as a validated beta until the ISO is built and passes the disposable-VM test plan.
+
+
+## ADR-010: Keep the live preview native and desktop-specific
+**Status:** Accepted
+
+The live Ready OS introduction is a native GTK 4 application, not a local HTML page opened in a browser. The HTML welcome page may be reused later as website content, but it is not the live desktop shell. The first visual refresh targets KDE Plasma 6 and reuses upstream panel and task-manager applets, with an independent XFCE session adapter.
+
+The KDE Regular preview uses the official Icons-Only Task Manager, a Ready OS clock plasmoid, an original color scheme, a rounded desktop theme and original wallpapers. A desktop-specific adapter must not be reused across XFCE/Openbox unless those desktop APIs explicitly support it.
+
+## ADR-011: Use Plymouth for the live boot animation; keep boot diagnostics available
+**Status:** Proposed pending boot validation
+
+The live image may use an original script-based Plymouth theme. The build integrates the Plymouth initramfs hook after the Archiso graphics/KMS hook and adds quiet/splash arguments to the upstream GRUB UEFI and BIOS boot configuration. Escape-to-verbose behavior and a fallback path are release requirements. The installed-system bootloader choice is a separate future installer decision; the live ISO boot menu alone does not establish that.
+
+## ADR-012: Keep Brave and AUR helpers outside the unreviewed base image
+**Status:** Accepted
+
+Firefox is removed from the live package selection. Brave is the intended browser, but its Arch packaging route currently uses community AUR packaging rather than an official Arch repository package. AUR helpers such as yay do not make AUR PKGBUILDs official or automatically trusted. Brave and yay may be offered later as an explicit optional component after the exact PKGBUILD, upstream source, checksum/signature path, license notices and update lifecycle are reviewed. The base live image must not silently install unreviewed AUR scripts or proprietary binaries.
