@@ -18,6 +18,7 @@ while IFS= read -r script; do
 done < <(find "$ROOT_DIR/scripts" -maxdepth 1 -type f -name '*.sh' -print)
 
 bash -n "$OVERLAY/usr/local/lib/readyos/prepare-live-user" || fail "Live user setup script has invalid shell syntax."
+bash -n "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fail "Plasma layout applier has invalid shell syntax."
 
 duplicates="$(grep -Ev '^[[:space:]]*(#|$)' "$PACKAGE_LIST" | sort | uniq -d || true)"
 [[ -z "$duplicates" ]] || fail "Duplicate package entries found: $duplicates"
@@ -55,6 +56,8 @@ required_files=(
   "$OVERLAY/usr/share/readyos/welcome.html"
   "$OVERLAY/usr/share/readyos/beta-info.txt"
   "$OVERLAY/usr/share/applications/readyos-welcome.desktop"
+  "$ROOT_DIR/branding/plasma/ReadyOS-Regular/metadata.json"
+  "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"
 )
 for file in "${required_files[@]}"; do
   [[ -f "$file" ]] || fail "Required live overlay file is missing: $file"
@@ -65,6 +68,11 @@ grep -Fq 'Session=plasma' "$OVERLAY/etc/sddm.conf.d/10-readyos-live.conf" || fai
 grep -Fq 'Theme=ReadyOS' "$OVERLAY/etc/skel/.config/kdeglobals" || fail "New live users must receive the ReadyOS icon theme."
 grep -Fq 'X-KDE-autostart-after=panel' "$OVERLAY/etc/skel/.config/autostart/readyos-regular-layout.desktop" || fail "ReadyOS layout must run after the Plasma panel."
 grep -Fq 'qdbus6' "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fail "ReadyOS layout applier must use qdbus6."
+grep -Fq 'org.kde.plasma.kickoff' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must include the KDE launcher."
+grep -Fq 'org.kde.plasma.taskmanager' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS bottom dock must include the task manager."
+if grep -Eq '\\.(floating|opacity)[[:space:]]*=' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"; then
+  fail "The Plasma scripting API does not expose these unsupported panel properties."
+fi
 grep -Fq 'NOPASSWD' "$OVERLAY/etc/sudoers.d/10-readyos-live" || fail "The live sudoers rule is missing."
 grep -Fq 'live image only' "$OVERLAY/etc/sudoers.d/10-readyos-live" || fail "The live sudoers rule must be labelled as live-only."
 
