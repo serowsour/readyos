@@ -231,3 +231,94 @@ Turn the current command-line/rescue ISO scaffold into a bootable, FOSS-first Re
 - Apply the layout automatically only in the ephemeral live user's first session, after Plasma has started.
 - Check every required built-in widget exists before changing any existing panel; retain the upstream layout if a required widget is unavailable.
 - Do not claim visual correctness until a VM screenshot and interaction test are performed.
+
+
+## 2026-12-28 — Phase 2 implementation: Archiso KDE Live Beta scaffold
+
+**Work type:** Archiso profile overlay, KDE live-session configuration, Plasma layout template, catalog validation and CI build automation  
+**Status:** Source scaffold implemented; ISO build and boot validation are still pending
+
+### Architecture implemented
+- Reuse the installed official Archiso `baseline` profile for bootloader, kernel, live-media and package infrastructure. The Ready OS build copies this upstream profile into a temporary workspace; it does not fork Arch Linux or replace pacman.
+- Preserve Arch pacman configuration, official repositories and package signature policy inherited from the Archiso profile.
+- Add an explicit x86_64 KDE Plasma/Wayland package set with SDDM, NetworkManager, PipeWire/WirePlumber, Firefox, core KDE apps, diagnostics and the ReadyOS icon theme.
+- Remove the baseline `openssh` and `cloud-init` package entries, SSH unit enablement and permissive SSH config, plus the baseline `systemd-networkd`/`systemd-resolved` service/socket/wait-online enablement. Enable NetworkManager as the live desktop's network manager.
+- Create a temporary `readyos` live account (UID 1000) before SDDM starts. Passwordless wheel sudo is deliberately limited to the live image; it is not an installed-system policy.
+- Configure SDDM autologin to the Plasma session, provide the ReadyOS icon theme and a local Welcome page, and add shortcuts for the included desktop tools.
+- Add an initial Ready OS Regular Plasma layout template: top information panel and bottom centered task dock, using built-in KDE widgets. The first-run layout applier runs only in the temporary live account, checks required widgets before panel replacement, and preserves the stock panel if widget prerequisites are missing.
+- The panel script uses only properties documented by the Plasma scripting API. Panel opacity/floating is not set by the script; a separate Plasma Style is still required for the final glass appearance.
+- Use `gdbus` from Arch's `glib2` package for the Plasma D-Bus call, avoiding a separate Qt development-tools package solely to obtain `qdbus6`.
+- Extend the profile catalog with Gamer and Streamer modes, optional gaming/streaming bundles and Simple/Regular/Custom visual-layout identifiers.
+
+### Files created
+- `iso/airootfs/etc/sddm.conf.d/10-readyos-live.conf`
+- `iso/airootfs/etc/systemd/system/readyos-live-user.service`
+- `iso/airootfs/etc/sudoers.d/10-readyos-live`
+- `iso/airootfs/etc/skel/.config/kdeglobals`
+- `iso/airootfs/etc/skel/.config/autostart/readyos-welcome.desktop`
+- `iso/airootfs/etc/skel/.config/autostart/readyos-regular-layout.desktop`
+- `iso/airootfs/usr/local/lib/readyos/prepare-live-user`
+- `iso/airootfs/usr/local/lib/readyos/apply-plasma-layout`
+- `iso/airootfs/usr/share/readyos/beta-info.txt`
+- `iso/airootfs/usr/share/readyos/welcome.html`
+- ReadyOS desktop launchers in `iso/airootfs/usr/share/applications/`
+- `branding/plasma/ReadyOS-Regular/metadata.json`
+- `branding/plasma/ReadyOS-Regular/contents/layout.js`
+- `docs/BETA_TESTING.md`
+- `.github/workflows/build-beta.yml`
+
+### Files updated
+- `scripts/build-iso.sh`
+- `scripts/check-profile.sh`
+- `scripts/validate-catalog.py`
+- `iso/packages.x86_64`
+- `profiles/catalog.json`
+- `branding/icons/ReadyOS/index.theme`
+- `README.md`
+- `READY_OS_MASTER_PLAN.md`
+- `docs/ARCHITECTURE.md`
+- `docs/DECISIONS.md`
+- `docs/ROADMAP.md`
+- `iso/README.md`
+- `docs/BETA_TESTING.md`
+- `.github/workflows/build-beta.yml`
+- `docs/DEVLOG.md`
+
+### Validation actually performed
+- The profile catalog parsed as JSON and its references passed a custom structural check: 3 hardware profiles, 5 experience modes, 3 desktop adapters, 5 application bundles and 3 visual layout presets.
+- GitHub Actions `Ready OS CI` run 109 completed successfully on commit `c0579e17ef10d8c945fe48ca198e94b64c5a7e87`. Its steps for Bash syntax, profile checks and ShellCheck passed.
+- GitHub Actions `Ready OS CI` run 108 also completed successfully on commit `3551932581c3cd42d149c2814ce4aa90dcbc87c6`.
+- The Ready OS Live Beta Build run `52317864620` (run 18, commit `3551932581c3cd42d149c2814ce4aa90dcbc87c6`) was still `in_progress` at the time of this log update. No artifact was listed by the Actions artifacts endpoint at that time.
+- The build workflow combines package preflight, desktop-file validation, ShellCheck, `mkarchiso` and ISO/checksum upload. These steps have **not** yet been confirmed as completed on the current gdbus-based profile.
+- No ISO artifact is confirmed. No QEMU/VM boot, graphical screenshot, audio/network runtime test or physical hardware test has been performed.
+- No Ready OS installer, Update Center, signed Ready OS repository, recovery flow or finished translucent Plasma Style is implemented.
+
+### Important limitations
+- This is an experimental live desktop preview scaffold, not a complete installable beta.
+- The live user/passwordless sudo configuration is temporary and must never be copied into an installed system.
+- The FOSS-first package list is not a full legal audit. The complete resolved package list, firmware, fonts, browser components, codecs, trademarks and third-party notices still require review before a FOSS-only distribution claim.
+- The current two-panel layout is a first Plasma scripting implementation. Its rendering and rollback behavior must be verified in a disposable VM.
+- The build depends on the exact current upstream Archiso baseline profile and official Arch repositories; a successful CI build must still be followed by a VM boot test.
+
+### Key commit references
+- Phase 2 plan: `0d1c81e91cbf4179d6c0ef9f7680fcc3ddb7e0d7`
+- ReadyOS live package list: `c7c04decf03132bc1c33dd3ccdab7a4b2e11d8f6`
+- Archiso build script: `1425eca65ac439064afff50ac9739aa8bce51203` (initial); later hardening included `81fec7210b0893ff19867b5843a4e806773f21f8`, `eb7b866690765012a5c94fd40595c3c55a14cd6c`, `5a110d23085c70afca549255317b2bdf51d63591`, `5319fb3ab2e26fa60c5a84ed2980f2feeee420f8`
+- Live account and Welcome overlay: see the individual file commits beginning `1e2c522e2e79999bd6c88f2e7862a035ddab7f53` through `bc2e1d3d7a18cbcffdeda4c30270891c6c9465d1`.
+- Catalog and catalog checks: `f755fba25e080358e69ab471f0485ac205150ca3`, `dcc1ecd09266caf65380c9ec1583d693639322d2`, `a680fc55c6f4b9ba0a19e5885dd31a2129a1ce0e`
+- Archiso service hardening: `81fec7210b0893ff19867b5843a4e806773f21f8`, `eb7b866690765012a5c94fd40595c3c55a14cd6c`
+- Beta workflow initial setup: `5030f2fb2b7b233deb63ad49584748507b90ba64`
+- Plasma layout metadata/script: `d5c02197b2a871e2c1bcfe66e786d6790d017275`, `4be7e9029fd5b1ed558fa07ebb5730b5691028de`
+- Plasma layout first-session runner and autostart: `2efa031a2894b4a942a746e3b3809bbc3de55ebf`, `a0452c68311ab59ca7d93e09276ac9905576ae64`
+- Plasma API correction: `8f293e69c71523f47ec59affb10e041aed03e90d`
+- Lightweight GLib D-Bus switch: `c7c04decf03132bc1c33dd3ccdab7a4b2e11d8f6`, `751ea7f838018013306e8363e50b6037803f2942`, `86f09dc150e4948f76c505361a0d8ab90a7654aa`
+- Latest beta workflow concurrency control: `4430c40cff7b3d4ac8ce166fa6fae3325b59c10b`
+- Latest known Ready OS CI success: run 109, `c0579e17ef10d8c945fe48ca198e94b64c5a7e87`
+- Latest known live ISO build status: run 18, ID `52317864620`, still in progress at logging time.
+
+### Next required release gates
+1. Confirm or repair the Archiso build until a reproducible ISO and SHA-256 artifact exist.
+2. Boot the ISO in a disposable UEFI VM and test SDDM, account creation, KDE, panels, network, audio, browser and shutdown.
+3. Fix all runtime failures and repeat the build/VM test.
+4. Only then consider an installer design and separately test storage operations in disposable VMs.
+5. Produce a complete resolved-package SPDX SBOM and third-party notice set before making FOSS/legal compliance claims.
