@@ -1,8 +1,8 @@
 [ContrastEffect]
 enabled=true
-contrast=0.25
-intensity=1.5
-saturation=1.35
+contrast=0.15
+intensity=1.05
+saturation=1.05
 
 [BlurBehindEffect]
-enabled=true
+enabled=false
