@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Ready OS Welcome
-Comment=Welcome to the Ready OS Live Beta
-Exec=firefox --new-window file:///usr/share/readyos/welcome.html
+Name=Ready OS Live Preview
+Comment=Open the native Ready OS introduction after the desktop is ready
+Exec=readyos-welcome
 Icon=readyos-welcome
 Terminal=false
 X-KDE-autostart-after=panel
