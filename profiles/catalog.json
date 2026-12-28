@@ -149,6 +149,50 @@
           "bundle_id": "creative-tools"
         }
       ]
+    },
+    {
+      "id": "gamer",
+      "name": "Gamer",
+      "description": "Gaming-focused shortcuts and optional gaming software, while preserving essential system services.",
+      "ui_family": "gamer",
+      "supported_desktops": [
+        "openbox",
+        "xfce",
+        "kde"
+      ],
+      "customization_levels": [
+        "simple",
+        "advanced",
+        "expert"
+      ],
+      "features": [
+        "game-launchers",
+        "game-mode-integration",
+        "performance-overlay",
+        "reversible-focus-session"
+      ]
+    },
+    {
+      "id": "streamer",
+      "name": "Streamer",
+      "description": "Streaming-focused workspace with optional capture, audio and broadcast tools.",
+      "ui_family": "streamer",
+      "supported_desktops": [
+        "openbox",
+        "xfce",
+        "kde"
+      ],
+      "customization_levels": [
+        "simple",
+        "advanced",
+        "expert"
+      ],
+      "features": [
+        "obs-shortcuts",
+        "audio-routing-shortcuts",
+        "capture-tools",
+        "reversible-focus-session"
+      ]
     }
   ],
   "application_bundles": [
@@ -182,6 +226,15 @@
       "selection": "optional",
       "packages": [],
       "note": "GPU-specific support and multilib requirements must be handled explicitly."
+    },
+    {
+      "id": "streaming-tools",
+      "name": "Streaming tools",
+      "selection": "optional",
+      "packages": [
+        "obs-studio"
+      ],
+      "note": "Optional FOSS bundle candidate. Exact runtime dependencies, capture-device support and license notices require release review."
     }
   ],
   "regular_gui": {
@@ -238,5 +291,25 @@
       "available_storage_bytes"
     ],
     "thresholds": "TBD_AFTER_BENCHMARKS"
-  }
+  },
+  "visual_layout_presets": [
+    {
+      "id": "simple",
+      "name": "Simple",
+      "status": "planned",
+      "description": "Familiar, clear layout with original Ready OS artwork."
+    },
+    {
+      "id": "regular",
+      "name": "Regular",
+      "status": "preview",
+      "description": "Ready OS dark visual identity; first preview uses upstream KDE Plasma with Breeze Dark and ReadyOS icons, not the finished two-panel shell."
+    },
+    {
+      "id": "custom",
+      "name": "Custom",
+      "status": "planned",
+      "description": "Advanced user-composed desktop layout. Final scope remains subject to product approval."
+    }
+  ]
 }
