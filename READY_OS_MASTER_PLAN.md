@@ -191,8 +191,8 @@ Avoid duplicate applications unless the user chooses them.
 
 ### Browser policy
 
-- **Default browser candidate: Firefox**, subject to auditing the exact Arch package, bundled components, trademark conditions and required notices.
-- Brave is not part of the initial FOSS default; any later inclusion requires a component-level license and trademark review of the exact build.
+- **Default browser selected by the project owner: Brave.** The target is to preinstall it in the future live ISO; it is not bundled in the current image.
+- Arch's documented Brave route uses a community AUR recipe, not an official Arch repository package. Ready OS must maintain/review a pinned package recipe, verify vendor source/signature, inspect the exact component licences and confirm redistribution rights before including the binary. Do not put an AUR helper in the base ISO.
 - Do not preinstall proprietary DRM modules, codecs or extensions in the FOSS default. Firefox may obtain third-party content-decryption modules for some media features; keep these outside the FOSS image and disclose any user-selected external component separately.
 - Do not silently add extra browsers.
 
@@ -391,7 +391,7 @@ Ready OS must create an original identity rather than directly recreating Window
 - widgets and control center;
 - wallpapers and optional sounds.
 
-Regular layout is the flagship KDE experience: two original bars, top and bottom, with a modern dark glass/futuristic aesthetic. Transparency and blur must be configurable and reduced or disabled on hardware that cannot handle them well.
+Regular layout is the flagship KDE experience: one floating, continuous top bar and a bottom application dock. Use near-black graphite with restrained forest-green/sage accents, not blue. Plasma's adaptive panel mode should make the top bar opaque and flush with a window that touches it; the dock should dodge windows and disappear behind fullscreen content. Keep blur off and avoid glass-heavy effects.
 
 Simple layout should be familiar and clear, but use original artwork and a distinct composition rather than copying Windows 10.
 
@@ -513,7 +513,7 @@ Current state as of 2026-12-28:
 - The first-party Rust/GTK sources live in `serowsour/ready_apps`. Calc, Notes and Clock fixes have been merged after full workspace CI. Gallery and Update Agent have source-level fixes under CI/review; neither is yet packaged into the ISO or a signed Ready OS repository.
 - `serowsour/readyupdates` contains the operational contract only. It has no published packages, pacman repository database or signing keys. No production package/repository signing has been configured.
 - There is **no supported graphical installer**, no tested installed-system GRUB configuration, no disk partitioning/encryption flow, and no tested recovery/rollback system. The live Archiso boot menu is not evidence that an installed system boots correctly.
-- Brave remains unbundled; its AUR/community packaging route must stay clearly separate from official Arch and Ready OS packages.
+- Brave is the selected default-browser target but remains unbundled until the exact vendor package, signatures, component licences and redistribution rights have been reviewed. Do not install an AUR helper in the base ISO.
 - Gamer/Streamer integration, Ready CLI, signed Ready OS major/minor update channels, App Center, backup/recovery, full first-party system app bundle, and release-grade SBOM/licensing audit remain incomplete.
 
 Do not describe the project as installable, signed, VM-validated, or release-ready. The Preview 0.2 ISO artifact is a verified CI build, not a verified working installation.
