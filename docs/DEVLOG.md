@@ -590,3 +590,9 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 4. Add automated tests for the installer plan and keep all destructive execution disabled until independent review and VM tests.
 5. Configure and validate firewalld/Plasma Firewall policies before enabling the service by default.
 6. Re-run the Archiso visual Preview build; test the image before making it available to download.
+
+
+### Review checkpoint
+- Draft pull request #1: https://github.com/serowsour/readyos/pull/1
+- The PR is open and unmerged. GitHub currently reports `mergeable=false`; reconcile the branch/base state and complete review before merging.
+- Rust CI run 2 is green. No new ISO build was started after the product/app additions, and no ISO artifact is available from this branch.
