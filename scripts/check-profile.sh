@@ -3,6 +3,7 @@ set -Eeuo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 PACKAGE_LIST="$ROOT_DIR/iso/packages.x86_64"
+OVERLAY="$ROOT_DIR/iso/airootfs"
 
 fail() {
   printf 'FAIL: %s\n' "$*" >&2
@@ -10,10 +11,13 @@ fail() {
 }
 
 [[ -f "$PACKAGE_LIST" ]] || fail "Package list not found."
+[[ -d "$OVERLAY" ]] || fail "Archiso root filesystem overlay not found."
 
 while IFS= read -r script; do
   bash -n "$script" || fail "Shell syntax check failed: $script"
 done < <(find "$ROOT_DIR/scripts" -maxdepth 1 -type f -name '*.sh' -print)
+
+bash -n "$OVERLAY/usr/local/lib/readyos/prepare-live-user" || fail "Live user setup script has invalid shell syntax."
 
 duplicates="$(grep -Ev '^[[:space:]]*(#|$)' "$PACKAGE_LIST" | sort | uniq -d || true)"
 [[ -z "$duplicates" ]] || fail "Duplicate package entries found: $duplicates"
@@ -21,4 +25,49 @@ duplicates="$(grep -Ev '^[[:space:]]*(#|$)' "$PACKAGE_LIST" | sort | uniq -d || 
 invalid="$(grep -Ev '^[[:space:]]*(#|$)' "$PACKAGE_LIST" | grep -Ev '^[a-zA-Z0-9@._+-]+$' || true)"
 [[ -z "$invalid" ]] || fail "Invalid package name entries found: $invalid"
 
-printf 'PASS: shell syntax and package list checks completed.\n'
+required_packages=(
+  plasma-desktop
+  sddm
+  networkmanager
+  firefox
+  pipewire
+  pipewire-audio
+  pipewire-pulse
+  wireplumber
+  dolphin
+  konsole
+  systemsettings
+  plasma-systemmonitor
+)
+for package in "${required_packages[@]}"; do
+  grep -Fxq -- "$package" "$PACKAGE_LIST" || fail "Required beta package is missing: $package"
+done
+
+required_files=(
+  "$OVERLAY/etc/sddm.conf.d/10-readyos-live.conf"
+  "$OVERLAY/etc/systemd/system/readyos-live-user.service"
+  "$OVERLAY/etc/sudoers.d/10-readyos-live"
+  "$OVERLAY/usr/local/lib/readyos/prepare-live-user"
+  "$OVERLAY/etc/skel/.config/kdeglobals"
+  "$OVERLAY/usr/share/readyos/welcome.html"
+  "$OVERLAY/usr/share/readyos/beta-info.txt"
+  "$OVERLAY/usr/share/applications/readyos-welcome.desktop"
+)
+for file in "${required_files[@]}"; do
+  [[ -f "$file" ]] || fail "Required live overlay file is missing: $file"
+done
+
+grep -Fq 'User=readyos' "$OVERLAY/etc/sddm.conf.d/10-readyos-live.conf" || fail "SDDM must autologin the temporary readyos account."
+grep -Fq 'Session=plasma' "$OVERLAY/etc/sddm.conf.d/10-readyos-live.conf" || fail "SDDM must start the Plasma session."
+grep -Fq 'Theme=ReadyOS' "$OVERLAY/etc/skel/.config/kdeglobals" || fail "New live users must receive the ReadyOS icon theme."
+grep -Fq 'NOPASSWD' "$OVERLAY/etc/sudoers.d/10-readyos-live" || fail "The live sudoers rule is missing."
+grep -Fq 'live image only' "$OVERLAY/etc/sudoers.d/10-readyos-live" || fail "The live sudoers rule must be labelled as live-only."
+
+# No explicit proprietary apps or separate firmware bundles may be added here.
+for forbidden in steam reaper linux-firmware linux-firmware-amdgpu linux-firmware-intel linux-firmware-marvell amd-ucode intel-ucode sof-firmware; do
+  if grep -Fxq -- "$forbidden" "$PACKAGE_LIST"; then
+    fail "Package list explicitly includes a proprietary app/firmware bundle: $forbidden"
+  fi
+done
+
+printf 'PASS: shell syntax, package list, desktop packages and live overlay checks completed.\n'
