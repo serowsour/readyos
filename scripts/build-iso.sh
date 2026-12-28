@@ -40,6 +40,34 @@ trap 'rm -rf -- "$PROFILE_DIR"' EXIT
 info "Preparing an isolated copy of the upstream Archiso profile"
 cp -a -- "$ARCHISO_PROFILE/." "$PROFILE_DIR/"
 
+info "Removing baseline cloud-init, SSH and systemd-networkd presets"
+sed -i -e '/^cloud-init$/d' -e '/^openssh$/d' "$PROFILE_DIR/packages.x86_64"
+
+BASE_SYSTEMD_DIR="$PROFILE_DIR/airootfs/etc/systemd/system"
+# The upstream baseline profile enables sshd with password/root login allowed.
+# Remove SSH from this desktop preview and remove its permissive Archiso drop-in.
+# It also enables systemd-networkd/resolved; Ready OS uses NetworkManager instead.
+find "$BASE_SYSTEMD_DIR" -type l \\
+  \\( -name 'sshd.service' -o -name 'sshd.socket' \\
+  -o -name 'systemd-networkd.service' -o -name 'systemd-networkd.socket' \\
+  -o -name 'systemd-networkd-wait-online.service' -o -name 'systemd-resolved.service' \\
+  \\) -delete
+rm -rf -- \\
+  "$BASE_SYSTEMD_DIR/cloud-init.target.wants" \\
+  "$BASE_SYSTEMD_DIR/systemd-networkd-wait-online.service.d"
+rm -f -- "$PROFILE_DIR/airootfs/etc/ssh/sshd_config.d/10-archiso.conf"
+
+if grep -Fxq 'openssh' "$PROFILE_DIR/packages.x86_64"; then
+  fail "OpenSSH must not be included in the Ready OS desktop preview."
+fi
+if find "$BASE_SYSTEMD_DIR" -type l \\
+  \\( -name 'sshd.service' -o -name 'sshd.socket' \\
+  -o -name 'systemd-networkd.service' -o -name 'systemd-networkd.socket' \\
+  -o -name 'systemd-networkd-wait-online.service' -o -name 'systemd-resolved.service' \\
+  \\) -print -quit | grep -q .; then
+  fail "Conflicting SSH/networkd service enablement remains in the upstream profile."
+fi
+
 info "Adding Ready OS packages from official Arch repositories"
 while IFS= read -r package || [[ -n "$package" ]]; do
   package="${package%%#*}"
