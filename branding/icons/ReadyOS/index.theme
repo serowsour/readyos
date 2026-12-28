@@ -1,8 +1,8 @@
 [Icon Theme]
 Name=ReadyOS
-Comment=Original Ready OS dark cyan and violet application icons
+Comment=Original dual-tone Ready OS icons for dark and light interfaces
 Inherits=breeze,hicolor
-Directories=scalable/apps
+Directories=scalable/apps,scalable/actions,scalable/status,scalable/devices,scalable/places
 
 [scalable/apps]
 Size=48
@@ -10,3 +10,31 @@ Type=Scalable
 MinSize=16
 MaxSize=512
 Context=Applications
+
+[scalable/actions]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Actions
+
+[scalable/status]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Status
+
+[scalable/devices]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Devices
+
+[scalable/places]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Places
