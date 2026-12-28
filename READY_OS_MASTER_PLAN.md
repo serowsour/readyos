@@ -1,6 +1,6 @@
 # READY OS — Master Product Plan
 
-**Status:** Product proposal / draft awaiting owner approval  
+**Status:** Active working specification; implementation authorized; unresolved product decisions remain provisional  
 **Version:** 0.2-draft  
 **Base:** Arch Linux, initially x86_64  
 **Repository:** https://github.com/serowsour/readyos
@@ -191,7 +191,7 @@ Avoid duplicate applications unless the user chooses them.
 
 - **Default browser candidate: Firefox**, subject to auditing the exact Arch package, bundled components, trademark conditions and required notices.
 - Brave is not part of the initial FOSS default; any later inclusion requires a component-level license and trademark review of the exact build.
-- Do not preinstall proprietary DRM modules, codecs or extensions in the FOSS default. Disclose any optional third-party component separately.
+- Do not preinstall proprietary DRM modules, codecs or extensions in the FOSS default. Firefox may obtain third-party content-decryption modules for some media features; keep these outside the FOSS image and disclose any user-selected external component separately.
 - Do not silently add extra browsers.
 
 ### Optional application bundles
@@ -333,7 +333,7 @@ Additional baseline:
 - optional Bluetooth and printing services;
 - NetworkManager for networking;
 - PipeWire for desktop audio where selected;
-- CPU-vendor-appropriate microcode;
+- CPU microcode and other firmware only after exact package/license review; any non-free firmware is excluded from the FOSS default and may be offered only as a clearly separated opt-in compatibility exception;
 - LUKS disk encryption offered during installation;
 - Btrfs and ext4 as filesystem choices, with snapshot support designed separately;
 - least-privilege polkit rules;
