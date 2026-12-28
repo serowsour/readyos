@@ -601,3 +601,28 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 ### Package-size estimate update
 - Recorded current Arch package metadata for the planned installed-system set: LibreOffice Fresh 424.5 MB installed, Italian language pack 36.3 MB, Wine 592.9 MB and Rust 409.9 MB. Combined, these primary packages add approximately 1.46 GB before the rest of the system and other dependencies. These values are a point-in-time planning estimate, not the finished system's total disk usage.
 - Keep the live ISO separate and lean; these larger packages are selected for the installed system and should be downloaded during installation.
+
+
+## 2026-12-28 — Owner clarification: default first-party apps and verified Ready OS library
+
+**Work type:** Product-scope clarification and package-management architecture  \
+**Status:** Decision recorded; implementation not started
+
+### Owner clarification
+- The first-party applications listed in `docs/READY_APPS.md` are intended to be part of the predefined Ready OS system application set, not merely a list of optional apps. This supersedes the earlier wording that suggested prioritising a small subset and treating the rest as optional. Their implementation and inclusion must still be staged and tested; entries marked **Available soon** or **Coming soon** remain placeholders until implemented.
+- Ready OS first-party applications will be distributed through a separate Ready OS-owned application library/repository, distinct from both the main `serowsour/readyos` source repository and `serowsour/readyupdates`.
+- Applications from this first-party library are intended to receive a **Ready OS verified** designation in the App Center. The badge and verification workflow are not implemented yet; they must be based on provenance, source review, signed packages, release ownership and a controlled update path, not simply on being listed in the library.
+- The owner will create the separate application-library repository. Its final repository name and URL are not yet known and must not be guessed or documented as created.
+- The selected user-facing package command is the Ready OS-branded command-line interface (Ready CLI), backed by pacman/libalpm for package transactions. The setup/configuration flow should expose the optional AUR integration choice; AUR helpers such as yay must remain separate, optional and clearly identified as community tooling. Do not replace pacman or bypass its signature and full-upgrade safeguards.
+- Ready OS defaults and first-party application choices must be represented in the installer/configuration profile, while the actual package source and trust category remain visible to the user.
+
+### Scope and implementation boundary
+- This entry records product direction only. No application library was created, no store badge was implemented, no package manager or configuration screen was changed, and no application was newly included in an ISO by this log entry.
+- Keep the existing distinction between default system applications, first-party Ready OS applications, official Arch packages, third-party/Flatpak packages, AUR/community recipes and proprietary add-ons.
+- Update `docs/READY_APPS.md`, the installer package manifest and App Center design when implementation begins, reconciling earlier statements that described some first-party apps as optional.
+- Before publishing the new library, define repository ownership, branch protection, release process, package signing, key custody, reproducible build expectations, dependency review and vulnerability-response procedure.
+
+### Validation
+- Read the current `docs/DEVLOG.md` and `docs/READY_APPS.md` before recording this clarification.
+- No code, package, ISO, UI, CI or VM tests were run because this is a documentation-only decision record.
+- Re-read the updated development log after the GitHub commit and confirm the new entry is present.
