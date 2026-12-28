@@ -37,7 +37,11 @@ try {
     // Adaptive opacity lets Plasma react to the content below the surface.
     topBar.floating = true;
     topBar.opacity = "adaptive";
-    topBar.addWidget("org.kde.plasma.kickoff");
+    const launcher = topBar.addWidget("org.kde.plasma.kickoff");
+    launcher.currentConfigGroup = ["General"];
+    launcher.writeConfig("icon", "readyos-r");
+    launcher.reloadConfig();
+
     topBar.addWidget("org.kde.plasma.systemtray");
 
     // Bottom dock: official KDE Icons-Only Task Manager, with no text labels.
@@ -47,7 +51,7 @@ try {
     dock.alignment = "center";
     dock.lengthMode = "fit";
     dock.height = 56;
-    dock.hiding = "none";
+    dock.hiding = "dodgewindows";
     dock.floating = true;
     dock.opacity = "adaptive";
 
@@ -60,7 +64,7 @@ try {
     tasks.writeConfig("showOnlyCurrentScreen", false);
     tasks.writeConfig(
         "launchers",
-        "applications:readyos-welcome.desktop,applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:systemsettings.desktop,applications:org.kde.plasma-systemmonitor.desktop"
+        "applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:systemsettings.desktop,applications:org.kde.plasma-systemmonitor.desktop"
     );
     tasks.reloadConfig();
 
