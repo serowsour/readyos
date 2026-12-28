@@ -1,10 +1,6 @@
-use ksni::{menu::StandardItem, Status, Tray, TrayMethods};
+use ksni::{Status, Tray, TrayMethods, menu::StandardItem};
 use serde::{Deserialize, Serialize};
-use std::{
-    env, fs,
-    path::PathBuf,
-    time::Duration,
-};
+use std::{env, fs, path::PathBuf, time::Duration};
 use tokio::{
     process::Command,
     sync::mpsc,
@@ -252,7 +248,9 @@ async fn apply_outcome(
             let _ = handle.update(|tray| tray.set_result(0)).await;
         }
         CheckOutcome::SkippedMetered => {
-            eprintln!("Ready OS Update Agent: automatic check skipped because the connection is metered or NetworkManager could not confirm an unmetered connection.");
+            eprintln!(
+                "Ready OS Update Agent: automatic check skipped because the connection is metered or NetworkManager could not confirm an unmetered connection."
+            );
         }
         CheckOutcome::Failed(message) => {
             eprintln!("Ready OS Update Agent: {message}");
