@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ready OS Settings
+Comment=Open KDE System Settings
+Exec=systemsettings
+Icon=readyos-settings
+Terminal=false
+Categories=Settings;System;
