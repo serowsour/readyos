@@ -33,3 +33,12 @@ Do not post passwords, access tokens, private keys or personal files.
 ## 4. Important limitations
 
 The current image is experimental live media. It is not a Ready OS installer. The live account is temporary. Do not attempt to repartition or install onto a real disk. System utility prototypes are still undergoing graphical runtime validation.
+
+
+## What changed in the visual preview source
+
+The current source tree now includes a native GTK Live Preview application, the original Ready OS icon family, the first wallpaper set, a Plasma 6 desktop clock, a rounded panel theme and a Plymouth startup theme. These source changes are not part of an older ISO artifact. Wait until a new build has completed successfully before testing this list.
+
+On the rebuilt image, check that the welcome window opens as an application (not in a browser), that the dock contains only icons, and that the clock appears above the screen center. During boot, the Plymouth splash should be escapable to verbose messages with Escape.
+
+Brave is the intended browser but is not bundled yet. See [Brave and AUR support](BRAVE_AND_AUR.md) for the current packaging decision.
