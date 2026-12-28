@@ -419,3 +419,9 @@ Begin the system-utility layer requested by the project owner while preparing th
 - Profile validation extension: `391cfe615bb271532116b20390c941ad88444514`
 - Build-script sed correction: `47dc15cdcb7cd12dae0be95b5b93306d793d4d09`
 - Getting Started and Installation guides: `8f8ef74a6383ad709e8e2d2367847e58d5f23890`, `0ea0627d5c757ab43e3d3dcd9f0e8a9cd5dbc9fd`
+
+
+### Follow-up CI status
+- After correcting the permission insertion and touching the package manifest to request a fresh build, GitHub Actions reported Ready OS CI run 144 (ID `52326032880`) queued/in progress and Ready OS Live Beta Build run 37 (ID `52326032777`) pending at the time of this log update.
+- These runs have not yet returned a final conclusion. The earlier run 31 failure remains the last completed live-image build result for this phase.
+- The package-manifest follow-up commit is `4076f9c50723d2436bb4856cebd2efb2be27249f`.
