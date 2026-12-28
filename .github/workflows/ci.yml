@@ -36,7 +36,9 @@ jobs:
           bash scripts/check-profile.sh
           desktop-file-validate iso/airootfs/usr/share/applications/*.desktop iso/airootfs/etc/skel/.config/autostart/*.desktop
           python3 scripts/validate-catalog.py
+          python3 -m unittest discover -s scripts/tests -p 'test_*.py'
           python3 scripts/validate-visual-assets.py
+          python3 -m py_compile scripts/normalize_icons.py scripts/validate-visual-assets.py
           python3 -m py_compile apps/readyos-center/readyos_center.py iso/airootfs/usr/lib/readyos/readyos_center.py iso/airootfs/usr/bin/readyos-welcome iso/airootfs/usr/bin/readyos-hardware iso/airootfs/usr/bin/readyos-optimizer
 
       - name: Run ShellCheck
