@@ -1,0 +1,13 @@
+[Unit]
+Description=Prepare the temporary Ready OS live account
+Documentation=file:///usr/share/readyos/beta-info.txt
+After=local-fs.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /usr/local/lib/readyos/prepare-live-user
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical.target
