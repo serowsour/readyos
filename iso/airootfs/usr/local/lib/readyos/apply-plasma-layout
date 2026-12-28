@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: 0BSD
+set -Eeuo pipefail
+
+LAYOUT_SCRIPT="/usr/share/plasma/layout-templates/org.readyos.regular/contents/layout.js"
+STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+STATE_DIR="$STATE_HOME/readyos"
+MARKER="$STATE_DIR/plasma-regular-layout-v1.applied"
+LOG_FILE="$STATE_DIR/plasma-regular-layout-v1.log"
+
+[[ -e "$MARKER" ]] && exit 0
+[[ -r "$LAYOUT_SCRIPT" ]] || exit 0
+command -v qdbus6 >/dev/null 2>&1 || exit 0
+
+install -d -m 0700 "$STATE_DIR"
+
+# XDG autostart begins after the panel, but D-Bus activation can still race
+# the first Plasma startup. Retry briefly without blocking the desktop session.
+for attempt in {1..20}; do
+  if qdbus6 org.kde.plasmashell /PlasmaShell \
+      org.kde.PlasmaShell.evaluateScript "$(cat "$LAYOUT_SCRIPT")" \
+      >"$LOG_FILE" 2>&1; then
+    touch "$MARKER"
+    exit 0
+  fi
+  sleep 1
+done
+
+printf 'Ready OS: could not apply the Regular Plasma layout in this live session.\n' >> "$LOG_FILE"
+exit 0
