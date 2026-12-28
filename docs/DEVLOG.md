@@ -542,3 +542,62 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 - Test backup creation, capacity exhaustion, corrupted snapshot, interrupted update, rollback and explicit user confirmation.
 - Test update signature rejection, stale repository metadata, full-upgrade behavior and metered-network handling.
 - Measure optimizer startup time and peak/steady-state RSS on defined VM configurations.
+
+
+## 2026-12-28 — Product direction addendum and first Rust UI prototype
+
+**Work type:** Product architecture, Rust/GTK 4 proof of concept, original application icons, installer package-plan update, privacy/touch/security research  
+**Status:** Source changes committed on `phase5-installer-recovery`; Rust CI green; no ISO build or VM runtime validation claimed
+
+### Product requirements recorded
+- Visible product identity is Ready OS. About/Credits and documentation must say that Ready OS is based on Arch Linux, without implying endorsement or erasing upstream attribution.
+- New Ready OS-owned desktop utilities default to stable Rust and GTK 4 Rust bindings. Existing Python Live Preview remains a prototype until a Rust replacement has feature parity and passes VM testing.
+- First-party application family is specified in `docs/READY_APPS.md`: Ready Settings, Capture, Gallery, Calc, Notes, Clock, Recorder, Touch, Input Recovery, Layout Studio, Credits, Help, Chess, Cards and Infinite Stories (coming soon).
+- Proposed additional desktops are GNOME (touch-oriented) and LXQt (lightweight). They are proposals, not implemented adapters.
+- Touch feedback, on-screen keyboard, keyboard-first input recovery and camera/microphone activity indicators must use upstream input/session interfaces and preserve reduced-motion/accessibility support.
+- Dolphin remains the default file manager; Konsole remains the default terminal; VLC remains the default video player. LibreOffice, Wine and Rust are included in the developing installed-system package plan, not the live ISO. Steam, Discord and Minecraft are optional catalogue recommendations with explicit source/licence labels.
+- Firewall direction is firewalld with KDE Plasma Firewall, subject to network regression tests. ClamAV is only a possible file scanner, not a complete endpoint suite. ESET NOD32 Linux Desktop is not selected because the consumer desktop product is end of life.
+- Help/FAQ stays Available soon until reviewed material exists. Website work remains deferred.
+
+### Source changes in this branch
+- Added `docs/READY_APPS.md` and ADR-013 through ADR-019 in `docs/DECISIONS.md`.
+- Added the product addendum to `READY_OS_MASTER_PLAN.md`, the new milestones to `docs/ROADMAP.md`, Rust/touch/security sections to `docs/ARCHITECTURE.md`, proprietary-source guidance to `docs/LICENSING_POLICY.md`, and the product direction to `README.md`.
+- Added 14 individual Ready OS application SVG icons: Capture, Gallery, Calc, Notes, Clock, Recorder, Touch, Input Recovery, Layout Studio, Credits, Help, Chess, Cards and Stories.
+- Added a first Rust GTK 4 `Ready Settings` prototype in `apps/ready-settings/`. It opens KDE System Settings as the current user without invoking a shell or elevating privileges. Its navigation is still placeholder UI; it does not change system settings.
+- Added `.github/workflows/rust-apps.yml` to check formatting, compile, run Clippy and validate SVG assets.
+- Updated the live Preview UI identity from “ARCH LINUX · LIVE PREVIEW” to “READY OS · LIVE PREVIEW”; its base description still states that Ready OS is based on Arch Linux.
+- Extended the installer configuration draft with Wine, LibreOffice Fresh and the Italian language pack, Rust, Plasma Keyboard, firewalld and Plasma Firewall. The draft is not integrated into the boot image or an installer UI; firewall service activation remains blocked on network tests.
+
+### Validation observed
+- Rust CI run 1 (ID `52340380052`) failed at compile time because the GTK Rust binding did not expose `load_from_string` with the selected default feature set. Formatting had passed.
+- The CSS provider call was changed to the API actually exposed by the pinned gtk4-rs version, with the deprecation allowance limited to that call.
+- Rust CI run 2 (ID `52340704334`) passed all steps: GTK development setup, Rust toolchain, `cargo fmt --check`, `cargo check --all-targets`, Clippy with warnings denied, and Ready OS SVG visual-asset validation.
+- This is compile/static validation only. Ready Settings has not been run in a KDE VM or on touch hardware.
+- The earlier live ISO build run 153 (ID `52333160318`) was cancelled by subsequent pushes. No newer ISO artifact is claimed.
+- The installer storage planner and its unit-test source remain unintegrated and have not been run against an Archinstall version or disposable VM. No installation or disk-write test is claimed.
+- No firewall, antivirus, camera/microphone monitor, on-screen keyboard integration, touch blob animation or desktop adapter has been runtime tested.
+
+### Repository and release boundary
+- All work is on branch `phase5-installer-recovery`; it is not merged into `main`.
+- The main `serowsour/readyos` repository is public. A proprietary licence and confidential source hosting are different choices; do not put confidential source in this public repository.
+- The separate update repository is `serowsour/readyupdates`, currently empty. No signed package repository, signing key or production Update Center is available.
+- Do not publish an ISO from this branch until its build and VM validation are complete. Do not describe the installer or first-party application family as release-ready.
+
+### Next steps
+1. Add and commit a Cargo lockfile after confirming the resolved GTK/Rust dependency graph.
+2. Run Ready Settings in a disposable KDE Wayland VM and fix layout, scaling, keyboard focus and desktop launch behavior.
+3. Build a reusable Rust/GTK 4 component layer before creating additional utilities.
+4. Add automated tests for the installer plan and keep all destructive execution disabled until independent review and VM tests.
+5. Configure and validate firewalld/Plasma Firewall policies before enabling the service by default.
+6. Re-run the Archiso visual Preview build; test the image before making it available to download.
+
+
+### Review checkpoint
+- Draft pull request #1: https://github.com/serowsour/readyos/pull/1
+- The PR is open, unmerged and currently reported by GitHub as mergeable with a clean branch/base state. It remains a draft pending runtime and installer validation.
+- Rust CI run 2 is green. No new ISO build was started after the product/app additions, and no ISO artifact is available from this branch.
+
+
+### Package-size estimate update
+- Recorded current Arch package metadata for the planned installed-system set: LibreOffice Fresh 424.5 MB installed, Italian language pack 36.3 MB, Wine 592.9 MB and Rust 409.9 MB. Combined, these primary packages add approximately 1.46 GB before the rest of the system and other dependencies. These values are a point-in-time planning estimate, not the finished system's total disk usage.
+- Keep the live ISO separate and lean; these larger packages are selected for the installed system and should be downloaded during installation.

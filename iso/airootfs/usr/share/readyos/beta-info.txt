@@ -1,10 +1,10 @@
 Ready OS Live Preview 0.2 — experimental desktop preview
 
-Base: Arch Linux x86_64
-Image builder: upstream Archiso baseline profile
+Base: Ready OS, basato su Arch Linux x86_64
+Live image builder: upstream Archiso baseline profile
 Desktop: KDE Plasma Wayland (default); XFCE session packages for Oh My PC
 Display manager: SDDM
-Boot: upstream Archiso GRUB path for UEFI; upstream BIOS boot path
+Boot: Ready OS visual identity over the upstream Archiso boot chain (GRUB UEFI and upstream BIOS path)
 Package manager: pacman (official Arch repositories)
 
 This is live preview media, not an installer and not a production operating system.

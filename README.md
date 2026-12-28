@@ -31,17 +31,34 @@ The Optimizer currently reports system information and offers read-only suggesti
 
 ## Project structure
 
-- `apps/readyos-center/` — source for the native Welcome, Hardware and Optimizer pages.
+- `apps/readyos-center/` — source for the current Python GTK Welcome, Hardware and Optimizer prototype.
+- `apps/ready-settings/` — first Rust/GTK 4 Ready Settings prototype (not yet packaged in the ISO).
 - `branding/icons/ReadyOS/` — scalable application and system icons.
 - `branding/wallpapers/ReadyOS/` — original desktop backgrounds.
 - `branding/plasma/` and `branding/colors/` — Plasma clock, theme, layout and color scheme.
 - `branding/plymouth/ReadyOS/` — animated startup theme.
 - `iso/` and `scripts/` — Archiso overlay, package selection and build checks.
 - `packaging/` — Arch PKGBUILD recipes for the Ready OS visual packages.
-- `docs/` — architecture, testing, licensing and contributor notes.
+- `docs/` — architecture, first-party app design, testing, licensing and contributor notes.
 
 ## Testing
 
 Use a disposable virtual machine. Do not attach a host disk containing personal data to installation experiments. See [Getting Started](docs/GETTING_STARTED.md), [Beta Testing](docs/BETA_TESTING.md) and [Installation Status](docs/INSTALLATION.md).
 
 The build status and known limitations are recorded in [the Development Log](docs/DEVLOG.md). No graphical feature is marked as verified until it has been tested in a VM.
+
+
+## The next product direction
+
+Ready OS is being designed in small, testable layers. The next development direction is documented in [First-party applications](docs/READY_APPS.md):
+- new Ready OS-owned desktop utilities in Rust with a shared GTK 4 UI system;
+- touch-aware controls, keyboard-first input recovery and clear microphone/camera activity indicators;
+- Ready Settings, Capture, Gallery, Calc, Notes, Clock, Recorder, Credits and Help;
+- GNOME and LXQt as proposed additional desktop choices after the current Openbox, XFCE and KDE adapters;
+- an application catalogue that clearly distinguishes official signed packages, Ready OS packages, community sources and proprietary add-ons.
+
+These are product decisions and proposals, not features already present in the ISO. The live preview and installation status above remains unchanged until each component passes CI and virtual-machine testing.
+
+## Branding and upstream credits
+
+The interface uses the **Ready OS** name. About and Credits will say **“Ready OS is based on Arch Linux”**, identify the upstream projects and licences, and avoid any suggestion that Arch Linux endorses or sponsors Ready OS. Upstream names remain intact where required in technical files, package metadata and legal notices.

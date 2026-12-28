@@ -19,6 +19,7 @@ done < <(find "$ROOT_DIR/scripts" -maxdepth 1 -type f -name '*.sh' -print)
 
 bash -n "$OVERLAY/usr/local/lib/readyos/prepare-live-user" || fail "Live user setup script has invalid shell syntax."
 bash -n "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fail "Plasma layout applier has invalid shell syntax."
+bash -n "$OVERLAY/usr/local/lib/readyos/optimizer-scan" || fail "Ready OS health scanner has invalid shell syntax."
 
 duplicates="$(grep -Ev '^[[:space:]]*(#|$)' "$PACKAGE_LIST" | sort | uniq -d || true)"
 [[ -z "$duplicates" ]] || fail "Duplicate package entries found: $duplicates"
@@ -37,6 +38,13 @@ required_packages=(
   wireplumber
   dolphin
   konsole
+  spectacle
+  gwenview
+  vlc
+  kcalc
+  bluez
+  bluez-utils
+  bluedevil
   systemsettings
   plasma-systemmonitor
   glib2
@@ -58,6 +66,8 @@ required_files=(
   "$OVERLAY/etc/sudoers.d/10-readyos-live"
   "$OVERLAY/usr/local/lib/readyos/prepare-live-user"
   "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout"
+  "$OVERLAY/usr/local/lib/readyos/optimizer-scan"
+  "$OVERLAY/etc/skel/.config/autostart/readyos-optimizer-scan.desktop"
   "$OVERLAY/etc/skel/.config/autostart/readyos-regular-layout.desktop"
   "$OVERLAY/etc/skel/.config/kdeglobals"
   "$OVERLAY/usr/share/readyos/beta-info.txt"

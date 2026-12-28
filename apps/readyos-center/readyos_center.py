@@ -172,7 +172,7 @@ class ReadyOSWindow(Gtk.ApplicationWindow):
         hero.set_margin_bottom(2)
         page.append(hero)
 
-        eyebrow = Gtk.Label(label="ARCH LINUX · LIVE PREVIEW")
+        eyebrow = Gtk.Label(label="READY OS · LIVE PREVIEW")
         eyebrow.add_css_class("eyebrow")
         eyebrow.set_halign(Gtk.Align.START)
         hero.append(eyebrow)
@@ -206,9 +206,13 @@ class ReadyOSWindow(Gtk.ApplicationWindow):
         actions.set_column_spacing(10)
         actions.set_row_spacing(10)
         page.append(actions)
-        self._add_action(actions, "folder", "Apri Dolphin", "File e cartelle", "dolphin", 0, 0)
-        self._add_action(actions, "utilities-terminal", "Apri Konsole", "Terminale", "konsole", 1, 0)
+        self._add_action(actions, "folder", "Dolphin", "File e cartelle", "dolphin", 0, 0)
+        self._add_action(actions, "utilities-terminal", "Konsole", "Terminale", "konsole", 1, 0)
         self._add_action(actions, "preferences-system", "Impostazioni", "Configura il desktop", "systemsettings", 2, 0)
+        self._add_action(actions, "spectacle", "Screenshot", "Cattura lo schermo", "spectacle", 0, 1)
+        self._add_action(actions, "image-x-generic", "Immagini", "Visualizzatore Gwenview", "gwenview", 1, 1)
+        self._add_action(actions, "vlc", "Video e musica", "Lettore multimediale VLC", "vlc", 2, 1)
+        self._add_action(actions, "accessories-calculator", "Calcolatrice", "Calcolo leggero", "kcalc", 0, 2)
 
         section_title2 = Gtk.Label(label="Dentro questa preview")
         section_title2.add_css_class("section-title")
@@ -219,7 +223,7 @@ class ReadyOSWindow(Gtk.ApplicationWindow):
         cards.set_column_spacing(10)
         cards.set_row_spacing(10)
         page.append(cards)
-        self._info_card(cards, "Arch Linux", "La base del sistema", "Pacman e i pacchetti ufficiali Arch restano il fondamento.", 0, 0)
+        self._info_card(cards, "Basato su Arch Linux", "La base del sistema", "Ready OS usa Arch Linux come fondazione e mantiene pacman e i pacchetti ufficiali come base tecnica.", 0, 0)
         self._info_card(cards, "Plasma e XFCE", "Due esperienze desktop", "KDE è il profilo principale; XFCE è in preparazione per Oh My PC.", 1, 0)
         self._info_card(cards, "Strumenti Ready OS", "Il nostro livello in più", "Benvenuto, diagnostica e controlli iniziali sviluppati per il progetto.", 2, 0)
 
