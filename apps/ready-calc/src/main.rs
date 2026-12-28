@@ -29,12 +29,11 @@ fn build_ui(app: &Application) {
     brand.set_halign(gtk::Align::Start);
     root.append(&brand);
 
-    let display = Entry::builder()
-        .editable(false)
-        .focusable(false)
-        .alignment(1.0)
-        .text("0")
-        .build();
+    let display = Entry::new();
+    display.set_editable(false);
+    display.set_focusable(false);
+    display.set_alignment(1.0);
+    display.set_text("0");
     display.add_css_class("ready-display");
     display.set_height_request(76);
     root.append(&display);
