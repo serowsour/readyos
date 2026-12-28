@@ -601,3 +601,34 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 ### Package-size estimate update
 - Recorded current Arch package metadata for the planned installed-system set: LibreOffice Fresh 424.5 MB installed, Italian language pack 36.3 MB, Wine 592.9 MB and Rust 409.9 MB. Combined, these primary packages add approximately 1.46 GB before the rest of the system and other dependencies. These values are a point-in-time planning estimate, not the finished system's total disk usage.
 - Keep the live ISO separate and lean; these larger packages are selected for the installed system and should be downloaded during installation.
+
+
+## 2026-12-28 — CI audit, application lint fix and ISO build verification
+
+**Work type:** CI investigation, lint cleanup and release-artifact audit  
+**Status:** Source lint correction committed; post-fix application CI and VM boot validation remain pending
+
+### Audit findings
+- GitHub confirms PR #1 was merged into `main` at merge commit `4cb41f8e762413db0c255eb5fb5f51e9b2ccd8c7`. The older review checkpoint above that says the PR is open/unmerged is historical and superseded by this entry.
+- The merged Ready OS commit has successful GitHub Actions runs: Ready OS CI run 302, Ready OS Rust Apps CI run 8, and Ready OS Live Beta Build run 156.
+- Live Beta Build run 156 completed successfully and uploaded artifact `readyos-live-preview-0.2` (artifact ID `18072960297`, 1,602,389,114 bytes; SHA-256 `b9cec3e8a8ce30544bd711100f9762269d30ae487ba01cdc62dbfa5a833b1481`). This confirms an ISO build and artifact upload, not a successful graphical boot or installer test.
+- The latest Ready Apps workspace run 10 (commit `1faf328a7d00df73e23b6fc410d2dedb024fd424`) failed only at Clippy after formatting, catalog validation, desktop-entry validation, unit tests and workspace compilation passed.
+- Exact Clippy failure: unused `gtk::prelude::*` import in `crates/readyos-ui/src/lib.rs`. Cargo also warned that release profiles declared in member crates are ignored because the repository is a workspace.
+
+### Changes committed to `serowsour/ready_apps`
+- Removed the unused GTK prelude import from `crates/readyos-ui/src/lib.rs`.
+- Removed ignored per-package `[profile.release]` blocks from Ready Calc, Gallery, Notes, Clock and Update Agent manifests.
+- Moved the release profile to the workspace root `Cargo.toml`.
+- Commits: `a6f9f0c7feb557cebd2fabd94a570fdd66298009`, `86fafe6424d4b91b5e2aa5b51d70112634928df2`, `b6d81a0be12032c54aba4d7db5b09916f1ec1348`, `fa76ffac88d44174d8cc5dba88cf00b9e3cb3ad6`, `d65f674bd82bc0b9517d5495272a1425d8985072`, `ef5d1a2e74d674b9b2e334df3edd855f8641b3ed`, `c5e22aa29778f911ad24d07c4ec0ec52a06dc21c`, and `f344183fcbfe545a41ef60c22d6f87a0147c07de`.
+- A subsequent run for the first lint-fix commit was cancelled by later pushes. No green post-fix workspace CI result has yet been confirmed.
+
+### Runtime and screenshot limitations
+- The current execution environment has Chromium and Xvfb, but no `qemu-system-x86_64`, `virt-install` or `/dev/kvm`.
+- Therefore the ISO has not been booted here and no screenshot of a real Ready OS session has been captured. Do not substitute a mockup or browser page for a VM screenshot.
+
+### Next validation gates
+1. Confirm a fresh full Ready Apps CI run on the final workspace commit and resolve any remaining Clippy/test failures.
+2. Download and verify the Preview 0.2 artifact against its published SHA-256.
+3. Boot the ISO in a disposable UEFI VM on a host with QEMU/KVM; capture the boot splash, live desktop, panel/system tray, application windows and installer.
+4. Test installer partition discovery and all destructive paths only against disposable virtual disks.
+5. Keep the image labelled as a preview until runtime, installer, update and recovery tests pass.
