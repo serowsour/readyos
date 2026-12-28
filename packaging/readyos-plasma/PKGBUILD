@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: 0BSD
+pkgname=readyos-plasma
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Ready OS Plasma 6 clock widget, desktop theme and layout preset'
+arch=('any')
+url='https://github.com/serowsour/readyos'
+license=('CC0-1.0')
+depends=('plasma-workspace' 'plasma-desktop')
+
+package() {
+  local plasma_dir="${startdir}/../../branding/plasma"
+
+  install -d "${pkgdir}/usr/share/plasma/plasmoids/org.readyos.clock"
+  cp -a "${plasma_dir}/ReadyOS-Clock/." \
+    "${pkgdir}/usr/share/plasma/plasmoids/org.readyos.clock/"
+
+  install -d "${pkgdir}/usr/share/plasma/desktoptheme/ReadyOS"
+  cp -a "${plasma_dir}/ReadyOS-Theme/." \
+    "${pkgdir}/usr/share/plasma/desktoptheme/ReadyOS/"
+
+  install -d "${pkgdir}/usr/share/plasma/layout-templates/org.readyos.regular"
+  cp -a "${plasma_dir}/ReadyOS-Regular/." \
+    "${pkgdir}/usr/share/plasma/layout-templates/org.readyos.regular/"
+
+  install -Dm644 "${startdir}/../../branding/colors/ReadyOS.colors" \
+    "${pkgdir}/usr/share/color-schemes/ReadyOS.colors"
+}
