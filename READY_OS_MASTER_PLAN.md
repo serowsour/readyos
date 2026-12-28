@@ -16,6 +16,7 @@ Principles:
 - Minimal background activity without disabling essential system functions.
 - Independent choices for user workflow, desktop/hardware profile, visual layout and applications.
 - Reuse upstream projects where sensible.
+- FOSS-first distribution: every shipped package, firmware blob, codec, font and visual asset must pass a documented license/redistribution review.
 - Signed, testable updates.
 - Honest documentation of what is planned, implemented and validated.
 
@@ -188,9 +189,9 @@ Avoid duplicate applications unless the user chooses them.
 
 ### Browser policy
 
-- **Default browser proposal: Brave.**
-- **Firefox:** optional during installation or through Ready App Center.
-- Review packaging, update channel, privacy defaults, codecs and license/redistribution requirements.
+- **Default browser candidate: Firefox**, subject to auditing the exact Arch package, bundled components, trademark conditions and required notices.
+- Brave is not part of the initial FOSS default; any later inclusion requires a component-level license and trademark review of the exact build.
+- Do not preinstall proprietary DRM modules, codecs or extensions in the FOSS default. Disclose any optional third-party component separately.
 - Do not silently add extra browsers.
 
 ### Optional application bundles
@@ -203,9 +204,9 @@ All items below are candidates, not mandatory defaults.
 
 **Video Creator:** Kdenlive or Shotcut, FFmpeg, HandBrake, VLC or MPV.
 
-**Music / Audio:** Audacity, Ardour, LMMS, MuseScore, optional REAPER (proprietary; licensing handled transparently), PipeWire-compatible tools.
+**Music / Audio:** Audacity, Ardour, LMMS, MuseScore, PipeWire-compatible tools. REAPER is proprietary and excluded from the official FOSS image and Ready OS FOSS repository.
 
-**Gaming:** Steam, Lutris, Heroic Games Launcher, MangoHud, GameMode, Gamescope, ProtonUp-Qt, Vulkan diagnostics.
+**Gaming:** Lutris, Heroic Games Launcher, MangoHud, GameMode, Gamescope, ProtonUp-Qt, Vulkan diagnostics, after package-by-package license review. Steam is proprietary and excluded from the official FOSS image and Ready OS FOSS repository.
 
 **Streaming:** OBS Studio, audio routing/effects tools, optional webcam/capture utilities and supported chat/overlay integrations.
 
@@ -213,7 +214,7 @@ All items below are candidates, not mandatory defaults.
 
 **Accessibility:** screen reader, magnification, on-screen keyboard, high-contrast and reduced-motion options, and other assistive tools selected by the user.
 
-The App Center must distinguish official Arch packages, Ready OS packages, Flatpak applications and community sources. AUR packages must never be silently presented as trusted official packages; AUR support, if offered, is an explicit advanced choice with clear warnings.
+The official Ready OS image and repository are FOSS-first and must not silently bundle proprietary applications or assets. The App Center must distinguish official Arch packages, Ready OS packages, Flatpak applications and community sources, and must display license/provenance information before installation. AUR packages must never be silently presented as trusted official packages; AUR support, if offered, is an explicit advanced choice with clear warnings.
 
 ## 6. Package architecture
 
@@ -398,7 +399,7 @@ Credits should include, where applicable:
 - third-party icon, theme, font, wallpaper and other asset authors;
 - Ready OS developers and contributors.
 
-The final credits list must be generated from the actual shipped package/asset manifest, not just a generic static list. Include project names, upstream links, license identifiers and required notices. Respect trademark policies and redistribution terms. Do not imply that upstream projects are developed by Ready OS.
+The project follows docs/LICENSING_POLICY.md as a release gate. The final credits list must be generated from the actual shipped package/asset manifest, not just a generic static list. Include project names, upstream links, license identifiers and required notices. Respect trademark policies and redistribution terms. Do not imply that upstream projects are developed by Ready OS.
 
 ## 12. Performance and background services
 
@@ -488,9 +489,10 @@ A milestone is complete only when acceptance criteria and tests are documented.
 - Whether Flatpak is included by default, offered as optional infrastructure or deferred.
 - Final Ready OS application technology after prototype validation.
 - Branding, project license and supported hardware policy.
+- Whether to offer a separately named hardware-compatibility add-on containing non-free firmware when required; it must never be confused with the FOSS default.
 
 ## 17. Current implementation status
 
-The repository has an initial documentation and Archiso build scaffold. The installer, desktop experiences, Ready OS applications, signed package repository, Update Center, Gamer/Streamer integrations and production release pipeline are not yet implemented or validated.
+The repository has initial documentation, an early Archiso scaffold, an original 16-icon SVG theme and a draft FOSS-first licensing policy. The installer, desktop experiences, Ready OS applications, signed package repository, Update Center, Gamer/Streamer integrations and production release pipeline are not yet implemented or validated.
 
 This plan is a draft until the project owner approves or revises it.
