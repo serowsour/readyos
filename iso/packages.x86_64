@@ -71,3 +71,24 @@ lshw
 pciutils
 usbutils
 ethtool
+
+# Shared GTK 4 runtime for Ready OS system utilities
+gtk4
+python
+python-gobject
+
+# XFCE desktop stack — Oh My PC profile (KDE remains the default)
+xfce4-session
+xfce4-panel
+xfdesktop
+xfwm4
+xfce4-settings
+xfce4-terminal
+xfce4-appfinder
+xfconf
+xfce4-notifyd
+xfce4-power-manager
+thunar
+tumbler
+gvfs
+network-manager-applet
