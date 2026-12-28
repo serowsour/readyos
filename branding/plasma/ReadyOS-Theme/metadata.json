@@ -1,0 +1,11 @@
+{
+  "KPlugin": {
+    "Id": "ReadyOS",
+    "Name": "Ready OS",
+    "Description": "Soft graphite surfaces with restrained teal accents",
+    "Version": "0.1.0",
+    "License": "CC0-1.0",
+    "Authors": [{"Name": "Ready OS Project"}]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
