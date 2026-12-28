@@ -60,7 +60,6 @@ required_files=(
   "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout"
   "$OVERLAY/etc/skel/.config/autostart/readyos-regular-layout.desktop"
   "$OVERLAY/etc/skel/.config/kdeglobals"
-  "$OVERLAY/usr/share/readyos/welcome.html"
   "$OVERLAY/usr/share/readyos/beta-info.txt"
   "$OVERLAY/usr/share/applications/readyos-welcome.desktop"
   "$OVERLAY/usr/share/applications/readyos-hardware.desktop"
