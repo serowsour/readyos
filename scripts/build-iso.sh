@@ -6,7 +6,7 @@ ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 # still accepted as an override for developers who need to compare profiles.
 ARCHISO_PROFILE="${READYOS_ARCHISO_PROFILE:-${ARCHISO_BASELINE:-${ARCHISO_RELENG:-/usr/share/archiso/configs/baseline}}}"
 BUILD_ROOT="${READYOS_BUILD_ROOT:-$ROOT_DIR/.build}"
-WORK_DIR="$BUILD_ROOT/work"
+WORK_DIR=""
 OUT_DIR="$BUILD_ROOT/out"
 EXTRA_PACKAGES="$ROOT_DIR/iso/packages.x86_64"
 OVERLAY_DIR="$ROOT_DIR/iso/airootfs"
@@ -44,9 +44,15 @@ done < "$EXTRA_PACKAGES"
 pacman --config "$ARCHISO_PROFILE/pacman.conf" -Sp --print -- "${EXTRA_PACKAGE_NAMES[@]}" >/dev/null \
   || fail "One or more Ready OS packages could not be resolved from the selected Arch repositories."
 
-mkdir -p -- "$BUILD_ROOT" "$OUT_DIR" "$WORK_DIR"
+mkdir -p -- "$BUILD_ROOT" "$OUT_DIR"
+WORK_DIR="$(mktemp -d "$BUILD_ROOT/work.XXXXXX")"
 PROFILE_DIR="$(mktemp -d "$BUILD_ROOT/profile.XXXXXX")"
-trap 'rm -rf -- "$PROFILE_DIR"' EXIT
+trap 'rm -rf -- "$PROFILE_DIR" "$WORK_DIR"' EXIT
+
+# Keep the output directory deterministic without accidentally selecting an old ISO.
+for old_iso in "$OUT_DIR"/readyos-live-*.iso "$OUT_DIR"/readyos-live-*.iso.sha256; do
+  [[ -e "$old_iso" ]] && rm -f -- "$old_iso"
+done
 
 info "Preparing an isolated copy of the upstream Archiso profile"
 cp -a -- "$ARCHISO_PROFILE/." "$PROFILE_DIR/"
