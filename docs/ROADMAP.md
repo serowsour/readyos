@@ -38,7 +38,9 @@ This roadmap is intentionally incremental. A milestone is complete only when its
 
 ## Milestone 5 — Visual system and utilities
 - [x] Create initial original ReadyOS SVG application icon theme (16 icons, v0.1).
-- [ ] Package and visually test icon lookup in KDE Plasma, XFCE and Openbox.
+- [x] Add an initial Arch PKGBUILD recipe for the icon theme (shell syntax and package-function smoke test; full package build pending).
+- [ ] Build the icon package with makepkg in an Arch build environment.
+- [ ] Visually test icon lookup in KDE Plasma, XFCE and Openbox.
 - [ ] Create the complete visual theme package (panels, colors, widgets and wallpapers).
 - [ ] Implement Welcome Center and About/Credits.
 - [ ] Implement System Information and useful utilities.
