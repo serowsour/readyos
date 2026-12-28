@@ -189,3 +189,32 @@ The first prototype now targets a live desktop preview assembled from the instal
 The first Archiso live image was built successfully in GitHub Actions (run 18), and the project owner subsequently reported a first VM start. The current source tree adds a native GTK Live Preview app, an expanded SVG icon family, three wallpapers, a Plasma 6 clock widget and theme, XFCE session packages, and a Plymouth splash integration. The updated visual preview ISO has not yet been rebuilt and tested; those new features remain unverified.
 
 The upstream baseline's remote-access, cloud-init and systemd-networkd/resolved startup presets are removed by the Ready OS build script before enabling NetworkManager. The temporary passwordless live account is not an installed-user template. Do not copy it to a future installed system.
+
+
+## 10. First-party Rust applications and touch integration
+
+New Ready OS-owned utilities use stable Rust and GTK 4 Rust bindings by default. Keep each application unprivileged and small. Use KDE's own settings modules for KDE-owned configuration; Ready Settings is a Ready OS entry point, not a second implementation of every desktop setting.
+
+The current Rust Ready Settings source is a UI prototype only. It can launch KDE System Settings as the current user, but its navigation, privacy, input recovery and system-changing actions are not implemented. Do not ship it as a complete settings manager until it passes the Rust CI workflow and Plasma VM tests.
+
+Use GTK 4 gesture/event controllers and the existing libinput/KWin input stack for touch. Add original press feedback, large touch targets, keyboard focus, screen-reader labels and reduced-motion behavior. Never implement a replacement pointer/touchscreen driver. A keyboard-only recovery path must be tested before Ready OS exposes controls that can disable a mouse or touchpad.
+
+## 11. Camera, microphone and input privacy
+
+Use PipeWire/desktop-portal information where it reliably exposes active capture. Display a visible activity indicator and a direct link to settings; when device activity cannot be determined, show an unknown state instead of claiming the device is inactive. A software notification does not guarantee protection from privileged malware or firmware-level access. Hardware shutters and hardware LEDs remain valuable.
+
+The on-screen keyboard should initially reuse the supported Plasma keyboard package. Input recovery should use a keyboard shortcut to open a safe, keyboard-navigable recovery panel and should not rely on X11-only tools under Wayland.
+
+## 12. Desktop adapters
+
+The current profile targets remain Openbox, XFCE and KDE Plasma. GNOME is proposed as an additional touch-oriented desktop and LXQt as an additional lightweight desktop. They are proposals only; each requires its own settings/session adapter, startup, panel, network, Bluetooth, audio, input, accessibility and theming validation.
+
+## 13. Application trust and installation
+
+The Ready OS App Center should distinguish official Arch-signed packages, signed Ready OS packages, publisher-verified Flatpaks, community/AUR recipes and proprietary add-ons. “Verified” must be based on documented source and signature criteria. Use pacman/libalpm for official system package transactions and polkit for narrow authorization; do not capture passwords or pipe them into a terminal process.
+
+Wine, LibreOffice and the Rust toolchain belong in the installed-system package selection, not automatically in the live ISO. The live image should remain a lean try-before-install experience. Steam, Discord and Minecraft are optional catalogue recommendations and must be clearly labelled by source and licence.
+
+## 14. Firewall and malware scanning
+
+Evaluate firewalld with KDE Plasma Firewall as the default firewall experience, but do not enable a default firewall service until DHCP, DNS, NetworkManager, Bluetooth, VPN and local discovery behavior pass regression tests. ClamAV may be offered as a file scanner with clear coverage limits; it is not marketed as a complete endpoint suite. Do not bundle discontinued consumer Linux antivirus software or imply that an antivirus package guarantees system safety.
