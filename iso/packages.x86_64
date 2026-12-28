@@ -101,3 +101,8 @@ thunar
 tumbler
 gvfs
 network-manager-applet
+
+pacman-contrib
+libnotify
+brightnessctl
+kscreen
