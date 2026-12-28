@@ -664,3 +664,10 @@ Turn the existing functional KDE live preview into a calmer, more cohesive Ready
 - Updated the Gallery and Notes callbacks to use explicit accepted-file handling and removed the redundant conversion.
 - Commits: Ready Gallery `7acb338e7d395e085f79b904c6a4157e7be40d89`; Ready Notes `57d4fbd9ad1811c45590e08e8783285251d52f9e`.
 - Ready Apps CI run 20 was queued/in progress for the follow-up changes when this note was written. Do not claim the lint fixes are verified until that run completes successfully.
+
+
+### Validation status refresh
+
+- Ready OS CI run 305 completed successfully, including shell syntax, profile checks and ShellCheck after XFCE/Openbox were removed from the current preview package list.
+- Ready OS Live Beta Build run 198 was still running; no artifact result is claimed for that run yet.
+- Ready Apps CI run 18 completed with a Clippy failure. Follow-up fixes were committed, and Ready Apps CI run 20 was still running; no post-fix pass is claimed yet.
