@@ -1,0 +1,110 @@
+window {
+  background: #0c151c;
+  color: #e8f4f0;
+}
+
+.ready-window {
+  background: #0c151c;
+  color: #e8f4f0;
+}
+
+.ready-header {
+  background: transparent;
+}
+
+.ready-eyebrow {
+  color: #72d9c6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ready-title {
+  color: #f0f7f4;
+  font-size: 30px;
+  font-weight: 750;
+}
+
+.ready-muted {
+  color: #9eafb4;
+  font-size: 13px;
+}
+
+.ready-navigation {
+  background: #111f28;
+  border: 1px solid #22343e;
+  border-radius: 20px;
+  padding: 14px;
+}
+
+button.ready-nav-item {
+  background: transparent;
+  color: #b7c8ca;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  min-height: 42px;
+  padding: 8px 12px;
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+button.ready-nav-item:hover {
+  background: #1a2e38;
+  color: #f0f7f4;
+}
+
+button.ready-nav-item.selected {
+  background: #173c3d;
+  border-color: #286d67;
+  color: #a4f0df;
+}
+
+.ready-content {
+  background: transparent;
+}
+
+.ready-card {
+  background: #142630;
+  border: 1px solid #27404a;
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.ready-card-title {
+  color: #f0f7f4;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ready-body {
+  color: #c1d0d1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button.ready-primary {
+  background: linear-gradient(135deg, #39bfa9, #267f78);
+  color: #071817;
+  border: 1px solid #59d8c3;
+  border-radius: 13px;
+  min-height: 44px;
+  font-weight: 700;
+  padding: 8px 16px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+button.ready-primary:hover {
+  background: #58d5c0;
+}
+
+button.ready-primary:active {
+  background: #248e83;
+}
+
+.ready-note {
+  background: #17252e;
+  color: #aab9bd;
+  border: 1px solid #2a3a43;
+  border-radius: 16px;
+  padding: 16px;
+}
