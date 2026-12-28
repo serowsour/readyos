@@ -70,7 +70,7 @@ The latest completed Live Beta Build during this audit was run 200:
 
 This proves that CI produced and uploaded an ISO artifact. It does **not** prove a successful live boot, correct graphics, working controls, installation or recovery. It also predates the later Plasma clock/panel source merge `79bc09f4b9b8d03461eef044a786ef5e74bd5464`; the latest main source therefore still needs its own ISO rebuild before screenshots or runtime claims.
 
-The Plasma clock/panel PR #3 passed Ready OS CI run 331 (shell syntax, profile checks and ShellCheck). That workflow does not lint or execute Plasma QML/desktop scripting. The audit environment had no Rust/Cargo toolchain, GTK 4 development files, QEMU or KVM device. No local compile, VM boot or genuine desktop screenshot was performed during this session.
+The initial Plasma clock/panel PR #3 passed Ready OS CI run 331. The follow-up PR #4 corrected a duplicate digital clock and a broken property validator; its run 338 also passed shell syntax, profile checks and ShellCheck. Neither workflow executes Plasma QML or renders the desktop. The audit environment had no Rust/Cargo toolchain, GTK 4 development files, QEMU or KVM device. No local compile, VM boot or genuine desktop screenshot was performed during this session.
 
 ## Release gate
 
