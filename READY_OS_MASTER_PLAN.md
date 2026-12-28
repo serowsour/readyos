@@ -496,3 +496,51 @@ A milestone is complete only when acceptance criteria and tests are documented.
 The repository contains an Archiso KDE live-preview scaffold and a successful first live ISO build (GitHub Actions run 18). The project owner has reported that the first image started in VirtualBox; the complete VM test checklist was not yet recorded as passed. The source now also contains GTK 4 native Live Preview, Hardware and read-only Optimizer pages; an expanded SVG icon theme and package recipe; three original SVG wallpapers; a Plasma 6 clock plasmoid, dark teal color scheme, rounded desktop theme and updated Regular layout using the Icons-Only Task Manager; XFCE session packages for Oh My PC; and a Plymouth startup theme with initramfs/boot-argument integration logic. The new visual source set has not yet passed a complete updated ISO build and VM test. Firefox has been removed. Brave is the intended browser but is not bundled yet because its Arch packaging route uses community AUR packaging; it is being kept separate as an optional non-free component until reviewed. There is still no Ready OS installer, Update Center, signed Ready OS repository, finished Gamer/Streamer integration, Openbox/Potato profile or release-grade SBOM/legal audit. Do not call the project installable or the new visual preview validated until the new build and test checklist pass.
 
 This remains an active working specification with provisional decisions.
+
+
+## 18. First-party applications, touch and expanded desktop direction (2026-12-28)
+
+This addendum records the owner's latest product direction. It is intentionally a planning document: none of the new applications, desktop adapters, touch interactions or security indicators are represented as implemented until their individual acceptance tests pass.
+
+### Product identity and upstream relationship
+- The product name shown in the UI is **Ready OS**.
+- State clearly that Ready OS is based on Arch Linux in About, legal and credits material.
+- Keep Arch Linux, KDE, XFCE, GNOME, LXQt, Rust, GTK, Wine and other upstream project names intact wherever technically or legally required. Never imply endorsement or affiliation.
+- Maintain a generated Ready Credits view containing the shipped project's version, upstream URL, licence and required notices.
+
+### First-party application strategy
+New simple Ready OS applications should default to stable Rust and GTK 4 Rust bindings. Reuse mature upstream system tools and frameworks rather than reimplementing display servers, input drivers, audio/video pipelines, file managers, terminals, package managers or KDE settings.
+
+Working first-party app names and scope are specified in `docs/READY_APPS.md`: Ready Settings, Capture, Gallery, Calc, Notes, Clock, Recorder, Touch, Input Recovery, Layout Studio, Credits, Help, Chess and Cards. Infinite Stories is a coming-soon concept only.
+
+New first-party apps may be proprietary under an explicit licence decision. Third-party dependencies retain their own licences. The main Ready OS repository is currently public; a confidential source model requires a separate private-repository decision. Do not silently change repository visibility.
+
+### Touch and privacy
+- Reuse libinput, GTK/KDE touch event handling and the selected desktop's input system.
+- Implement subtle original touch feedback, accessible controls, reduced motion and a keyboard path.
+- Provide a keyboard-only Input Recovery shortcut before offering any function that can disable a pointing device.
+- Surface microphone/camera use from reliable system information, with a clear active status and settings link. A software indicator is informative, not a protection guarantee; hardware shutters/LEDs remain important.
+- Offer an on-screen keyboard entry point and validate it across login, Plasma Wayland and applications.
+
+### Desktop choices
+Retain Openbox/Potato, XFCE/Oh My PC and KDE/Normal. Proposed additional desktop adapters:
+- GNOME as a touch-oriented option.
+- LXQt as an ultra-light option.
+They remain proposals until each adapter has packaging, first-login, network, Bluetooth, audio, accessibility, theme and VM validation.
+
+### Installed-system and live-image separation
+- Target installed root filesystem size: 10–15 GB, measured on a named package manifest and test configuration. It is not a guaranteed size.
+- Aim for a live ISO near 2 GB, but never compromise boot, recovery, storage, network or accessibility to hit that number.
+- Keep the live ISO lean. Download large applications during installation rather than automatically embedding them in the ISO.
+- The full installed system should include LibreOffice, Wine and the Rust toolchain as requested, after package resolution and runtime tests. Wine is a compatibility layer; it does not ensure every Windows application works.
+- Steam, Discord and Minecraft are optional catalogue recommendations with explicit publisher/licence and installation-source labels, not unreviewed FOSS defaults.
+- Dolphin remains the default file manager, Konsole the default terminal and VLC the default video player. Ready Capture and Ready Gallery may replace Spectacle/Gwenview only after parity and regression tests.
+
+### Security
+- Evaluate firewalld with the KDE Plasma Firewall module for the default firewall UI and policy.
+- ClamAV is only an optional file/archive scanner with documented coverage limits; do not describe it as a complete endpoint suite.
+- Do not ship the discontinued ESET NOD32 Linux Desktop product. A commercial endpoint-security product is a separate vendor, support, cost and licence decision.
+- Continue complete signed pacman updates, minimal privileged helpers and polkit authorisation.
+
+### Release sequencing
+Build one small Rust/GTK app prototype, test it on KDE and touch input, then create the shared design system. Only after that should the first-party app family expand. UI branding, package names, translations, credits, support articles, application store and additional desktop adapters must advance with the actual implementation and test status.
