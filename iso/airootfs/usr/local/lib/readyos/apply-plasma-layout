@@ -5,8 +5,8 @@ set -Eeuo pipefail
 LAYOUT_SCRIPT="/usr/share/plasma/layout-templates/org.readyos.regular/contents/layout.js"
 STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 STATE_DIR="$STATE_HOME/readyos"
-MARKER="$STATE_DIR/plasma-regular-layout-v2.applied"
-LOG_FILE="$STATE_DIR/plasma-regular-layout-v2.log"
+MARKER="$STATE_DIR/plasma-regular-layout-v3.applied"
+LOG_FILE="$STATE_DIR/plasma-regular-layout-v3.log"
 
 [[ -e "$MARKER" ]] && exit 0
 [[ -r "$LAYOUT_SCRIPT" ]] || exit 0
