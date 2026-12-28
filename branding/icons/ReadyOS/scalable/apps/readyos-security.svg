@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Ready Security Center</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#172638"/>
+      <stop offset="1" stop-color="#09131f"/>
+    </linearGradient>
+    <linearGradient id="aqua" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#65f4d5"/>
+      <stop offset="1" stop-color="#20b9d1"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b39aff"/>
+      <stop offset="1" stop-color="#7166e9"/>
+    </linearGradient>
+  </defs>
+  <rect x="7" y="7" width="114" height="114" rx="27" fill="url(#tile)" stroke="#40536a" stroke-width="2"/>
+  <path d="M24 17h80" stroke="#9eb1c5" stroke-width="2" opacity=".12" stroke-linecap="round"/>
+  <path d="M64 26 94 38v23c0 19-13 31-30 41C47 92 34 80 34 61V38l30-12Z" fill="#10293a" stroke="url(#aqua)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="m49 64 10 10 21-23" fill="none" stroke="url(#aqua)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
