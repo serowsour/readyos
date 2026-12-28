@@ -288,9 +288,10 @@ Turn the current command-line/rescue ISO scaffold into a bootable, FOSS-first Re
 - The profile catalog parsed as JSON and its references passed a custom structural check: 3 hardware profiles, 5 experience modes, 3 desktop adapters, 5 application bundles and 3 visual layout presets.
 - GitHub Actions `Ready OS CI` run 109 completed successfully on commit `c0579e17ef10d8c945fe48ca198e94b64c5a7e87`. Its steps for Bash syntax, profile checks and ShellCheck passed.
 - GitHub Actions `Ready OS CI` run 108 also completed successfully on commit `3551932581c3cd42d149c2814ce4aa90dcbc87c6`.
-- The Ready OS Live Beta Build run `52317864620` (run 18, commit `3551932581c3cd42d149c2814ce4aa90dcbc87c6`) was still `in_progress` at the time of this log update. No artifact was listed by the Actions artifacts endpoint at that time.
-- The build workflow combines package preflight, desktop-file validation, ShellCheck, `mkarchiso` and ISO/checksum upload. These steps have **not** yet been confirmed as completed on the current gdbus-based profile.
-- No ISO artifact is confirmed. No QEMU/VM boot, graphical screenshot, audio/network runtime test or physical hardware test has been performed.
+- The Ready OS Live Beta Build run `52317864620` (run 18, commit `3551932581c3cd42d149c2814ce4aa90dcbc87c6`) completed with conclusion `success` at 2026-12-28 14:51:32 UTC. The `Build ISO in an official Arch Linux container` and `Upload ISO and checksum` steps both completed successfully.
+- GitHub Actions artifact `readyos-live-beta-0.1` was created (artifact ID `18058758443`, size 1,612,522,675 bytes, created 2026-12-28 14:51:28 UTC, expiry 2027-01-04 14:50:36 UTC). GitHub reported artifact archive digest `sha256:263fc73854b51e77ef5760684fa308346a8255f7de08844aae220c8b6e4b6c2d`; this is the ZIP artifact digest, not the ISO's internal SHA-256 checksum.
+- The workflow's `mkarchiso` build and artifact upload are now confirmed successful. The artifact archive was not downloaded and unpacked in this session, so the exact ISO filename and its internal checksum have not been independently inspected here.
+- No QEMU/VM boot, graphical screenshot, audio/network runtime test or physical hardware test has been performed.
 - No Ready OS installer, Update Center, signed Ready OS repository, recovery flow or finished translucent Plasma Style is implemented.
 
 ### Important limitations
@@ -314,7 +315,7 @@ Turn the current command-line/rescue ISO scaffold into a bootable, FOSS-first Re
 - Lightweight GLib D-Bus switch: `c7c04decf03132bc1c33dd3ccdab7a4b2e11d8f6`, `751ea7f838018013306e8363e50b6037803f2942`, `86f09dc150e4948f76c505361a0d8ab90a7654aa`
 - Latest beta workflow concurrency control: `4430c40cff7b3d4ac8ce166fa6fae3325b59c10b`
 - Latest known Ready OS CI success: run 109, `c0579e17ef10d8c945fe48ca198e94b64c5a7e87`
-- Latest known live ISO build status: run 18, ID `52317864620`, still in progress at logging time.
+- Latest known live ISO build status: run 18, ID `52317864620`, completed successfully; artifact `readyos-live-beta-0.1` (ID `18058758443`) is available until 2027-01-04.
 
 ### Next required release gates
 1. Confirm or repair the Archiso build until a reproducible ISO and SHA-256 artifact exist.
