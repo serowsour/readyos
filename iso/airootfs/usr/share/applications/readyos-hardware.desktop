@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ready OS Hardware & Diagnostics
+Comment=Inspect system and hardware information
+Exec=readyos-hardware
+Icon=readyos-diagnostics
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true
