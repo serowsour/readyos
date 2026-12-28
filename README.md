@@ -1,61 +1,42 @@
 # Ready OS
 
-**Ready OS** is an experimental Arch Linux-based distribution focused on adaptable desktop experiences, sensible resource usage, useful preinstalled software, and maintainable updates.
+Ready OS is a desktop Linux project built on Arch. The aim is simple: a system that feels considered from the first boot, stays understandable, and lets people choose the tools and desktop that suit their computer.
 
- Project status: **experimental Archiso live preview**. CI has built the image and the owner has reported a first VM start; complete desktop, hardware, installer and recovery validation remain pending. It is not yet an installable distribution.
+The project is being built in small, testable steps. This repository contains the live preview, the original visual assets and the system tools we are developing around KDE Plasma and XFCE.
 
-## Project goals
+## What is in this preview
 
-- Offer distinct user experiences: **Beginner**, **Regular GUI**, **Producer**, **Gamer**, and **Streamer**.
-- Adapt the desktop stack to hardware capability: **Potato** (Openbox), **Oh My PC** (XFCE), and **Normal** (KDE Plasma).
-- Keep background services intentional and avoid unnecessary autostart processes.
-- Provide a polished, consistent visual identity, including original icons and themes.
-- Keep the default software set FOSS-first; every shipped package and asset must pass a documented license review.
-- Ship curated application bundles and useful system utilities.
-- Build a signed package repository and a safe update workflow.
-- Test installation images in virtual machines before recommending real hardware.
+- Arch Linux and the upstream Archiso live environment.
+- KDE Plasma as the main desktop, with Dolphin and Konsole kept close at hand.
+- An XFCE session prepared for the **Oh My PC** profile.
+- A native GTK 4 Ready OS Live Preview window. The live session no longer opens the HTML welcome page.
+- A growing original SVG icon family for applications, volume, battery, network, Bluetooth, power, devices and folders.
+- Three quiet desktop wallpapers, a dark teal color scheme, a large localized clock widget and a rounded Plasma theme.
+- A Plymouth startup animation, with the upstream Archiso bootloader configuration retained (GRUB for UEFI; Syslinux for BIOS).
 
-## Core design
+The new visual layer is in the source tree now. It still needs a successful rebuilt ISO and a fresh VM test before it can be considered part of a verified preview.
 
-Ready OS separates three decisions:
+## What is not ready yet
 
-1. **User experience** — how the user wants the computer to feel and what they do with it.
-2. **Hardware profile** — which desktop stack and effects are appropriate for the machine.
-3. **Software selection** — which application bundles and optional components are installed.
+This is live media, not an installer. There is no supported disk installation, Update Center, signed Ready OS package repository or recovery system yet.
 
-These choices are related, but they are not the same setting.
+Firefox has been removed from the live package set. Brave is the intended browser, but its Arch packaging path uses the community AUR rather than an official Arch repository package. We are keeping the base image free of unreviewed AUR build scripts; the optional Brave and AUR-helper route is documented separately and is not installed yet.
 
-## Repository map
+The Optimizer currently reports system information and offers read-only suggestions. It does not kill processes, disable services or change kernel settings.
 
-- `docs/ARCHITECTURE.md` — system architecture and design constraints.
-- `docs/ROADMAP.md` — staged development plan.
-- `docs/DECISIONS.md` — important technical decisions and their rationale.
-- `profiles/` — hardware, experience and visual-layout catalog.
-- `iso/` — Archiso baseline overlay, KDE package selection and live Welcome page.
-- `docs/BETA_TESTING.md` — required VM verification checklist.
-- `docs/GETTING_STARTED.md` — how to test the live preview.
-- `docs/INSTALLATION.md` — current installer limitations and release gates.
-- `docs/SYSTEM_APPS.md` — first system-utility prototypes.
-- `docs/XFCE_ADAPTER.md` — Oh My PC/XFCE integration status.
-- `packaging/readyos-icons/` — initial Arch PKGBUILD recipe for the icon theme; a binary package has not yet been built.
-- `installer/` — planned installer configuration and implementation.
-- `branding/icons/ReadyOS/` — 16 original SVG app icons and freedesktop theme metadata, included by the live image build.
-- `branding/plasma/ReadyOS-Regular/` — initial two-panel Plasma layout template built from upstream KDE widgets; visual test pending.
-- `docs/LICENSING_POLICY.md` — FOSS-first package, asset and trademark review policy.
-- `apps/readyos-center/` — initial GTK 4 system-utility source (Welcome, Hardware/Diagnostics and read-only Optimizer).
-- `.github/workflows/` — CI checks and manual Arch-container live ISO build workflow.
+## Project structure
 
-The live preview layers official Arch packages and Ready OS configuration over upstream Archiso `baseline`. The first GTK 4 utilities and XFCE session packages are now included in the source/build configuration; graphical runtime verification is pending. The installer, custom two-panel shell and full desktop suite are not implemented.
+- `apps/readyos-center/` — source for the native Welcome, Hardware and Optimizer pages.
+- `branding/icons/ReadyOS/` — scalable application and system icons.
+- `branding/wallpapers/ReadyOS/` — original desktop backgrounds.
+- `branding/plasma/` and `branding/colors/` — Plasma clock, theme, layout and color scheme.
+- `branding/plymouth/ReadyOS/` — animated startup theme.
+- `iso/` and `scripts/` — Archiso overlay, package selection and build checks.
+- `packaging/` — Arch PKGBUILD recipes for the Ready OS visual packages.
+- `docs/` — architecture, testing, licensing and contributor notes.
 
-## Development principles
+## Testing
 
-- Prefer upstream Arch packages and established components over maintaining forks.
-- Never disable essential services just to advertise a lower process count.
-- Never perform partial Arch system upgrades.
-- Verify package signatures and use least-privilege service boundaries.
-- Keep hardware detection advisory: users can override recommendations.
-- Test changes in a VM and document known limitations.
+Use a disposable virtual machine. Do not attach a host disk containing personal data to installation experiments. See [Getting Started](docs/GETTING_STARTED.md), [Beta Testing](docs/BETA_TESTING.md) and [Installation Status](docs/INSTALLATION.md).
 
-## Status
-
-The repository contains an Archiso KDE live-preview build scaffold, a 16-icon ReadyOS SVG theme, an icon PKGBUILD recipe, GTK 4 system utility prototypes, XFCE session packages, a FOSS-first licensing policy, VM test documentation and GitHub Actions workflows. The live ISO build has succeeded in CI and the owner has reported a first VM start; full runtime verification is pending. There is no Ready OS installer, signed Ready OS repository or Update Center yet.
+The build status and known limitations are recorded in [the Development Log](docs/DEVLOG.md). No graphical feature is marked as verified until it has been tested in a VM.
