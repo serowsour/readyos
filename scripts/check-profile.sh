@@ -143,15 +143,17 @@ for panel_name in topBar dock; do
 done
 
 if grep -Fq 'addWidget("org.kde.plasma.digitalclock")' "$LAYOUT_JS"; then
-  fail "The desktop clock must not be duplicated inside the top panel."
+  fail "The standard KDE digital clock must not be duplicated beside the Ready OS clock."
 fi
 
 grep -Fq 'Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground' "$CLOCK_QML" \
   || fail "Ready OS desktop clock must not draw a background card."
-grep -Fq 'implicitWidth: 268' "$CLOCK_QML" \
-  || fail "Ready OS desktop clock width must remain compact."
-grep -Fq 'implicitHeight: 76' "$CLOCK_QML" \
-  || fail "Ready OS desktop clock height must remain compact."
+grep -Fq 'implicitWidth: 112' "$CLOCK_QML" \
+  || fail "Ready OS panel clock width must remain compact."
+grep -Fq 'implicitHeight: 40' "$CLOCK_QML" \
+  || fail "Ready OS panel clock height must match the top bar."
+grep -Fq 'font.pixelSize: 20' "$CLOCK_QML" \
+  || fail "Ready OS panel clock must use readable compact typography."
 if grep -Fq 'Rectangle {' "$CLOCK_QML"; then
   fail "Ready OS desktop clock must not draw a boxed background."
 fi
