@@ -44,9 +44,9 @@ Producer is an experience and software composition, not necessarily a new deskto
 
 | Profile | Default desktop stack | Intent |
 | --- | --- | --- |
-| Potato | Openbox plus a minimal panel, launcher, file manager and settings tools | Low-resource hardware |
-| Oh My PC | XFCE | Balanced hardware |
-| Normal | KDE Plasma | Full desktop experience |
+| Normal | KDE Plasma | Current flagship and only preview desktop |
+| Potato | Openbox plus a minimal panel, launcher, file manager and settings tools | Deferred; not included in the current preview |
+| Oh My PC | XFCE | Deferred; not included in the current preview |
 
 Openbox is a window manager, not a complete desktop environment. The Potato profile must explicitly supply the missing desktop components.
 
@@ -186,7 +186,7 @@ The first prototype now targets a live desktop preview assembled from the instal
 - an original ReadyOS icon theme;
 - a reproducible profile-overlay build script and CI workflow.
 
-The first Archiso live image was built successfully in GitHub Actions (run 18), and the project owner subsequently reported a first VM start. The current source tree adds a native GTK Live Preview app, an expanded SVG icon family, three wallpapers, a Plasma 6 clock widget and theme, XFCE session packages, and a Plymouth splash integration. The updated visual preview ISO has not yet been rebuilt and tested; those new features remain unverified.
+The first Archiso live image was built successfully in GitHub Actions (run 18), and the project owner subsequently reported a first VM start. The current source tree adds a native GTK Live Preview app, an expanded SVG icon family, three wallpapers, a Plasma 6 clock widget and theme, and a Plymouth splash integration. XFCE and Openbox are deferred and are not included in the current preview. The updated visual preview ISO has not yet been rebuilt and tested; those new features remain unverified.
 
 The upstream baseline's remote-access, cloud-init and systemd-networkd/resolved startup presets are removed by the Ready OS build script before enabling NetworkManager. The temporary passwordless live account is not an installed-user template. Do not copy it to a future installed system.
 
