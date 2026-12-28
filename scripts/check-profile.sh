@@ -64,7 +64,7 @@ grep -Fq 'NOPASSWD' "$OVERLAY/etc/sudoers.d/10-readyos-live" || fail "The live s
 grep -Fq 'live image only' "$OVERLAY/etc/sudoers.d/10-readyos-live" || fail "The live sudoers rule must be labelled as live-only."
 
 # No explicit proprietary apps or separate firmware bundles may be added here.
-for forbidden in steam reaper linux-firmware linux-firmware-amdgpu linux-firmware-intel linux-firmware-marvell amd-ucode intel-ucode sof-firmware; do
+for forbidden in steam reaper openssh cloud-init systemd-networkd linux-firmware linux-firmware-amdgpu linux-firmware-intel linux-firmware-marvell amd-ucode intel-ucode sof-firmware; do
   if grep -Fxq -- "$forbidden" "$PACKAGE_LIST"; then
     fail "Package list explicitly includes a proprietary app/firmware bundle: $forbidden"
   fi
