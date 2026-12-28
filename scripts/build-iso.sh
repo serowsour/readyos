@@ -104,6 +104,13 @@ info "Installing the original ReadyOS icon theme into the live image"
 install -d -- "$PROFILE_DIR/airootfs/usr/share/icons"
 cp -a -- "$ICON_THEME_DIR" "$PROFILE_DIR/airootfs/usr/share/icons/ReadyOS"
 
+info "Installing the Ready OS Regular Plasma layout template"
+PLASMA_LAYOUT_DIR="$ROOT_DIR/branding/plasma/ReadyOS-Regular"
+[[ -f "$PLASMA_LAYOUT_DIR/metadata.json" ]] || fail "Missing Ready OS Plasma layout metadata."
+[[ -f "$PLASMA_LAYOUT_DIR/contents/layout.js" ]] || fail "Missing Ready OS Plasma layout script."
+install -d -- "$PROFILE_DIR/airootfs/usr/share/plasma/layout-templates"
+cp -a -- "$PLASMA_LAYOUT_DIR" "$PROFILE_DIR/airootfs/usr/share/plasma/layout-templates/org.readyos.regular"
+
 info "Enabling the live desktop services in the image"
 SYSTEMD_DIR="$PROFILE_DIR/airootfs/etc/systemd/system"
 install -d -- \
@@ -128,7 +135,7 @@ sed -i \
   -e 's|^iso_application=.*|iso_application="Ready OS KDE Live Beta 0.1"|' \
   "$PROFILE_DIR/profiledef.sh"
 
-sed -i '/^)/i\  ["/etc/sudoers.d/10-readyos-live"]="0:0:440"\n  ["/usr/local/lib/readyos/prepare-live-user"]="0:0:755"' \
+sed -i '/^)/i\  ["/etc/sudoers.d/10-readyos-live"]="0:0:440"\n  ["/usr/local/lib/readyos/prepare-live-user"]="0:0:755"\n  ["/usr/local/lib/readyos/apply-plasma-layout"]="0:0:755"' \
   "$PROFILE_DIR/profiledef.sh"
 
 info "Building the Ready OS Live Beta ISO with mkarchiso"
