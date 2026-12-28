@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="120" viewBox="0 0 560 120">
+<defs><linearGradient id="ready-word" x1="180" y1="12" x2="520" y2="105" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#eaf7ff"/><stop offset=".55" stop-color="#8de9e4"/><stop offset="1" stop-color="#6c8dff"/></linearGradient></defs>
+<text x="8" y="84" font-family="Manrope,Inter,sans-serif" font-size="82" font-weight="800" letter-spacing="-5" fill="#eef8ff">READY</text>
+<text x="315" y="84" font-family="Manrope,Inter,sans-serif" font-size="82" font-weight="800" letter-spacing="-4" fill="url(#ready-word)">OS</text>
+<path d="M12 101h470" stroke="#40cfe0" stroke-width="3" stroke-linecap="round" opacity=".72"/></svg>

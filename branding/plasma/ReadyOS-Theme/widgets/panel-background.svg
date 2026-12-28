@@ -1,18 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1b3035" stop-opacity=".96"/>
-      <stop offset="1" stop-color="#0d1d23" stop-opacity=".94"/>
-    </linearGradient>
-  </defs>
-  <path id="topleft" d="M16 16H0V14C0 6.268 6.268 0 14 0h2z" fill="url(#surface)"/>
-  <rect id="top" x="16" y="0" width="32" height="16" fill="url(#surface)"/>
-  <path id="topright" d="M48 0h2c7.732 0 14 6.268 14 14v2H48z" fill="url(#surface)"/>
-  <rect id="left" x="0" y="16" width="16" height="32" fill="url(#surface)"/>
-  <rect id="center" x="16" y="16" width="32" height="32" fill="url(#surface)"/>
-  <rect id="right" x="48" y="16" width="16" height="32" fill="url(#surface)"/>
-  <path id="bottomleft" d="M0 48h16v16h-2C6.268 64 0 57.732 0 50z" fill="url(#surface)"/>
-  <rect id="bottom" x="16" y="48" width="32" height="16" fill="url(#surface)"/>
-  <path id="bottomright" d="M48 48h16v2c0 7.732-6.268 14-14 14h-2z" fill="url(#surface)"/>
+<defs>
+<linearGradient id="gel-base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#233b5a"/><stop offset=".28" stop-color="#172e4a"/><stop offset="1" stop-color="#0b1c32"/></linearGradient>
+<linearGradient id="gel-floating" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a496d"/><stop offset=".18" stop-color="#1b3555"/><stop offset=".62" stop-color="#122946"/><stop offset="1" stop-color="#0c1e37"/></linearGradient>
+<linearGradient id="gel-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c5f8ff" stop-opacity=".52"/><stop offset=".16" stop-color="#79cce8" stop-opacity=".2"/><stop offset="1" stop-color="#4f79ad" stop-opacity=".12"/></linearGradient>
+<linearGradient id="gel-gloss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#67e5ee" stop-opacity=".1"/><stop offset=".5" stop-color="#a1d6ff" stop-opacity=".02"/><stop offset="1" stop-color="#6d8dff" stop-opacity=".12"/></linearGradient>
+</defs>
+<!-- Regular frame -->
+<path id="topleft" d="M18 0H0V18C0 8.06 8.06 0 18 0Z" fill="url(#gel-base)"/>
+<rect id="top" x="18" y="0" width="28" height="18" fill="url(#gel-base)"/>
+<path id="topright" d="M46 0H64V18C64 8.06 55.94 0 46 0Z" fill="url(#gel-base)"/>
+<rect id="left" x="0" y="18" width="18" height="28" fill="url(#gel-base)"/>
+<rect id="center" x="18" y="18" width="28" height="28" fill="url(#gel-base)"/>
+<rect id="right" x="46" y="18" width="18" height="28" fill="url(#gel-base)"/>
+<path id="bottomleft" d="M0 46H18V64C8.06 64 0 55.94 0 46Z" fill="url(#gel-base)"/>
+<rect id="bottom" x="18" y="46" width="28" height="18" fill="url(#gel-base)"/>
+<path id="bottomright" d="M46 46H64V46C64 55.94 55.94 64 46 64Z" fill="url(#gel-base)"/>
+<path d="M18 2H46M3 18V46M61 18V46" stroke="url(#gel-edge)" stroke-width="1.3" fill="none"/>
+<!-- Floating opaque gel frame -->
+<path id="floating-topleft" d="M20 0H0V20C0 8.95 8.95 0 20 0Z" fill="url(#gel-floating)"/>
+<rect id="floating-top" x="20" y="0" width="24" height="20" fill="url(#gel-floating)"/>
+<path id="floating-topright" d="M44 0H64V20C64 8.95 55.05 0 44 0Z" fill="url(#gel-floating)"/>
+<rect id="floating-left" x="0" y="20" width="20" height="24" fill="url(#gel-floating)"/>
+<rect id="floating-center" x="20" y="20" width="24" height="24" fill="url(#gel-floating)"/>
+<rect id="floating-right" x="44" y="20" width="20" height="24" fill="url(#gel-floating)"/>
+<path id="floating-bottomleft" d="M0 44H20V64C8.95 64 0 55.05 0 44Z" fill="url(#gel-floating)"/>
+<rect id="floating-bottom" x="20" y="44" width="24" height="20" fill="url(#gel-floating)"/>
+<path id="floating-bottomright" d="M44 44H64V44C64 55.05 55.05 64 44 64Z" fill="url(#gel-floating)"/>
+<path d="M20 2H44M3 20V44M61 20V44" stroke="url(#gel-edge)" stroke-width="1.3" fill="none"/>
+<path d="M22 3H42" stroke="#e0fbff" stroke-width="1.4" stroke-linecap="round" opacity=".48"/>
+<rect x="3" y="3" width="58" height="58" rx="18" fill="url(#gel-gloss)" pointer-events="none"/>
+<!-- Theme hints for floating margins and shadow sizing -->
+<rect id="floating-hint-top-margin" x="0" y="0" width="4" height="12" opacity="0"/>
+<rect id="floating-hint-bottom-margin" x="0" y="0" width="4" height="12" opacity="0"/>
+<rect id="floating-hint-left-margin" x="0" y="0" width="12" height="4" opacity="0"/>
+<rect id="floating-hint-right-margin" x="0" y="0" width="12" height="4" opacity="0"/>
+<rect id="shadow-hint-top-margin" x="0" y="0" width="4" height="5" opacity="0"/>
+<rect id="shadow-hint-bottom-margin" x="0" y="0" width="4" height="5" opacity="0"/>
+<rect id="shadow-hint-left-margin" x="0" y="0" width="5" height="4" opacity="0"/>
+<rect id="shadow-hint-right-margin" x="0" y="0" width="5" height="4" opacity="0"/>
+<rect id="floating-shadow-hint-top-margin" x="0" y="0" width="4" height="7" opacity="0"/>
+<rect id="floating-shadow-hint-bottom-margin" x="0" y="0" width="4" height="7" opacity="0"/>
+<rect id="floating-shadow-hint-left-margin" x="0" y="0" width="7" height="4" opacity="0"/>
+<rect id="floating-shadow-hint-right-margin" x="0" y="0" width="7" height="4" opacity="0"/>
 </svg>

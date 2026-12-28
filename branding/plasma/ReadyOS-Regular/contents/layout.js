@@ -1,15 +1,14 @@
 // SPDX-License-Identifier: CC0-1.0
-// Ready OS Regular preview layout for KDE Plasma 6.
-// Uses upstream KDE widgets plus the original Ready OS clock plasmoid.
-// The dock uses Icons-Only Task Manager so window names never appear under icons.
+// Ready OS Regular layout for KDE Plasma 6.
+// Two independent floating panels. Hardware controls remain upstream Plasma applets.
+// The desktop clock widget is intentionally not installed: the panel clock is compact.
 
 const requiredWidgets = [
     "org.kde.plasma.kickoff",
     "org.kde.plasma.panelspacer",
     "org.kde.plasma.systemtray",
     "org.kde.plasma.digitalclock",
-    "org.kde.plasma.icontasks",
-    "org.readyos.clock"
+    "org.kde.plasma.icontasks"
 ];
 
 const missingWidgets = requiredWidgets.filter(function (name) {
@@ -22,66 +21,93 @@ if (missingWidgets.length > 0) {
 
 const originalPanelIds = panelIds.slice();
 const createdPanels = [];
-const createdDesktopWidgets = [];
-const wallpaperPath = "file:///usr/share/backgrounds/ReadyOS/quiet-fjord.svg";
+
+function configureReadySystemTray(systemTrayWidget) {
+    const containmentId = systemTrayWidget.readConfig("SystrayContainmentId");
+    if (!containmentId) {
+        throw new Error("Ready OS could not find the System Tray containment.");
+    }
+
+    const trayContainment = desktopById(containmentId);
+    if (!trayContainment) {
+        throw new Error("Ready OS System Tray containment is unavailable.");
+    }
+
+    trayContainment.currentConfigGroup = ["General"];
+    const requiredItems = [
+        "org.kde.plasma.volume",
+        "org.kde.plasma.networkmanagement",
+        "org.kde.plasma.bluetooth",
+        "org.kde.plasma.battery",
+        "org.kde.plasma.notifications"
+    ];
+    const configured = trayContainment.readConfig("extraItems").split(",").filter(Boolean);
+    requiredItems.forEach(function (item) {
+        if (configured.indexOf(item) === -1) {
+            configured.push(item);
+        }
+    });
+    trayContainment.writeConfig("extraItems", configured.join(","));
+    trayContainment.reloadConfig();
+}
 
 try {
-    // Top bar: application menu, flexible space, system tray and a compact clock.
+    const wallpaperPath = "file:///usr/share/backgrounds/ReadyOS/quiet-fjord.svg";
+
+    // Top information/control panel. It is an independent Plasma panel and
+    // uses the opaque floating variant of the Ready OS nine-slice theme.
     const topBar = new Panel();
     createdPanels.push(topBar);
     topBar.location = "top";
     topBar.alignment = "left";
     topBar.lengthMode = "fill";
-    topBar.height = 42;
+    topBar.height = 44;
     topBar.hiding = "none";
+    topBar.floating = true;
+
     topBar.addWidget("org.kde.plasma.kickoff");
     topBar.addWidget("org.kde.plasma.panelspacer");
-    topBar.addWidget("org.kde.plasma.systemtray");
-    topBar.addWidget("org.kde.plasma.digitalclock");
+    const tray = topBar.addWidget("org.kde.plasma.systemtray");
+    configureReadySystemTray(tray);
+    const clock = topBar.addWidget("org.kde.plasma.digitalclock");
+    clock.currentConfigGroup = ["Appearance"];
+    clock.writeConfig("showDate", false);
+    clock.writeConfig("showSeconds", false);
+    clock.writeConfig("fontWeight", 500);
+    clock.reloadConfig();
 
-    // Bottom dock: official KDE Icons-Only Task Manager, with no text labels.
+    // Bottom task dock is a separate floating panel; its task applet shows
+    // application icons only, so no task titles can collide with window content.
     const dock = new Panel();
     createdPanels.push(dock);
     dock.location = "bottom";
     dock.alignment = "center";
     dock.lengthMode = "fit";
-    dock.height = 62;
+    dock.height = 66;
     dock.hiding = "none";
+    dock.floating = true;
 
     const tasks = dock.addWidget("org.kde.plasma.icontasks");
     tasks.currentConfigGroup = ["General"];
     tasks.writeConfig("fill", false);
-    tasks.writeConfig("iconSpacing", 2);
+    tasks.writeConfig("iconSpacing", 3);
     tasks.writeConfig("maxStripes", 1);
     tasks.writeConfig("showOnlyCurrentDesktop", false);
     tasks.writeConfig("showOnlyCurrentScreen", false);
     tasks.writeConfig(
         "launchers",
-        "applications:readyos-welcome.desktop,applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:systemsettings.desktop,applications:org.kde.plasma-systemmonitor.desktop"
+        "applications:readyos-welcome.desktop,applications:readyos-calc.desktop,applications:readyos-gallery.desktop,applications:readyos-notes.desktop,applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:systemsettings.desktop"
     );
     tasks.reloadConfig();
 
-    // Put the large localized clock near the upper third, centered per monitor.
-    // The positions are based on the real screen geometry rather than fixed coordinates.
     desktops().forEach(function (desk) {
         desk.wallpaperPlugin = "org.kde.image";
         desk.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
         desk.writeConfig("Image", wallpaperPath);
         desk.reloadConfig();
-
-        if (desk.widgets("org.readyos.clock").length === 0) {
-            const screen = screenGeometry(desk.screen);
-            const width = Math.min(640, Math.round(screen.width * 0.62));
-            const height = 188;
-            const x = Math.round(screen.x + (screen.width - width) / 2);
-            const y = Math.round(screen.y + screen.height * 0.18);
-            const clock = desk.addWidget("org.readyos.clock", x, y, width, height);
-            createdDesktopWidgets.push(clock);
-        }
     });
 
-    // Remove the stock Plasma panel only after both Ready OS panels and desktop
-    // widgets have been created successfully.
+    // Remove the stock panel only after our two new panels were created.
     originalPanelIds.forEach(function (id) {
         const oldPanel = panelById(id);
         if (oldPanel) {
@@ -89,14 +115,8 @@ try {
         }
     });
 
-    print("READYOS_REGULAR_LAYOUT_V2_APPLIED");
+    print("READYOS_REGULAR_LAYOUT_V3_APPLIED");
 } catch (error) {
-    // Roll back our new widgets and panels; never leave a half-built shell.
-    createdDesktopWidgets.forEach(function (widget) {
-        if (widget) {
-            widget.remove();
-        }
-    });
     createdPanels.forEach(function (panel) {
         if (panel) {
             panel.remove();

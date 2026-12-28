@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="ready-stroke" x1="18" y1="18" x2="110" y2="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8bf5e8"/><stop offset=".55" stop-color="#48b9ef"/><stop offset="1" stop-color="#8c9aff"/></linearGradient>
+<linearGradient id="ready-fill" x1="30" y1="24" x2="98" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#37d8db" stop-opacity=".52"/><stop offset="1" stop-color="#6482f7" stop-opacity=".16"/></linearGradient>
+</defs><g fill="none" stroke="url(#ready-stroke)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="37" width="69" height="54" rx="10"/><path d="M94 53h10v22H94M60 48v18M60 77v2"/></g></svg>

@@ -1,7 +1,5 @@
 # Ready OS Plymouth theme
 
-A small script-based Plymouth theme: graphite background, original typographic R, wordmark and a soft animated dot indicator.
+Original Ready OS startup animation. The build process converts branding/readyos-mark.svg into readyos-mark.png in the Plymouth theme directory. The splash stack places the Ready OS mark and wordmark above an animated progress indicator and includes a small “Based on Arch Linux” credit below.
 
-The initramfs build uses the Plymouth hook after the Archiso graphics/KMS hook. The kernel command line requests `quiet splash`; pressing Escape during the splash switches to verbose boot messages.
-
-This is source integration only until the rebuilt image has been boot-tested in VirtualBox with both normal and verbose boot.
+The Escape key remains available for verbose boot diagnostics. Plymouth display depends on kernel mode setting or a supported framebuffer and the correct initramfs hook ordering; a script asset alone does not guarantee that the splash appears on every GPU/firmware combination.
