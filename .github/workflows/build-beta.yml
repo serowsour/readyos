@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'iso/**'
+      - 'apps/**'
       - 'scripts/build-iso.sh'
       - 'scripts/check-profile.sh'
       - 'scripts/validate-catalog.py'
@@ -39,6 +40,7 @@ jobs:
               pacman -Syu --noconfirm --needed archiso git python shellcheck grub syslinux desktop-file-utils
               bash scripts/check-profile.sh
               python3 scripts/validate-catalog.py
+              python3 -m py_compile apps/readyos-center/readyos_center.py iso/airootfs/usr/lib/readyos/readyos_center.py iso/airootfs/usr/bin/readyos-welcome iso/airootfs/usr/bin/readyos-hardware iso/airootfs/usr/bin/readyos-optimizer
               python3 -m json.tool branding/plasma/ReadyOS-Regular/metadata.json >/dev/null
               mapfile -t readyos_packages < <(grep -Ev "^[[:space:]]*(#|$)" iso/packages.x86_64)
               pacman -Sp -- "${readyos_packages[@]}" >/dev/null
