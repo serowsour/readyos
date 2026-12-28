@@ -5,4 +5,4 @@ Comment=Open KDE System Settings
 Exec=systemsettings
 Icon=readyos-settings
 Terminal=false
-Categories=Settings;System;
+Categories=Settings;
