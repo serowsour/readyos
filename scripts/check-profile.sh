@@ -117,13 +117,21 @@ grep -Fq 'Image("readyos-logo-night.png")' "$ROOT_DIR/branding/plymouth/ReadyOS/
 grep -Fq 'X-KDE-autostart-after=panel' "$OVERLAY/etc/skel/.config/autostart/readyos-regular-layout.desktop" || fail "ReadyOS layout must run after the Plasma panel."
 grep -Fq 'gdbus call' "$OVERLAY/usr/local/lib/readyos/apply-plasma-layout" || fail "ReadyOS layout applier must use gdbus."
 grep -Fq 'org.kde.plasma.kickoff' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must include the KDE launcher."
+grep -Fq 'topBar.lengthMode = "fill";' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must span the screen."
+grep -Fq 'org.kde.plasma.panelspacer' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top bar must use native Plasma spacers."
+[[ $(grep -Fc 'addExpandingSpacer(topBar);' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js") -eq 2 ]] || fail "ReadyOS top bar must use a balanced pair of expandable spacers."
+grep -Fq 'topBar.addWidget("org.kde.plasma.systemtray")' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS system tray must remain inside the unified top bar."
+grep -Fq 'topBar.addWidget("org.readyos.clock")' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS clock must be inside the top panel."
 grep -Fq 'launcher.writeConfig("icon", "readyos-r")' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS launcher must show only the standalone R mark."
 grep -Fq 'org.kde.plasma.icontasks' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS bottom dock must use the icons-only task manager."
 grep -Fq 'dock.hiding = "dodgewindows";' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS dock must hide behind windows."
 if grep -Fq 'applications:readyos-welcome.desktop' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"; then
   fail "The Ready OS welcome app must not occupy a second launcher slot in the dock."
 fi
-grep -Fq 'org.readyos.clock' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS desktop layout must include the compact clock widget."
+grep -Fq 'org.readyos.clock' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js" || fail "ReadyOS top panel must include the clock."
+if grep -Fq 'desk.addWidget("org.readyos.clock"' "$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"; then
+  fail "ReadyOS clock must not be duplicated as a desktop widget."
+fi
 LAYOUT_JS="$ROOT_DIR/branding/plasma/ReadyOS-Regular/contents/layout.js"
 CLOCK_QML="$ROOT_DIR/branding/plasma/ReadyOS-Clock/contents/ui/main.qml"
 
@@ -137,15 +145,17 @@ for panel_name in topBar dock; do
 done
 
 if grep -Fq 'addWidget("org.kde.plasma.digitalclock")' "$LAYOUT_JS"; then
-  fail "The desktop clock must not be duplicated inside the top panel."
+  fail "The standard KDE digital clock must not be duplicated beside the Ready OS clock."
 fi
 
 grep -Fq 'Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground' "$CLOCK_QML" \
   || fail "Ready OS desktop clock must not draw a background card."
-grep -Fq 'implicitWidth: 268' "$CLOCK_QML" \
-  || fail "Ready OS desktop clock width must remain compact."
-grep -Fq 'implicitHeight: 76' "$CLOCK_QML" \
-  || fail "Ready OS desktop clock height must remain compact."
+grep -Fq 'implicitWidth: 112' "$CLOCK_QML" \
+  || fail "Ready OS panel clock width must remain compact."
+grep -Fq 'implicitHeight: 40' "$CLOCK_QML" \
+  || fail "Ready OS panel clock height must match the top bar."
+grep -Fq 'font.pixelSize: 20' "$CLOCK_QML" \
+  || fail "Ready OS panel clock must use readable compact typography."
 if grep -Fq 'Rectangle {' "$CLOCK_QML"; then
   fail "Ready OS desktop clock must not draw a boxed background."
 fi

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: CC0-1.0
-// Ready OS Regular preview layout for KDE Plasma 6.
-// Uses upstream KDE widgets plus the original Ready OS clock plasmoid.
-// The dock uses Icons-Only Task Manager so window names never appear under icons.
+// Ready OS Regular layout for KDE Plasma 6.
+// One full-width floating top panel; one dock that dodges windows.
 
 const requiredWidgets = [
     "org.kde.plasma.kickoff",
+    "org.kde.plasma.panelspacer",
     "org.kde.plasma.systemtray",
     "org.kde.plasma.icontasks",
     "org.readyos.clock"
@@ -20,27 +20,39 @@ if (missingWidgets.length > 0) {
 
 const originalPanelIds = panelIds.slice();
 const createdPanels = [];
-const createdDesktopWidgets = [];
 const wallpaperPath = "file:///usr/share/backgrounds/ReadyOS/quiet-fjord.svg";
 
+function addExpandingSpacer(panel) {
+    const spacer = panel.addWidget("org.kde.plasma.panelspacer");
+    spacer.currentConfigGroup = ["Configuration", "General"];
+    spacer.writeConfig("expanding", true);
+    spacer.reloadConfig();
+    return spacer;
+}
+
 try {
-    // Top bar: a compact floating launcher/tray surface. The desktop clock
-    // sits separately in the upper centre, so there is no duplicate clock.
+    // All top controls live in one full-width surface. In its idle state it
+    // floats; Plasma's adaptive mode makes it solid and flush when a window
+    // touches the top edge.
     const topBar = new Panel();
     createdPanels.push(topBar);
     topBar.location = "top";
     topBar.alignment = "center";
-    topBar.lengthMode = "fit";
+    topBar.lengthMode = "fill";
     topBar.height = 40;
     topBar.hiding = "none";
-    // KDE's Panel scripting object exposes floating and opacity modes.
-    // Adaptive opacity lets Plasma react to the content below the surface.
     topBar.floating = true;
     topBar.opacity = "adaptive";
+
     const launcher = topBar.addWidget("org.kde.plasma.kickoff");
     launcher.currentConfigGroup = ["General"];
     launcher.writeConfig("icon", "readyos-r");
     launcher.reloadConfig();
+
+    // Two native expanding spacers keep the clock in the middle of the bar.
+    addExpandingSpacer(topBar);
+    topBar.addWidget("org.readyos.clock");
+    addExpandingSpacer(topBar);
 
     topBar.addWidget("org.kde.plasma.systemtray");
 
@@ -68,34 +80,20 @@ try {
     );
     tasks.reloadConfig();
 
-    // A compact, background-free clock sits just below the top panel.
-    // Update existing instances too: the old preview used a 640 x 188 card.
+    // Apply the wallpaper and remove legacy desktop clocks. The only visible
+    // Ready OS clock is now the one inside the unified top panel.
     desktops().forEach(function (desk) {
         desk.wallpaperPlugin = "org.kde.image";
         desk.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
         desk.writeConfig("Image", wallpaperPath);
         desk.reloadConfig();
 
-        const screen = screenGeometry(desk.screen);
-        const width = 268;
-        const height = 76;
-        const x = Math.round(screen.x + (screen.width - width) / 2);
-        const y = Math.round(screen.y + 50);
-        const clocks = desk.widgets("org.readyos.clock");
-
-        if (clocks.length === 0) {
-            const clock = desk.addWidget("org.readyos.clock", x, y, width, height);
-            createdDesktopWidgets.push(clock);
-        } else {
-            clocks[0].geometry = new QRectF(x, y, width, height);
-            for (let index = 1; index < clocks.length; index += 1) {
-                clocks[index].remove();
-            }
-        }
+        desk.widgets("org.readyos.clock").forEach(function (clock) {
+            clock.remove();
+        });
     });
 
-    // Remove the stock Plasma panel only after both Ready OS panels and desktop
-    // widgets have been created successfully.
+    // Remove the stock Plasma panel only after the Ready OS panels exist.
     originalPanelIds.forEach(function (id) {
         const oldPanel = panelById(id);
         if (oldPanel) {
@@ -103,14 +101,9 @@ try {
         }
     });
 
-    print("READYOS_REGULAR_LAYOUT_V2_APPLIED");
+    print("READYOS_REGULAR_LAYOUT_V3_APPLIED");
 } catch (error) {
-    // Roll back our new widgets and panels; never leave a half-built shell.
-    createdDesktopWidgets.forEach(function (widget) {
-        if (widget) {
-            widget.remove();
-        }
-    });
+    // Roll back our panels if the new layout cannot be completed.
     createdPanels.forEach(function (panel) {
         if (panel) {
             panel.remove();

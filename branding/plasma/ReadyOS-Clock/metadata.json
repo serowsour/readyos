@@ -3,10 +3,10 @@
   "KPlugin": {
     "Id": "org.readyos.clock",
     "Name": "Ready OS Clock",
-    "Description": "Large, calm desktop clock with localized date",
+    "Description": "Compact centered clock for the Ready OS top panel",
     "Category": "Date and Time",
     "Icon": "preferences-system-time",
-    "Version": "0.1.0",
+    "Version": "0.2.0",
     "License": "CC0-1.0",
     "Authors": [
       {
