@@ -31,14 +31,15 @@ The Optimizer currently reports system information and offers read-only suggesti
 
 ## Project structure
 
-- `apps/readyos-center/` — source for the native Welcome, Hardware and Optimizer pages.
+- `apps/readyos-center/` — source for the current Python GTK Welcome, Hardware and Optimizer prototype.
+- `apps/ready-settings/` — first Rust/GTK 4 Ready Settings prototype (not yet packaged in the ISO).
 - `branding/icons/ReadyOS/` — scalable application and system icons.
 - `branding/wallpapers/ReadyOS/` — original desktop backgrounds.
 - `branding/plasma/` and `branding/colors/` — Plasma clock, theme, layout and color scheme.
 - `branding/plymouth/ReadyOS/` — animated startup theme.
 - `iso/` and `scripts/` — Archiso overlay, package selection and build checks.
 - `packaging/` — Arch PKGBUILD recipes for the Ready OS visual packages.
-- `docs/` — architecture, testing, licensing and contributor notes.
+- `docs/` — architecture, first-party app design, testing, licensing and contributor notes.
 
 ## Testing
 
