@@ -1,0 +1,7 @@
+window, .ready-window { background: #0c1728; color: #edf5ff; }
+.ready-eyebrow { color: #8ce9df; font-size: 10px; font-weight: 800; letter-spacing: 1.8px; }
+button.ready-action { background: linear-gradient(180deg,#294967,#1a3451); color: #eff8ff; border: 1px solid #426987; border-radius: 13px; padding: 9px 14px; font-weight: 650; }
+button.ready-action:hover { background: linear-gradient(180deg,#365f82,#234a6c); }
+.ready-editor-frame { background: #112238; border: 1px solid #335571; border-radius: 18px; }
+.ready-editor { background: transparent; color: #e8f4ff; font-size: 14px; }
+.ready-muted { color: #9db5ca; font-size: 11px; }

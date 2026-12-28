@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ready Gallery
+Comment=Ready OS image viewer
+Exec=ready-gallery
+Icon=readyos-gallery
+Terminal=false
+Categories=Graphics;Viewer;
+StartupNotify=true

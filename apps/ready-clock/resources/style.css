@@ -1,0 +1,8 @@
+window, .ready-window { background: #0c1728; color: #edf5ff; }
+.ready-eyebrow { color: #8ce9df; font-size: 10px; font-weight: 800; letter-spacing: 1.8px; }
+.ready-time { color: #f0fbff; font-size: 64px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ready-date { color: #a9bfd1; font-size: 14px; }
+.ready-section-title { color: #e8f4ff; font-size: 18px; font-weight: 700; }
+.ready-stopwatch { color: #a9f1e4; font-size: 42px; font-weight: 650; font-variant-numeric: tabular-nums; }
+button.ready-primary { background: linear-gradient(135deg,#82ead9,#74a7ff); color: #0b1c2c; border-radius: 14px; padding: 10px 18px; font-weight: 750; }
+button.ready-secondary { background: linear-gradient(180deg,#294967,#1a3451); color: #eff8ff; border: 1px solid #426987; border-radius: 14px; padding: 10px 18px; font-weight: 650; }

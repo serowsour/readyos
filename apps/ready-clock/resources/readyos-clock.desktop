@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ready Clock
+Comment=Ready OS clock and stopwatch
+Exec=ready-clock
+Icon=appointment-new
+Terminal=false
+Categories=Utility;Clock;
+StartupNotify=true

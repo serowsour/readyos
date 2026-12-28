@@ -1,0 +1,15 @@
+[package]
+name = "ready-clock"
+version = "0.1.0"
+edition = "2024"
+license = "LicenseRef-ReadyOS-Proprietary"
+description = "Ready OS clock and stopwatch"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+gtk = { package = "gtk4", version = "0.11.5" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
