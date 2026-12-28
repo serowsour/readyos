@@ -1,7 +1,7 @@
 # READY OS — Master Product Plan
 
 **Status:** Active working specification; implementation authorized; unresolved product decisions remain provisional  
-**Version:** 0.3-draft  
+**Version:** 0.4-draft  
 **Base:** Arch Linux, initially x86_64  
 **Repository:** https://github.com/serowsour/readyos
 
@@ -62,7 +62,7 @@ Selectable and combinable specializations:
 A specialization selects application bundles and useful workspace defaults. It does not force a desktop environment.
 
 #### Gamer
-- Optional gaming launchers such as Steam, Lutris and Heroic.
+- Optional FOSS launchers such as Lutris and Heroic. Steam is proprietary and excluded from the official FOSS image and repository.
 - Hardware-appropriate graphics and Vulkan support.
 - Optional GameMode and MangoHud.
 - Gaming shortcuts and a game-oriented dashboard/panel.
