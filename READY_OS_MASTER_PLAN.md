@@ -319,14 +319,15 @@ Arch upstream updates still require a coherent full-system upgrade strategy. Rea
 
 ## 8. Firewall and system security
 
-The owner's preferred firewall frontend is **UFW**. Proposed implementation:
-- UFW as the user-facing firewall manager;
-- nftables as the underlying packet-filtering framework where supported by the selected UFW package/configuration;
-- deny unsolicited incoming connections by default;
-- allow outgoing connections by default unless a deliberate policy changes this;
-- expose clear controls for individual services and ports;
-- do not run UFW and firewalld simultaneously;
-- validate UFW/nftables behavior on the target Arch release before enabling by default.
+The current firewall candidate is **firewalld with KDE Plasma Firewall**, recorded in ADR-018 and the later product direction addendum. This supersedes the earlier UFW preference in the initial draft. It remains a candidate, not an enabled or validated default.
+
+Implementation requirements:
+- use one firewall manager only; do not run UFW and firewalld simultaneously;
+- use nftables through the supported firewalld backend on the target Arch release;
+- provide a clear default policy and understandable per-service/per-port controls;
+- avoid silently changing existing network behavior;
+- validate DNS, DHCP, Wi-Fi, VPN, Bluetooth, printing, discovery and application networking before enabling the service by default.
+- keep the firewall UI unprivileged and use polkit for narrow privileged changes.
 
 Additional baseline:
 - no SSH server enabled by default;
@@ -362,7 +363,9 @@ Proposed installer flow:
 
 A first-run Welcome Guide must offer the same application-selection and personalization choices if skipped during installation.
 
-Calamares is a candidate for the initial installer, subject to technical validation and customization. Disk operations must clearly identify the target disk and planned changes and require explicit confirmation. Destructive installation testing must occur in disposable virtual machines.
+Calamares is no longer the selected candidate: its former GitHub upstream repository was archived and the project moved to Codeberg. The current candidate is the official Archinstall Python library/engine, wrapped by a Ready OS-owned graphical front end. Archinstall remains a candidate until the exact version, API, package configuration and storage behavior have been pinned and validated. Its manual partitioning limitations require an independent disk-layout preflight and additional tests. Do not expose the generic TUI as the finished Ready OS installer.
+
+Disk operations must clearly identify the target disk and every planned change and require explicit confirmation. Preserve existing partitions by default; never format an existing EFI System Partition or resize Windows partitions silently. Destructive installation testing must occur only in disposable virtual machines.
 
 Live previews should not require every desktop and application bundle to be packed into the ISO. The Live image can provide one supported preview and visual previews for other configurations.
 
@@ -424,8 +427,9 @@ Subject to prototype validation:
 - Archiso for ISO construction;
 - pacman and libalpm for package management;
 - systemd for service management;
-- Qt 6 / QML for Ready OS graphical applications;
-- desktop-specific adapters for KDE, XFCE and Openbox;
+- stable Rust + GTK 4 Rust bindings for new Ready OS first-party desktop applications, with a shared component/token layer;
+- native Plasma/KDE integration for KDE-owned desktop controls rather than reimplementing them;
+- desktop-specific adapters for the currently supported KDE target; XFCE and Openbox remain deferred;
 - TOML or JSON for versioned declarative configuration;
 - polkit and a small privileged backend for authorized operations;
 - GitHub Actions for CI/build automation;
