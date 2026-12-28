@@ -819,3 +819,12 @@ The post-merge Ready Apps main-branch workflow run 44 (ID `52392159533`) was can
 6. Implement signed Ready OS release manifests and update repository publication; preserve pacman full-upgrade semantics and recovery guarantees.
 7. Keep every item labelled beta/prototype until the corresponding runtime and security gates pass.
 
+
+
+### Validation status update — 2026-12-28
+
+- Ready Apps Update Agent PR #7 passed every workspace CI stage in run 46 (ID `52392944469`), including unit tests, workspace compilation and Clippy. It was merged as commit `43dbc9c95b36b58c6b1225775d6a8fe0f34b863e`.
+- Updated `serowsour/ready_apps/docs/CODE_AUDIT.md` to record the merged process-lifetime fix and run 46 (commit `af409b07d076b2943d2d0c0b7c754ee93ca540a7`).
+- Root Ready OS CI run 338 (PR validation) and run 339 (post-merge validation) both passed shell syntax, profile checks and ShellCheck.
+- Root Live Beta Build run 202 (ID `52392808956`) remained in its ISO build step; artifact upload had not started at the time of this status check. No run-202 artifact or checksum is claimed.
+- The current readyos/main source has the new duplicate-clock guard and explicit floating/adaptive panel checks. The current ready_apps/main source has the merged `--separate` Konsole process launch. Both still require runtime validation on the built ISO in a disposable KDE VM.
