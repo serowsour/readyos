@@ -65,7 +65,7 @@ jobs:
       - name: Upload ISO and checksum
         uses: actions/upload-artifact@v4
         with:
-          name: readyos-live-preview-0.2
+          name: readyos-live-preview-0.3
           path: |
             .build/out/readyos-live-*.iso
             .build/out/readyos-live-*.iso.sha256
