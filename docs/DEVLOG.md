@@ -936,3 +936,31 @@ Align the Plasma shell with the approved desktop reference: a single full-width 
 - Live Beta Build run 204 (ID `52412978094`) is queued after the full-width panel merge. Record its artifact only after the workflow completes.
 - Native Plasma spacers centre the clock in the available space between the launcher and tray; because tray contents can change width, pixel-perfect absolute centring must be checked visually.
 - No VM boot, fullscreen interaction test or genuine desktop screenshot has been completed. Do not mark the panel/splash as visually verified until the exact build is booted in a disposable VM.
+
+
+## 2026-12-29 — Planned: native Ready Capture, loading watermark and wallpaper refresh
+
+**Work type:** Rust/GTK application implementation, original SVG wallpaper assets and Plymouth branding review  
+**Status:** Planned; implementation not yet started
+
+### Goal
+Begin a staged, testable implementation of first-party Ready OS applications in Rust while preserving KDE Plasma's native Breeze theme, Breeze icons, standard window decorations and existing two-panel layout. Add original near-black wallpaper options and a restrained Ready OS loading watermark.
+
+### Planned sequence
+1. Inspect the current Rust workspace, shared GTK style, application catalog and existing Archiso/Plymouth resource paths.
+2. Implement the first missing native app, Ready Capture, as a small GTK 4 Rust frontend over the existing Spectacle capture engine. Do not duplicate screenshot capture functionality or invoke a shell.
+3. Add unit tests for command construction and input validation, and wire the app into the workspace and catalog as a prototype until package/runtime gates pass.
+4. Add original, low-distraction near-black/forest-green SVG wallpaper sources and a restrained loading watermark asset compatible with the existing Plymouth path. Preserve the native KDE desktop theme and icons.
+5. Update application and distribution documentation with exact files, commands and observed CI results.
+
+### Validation plan
+- Run cargo fmt --all -- --check, cargo test --workspace --all-targets, cargo check --workspace --all-targets, and cargo clippy --workspace --all-targets -- -D warnings in the existing CI workflow.
+- Validate new SVG files as XML, check viewBox and dimensions, and assert the wallpapers contain no blue palette values or text baked into the wallpaper artwork.
+- Validate app catalog JSON and desktop entry metadata.
+- Do not claim GTK runtime, Spectacle invocation, Plymouth rendering, ISO inclusion or visual correctness without a real Arch/Plasma environment and VM boot.
+
+### Non-goals
+- Do not replace KDE Breeze theme, Breeze icon theme, native Plasma launcher or native window decorations.
+- Do not build every planned app in one unreviewed patch. Implement in small, testable vertical slices.
+- Do not add Brave or other unreviewed AUR packages to the ISO in this task.
+- Do not label prototypes as release-ready or preinstalled before packaging and runtime gates pass.
