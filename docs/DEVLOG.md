@@ -899,7 +899,7 @@ Align the Plasma shell with the approved desktop reference: a single full-width 
 ### Technical approach
 - Use one Plasma panel with `lengthMode = "fill"`, not a compact fit-to-content capsule.
 - Arrange Kickoff, two expandable native `org.kde.plasma.panelspacer` applets, the Ready OS clock and System Tray in the same panel.
-- Make the Ready OS clock's compact representation panel-sized and keep its localized date only in its expanded representation.
+- Make the Ready OS clock's compact representation panel-sized and keep its localized date in the tooltip.
 - Remove any legacy desktop-level Ready OS clock instances so there is never a duplicate.
 - Preserve the existing dark forest color scheme, solid/floating panel SVGs and bottom dock behavior.
 
