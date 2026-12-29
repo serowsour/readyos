@@ -61,14 +61,14 @@
 
 ## Verified artifacts and test boundaries
 
-The latest completed Live Beta Build is run 202:
+The latest completed Live Beta Build is run 203:
 - Artifact: `readyos-live-preview-0.2`
-- Artifact ID: `18091552009`
-- Size: `1,569,767,206` bytes
-- SHA-256 of the uploaded artifact archive: `c65fb828178ddd86c691e916289da533ce6ba6d578f0be5b0288f81c92d1d04b`
-- Source commit: `434c003fd28c991f159c3c76a5ad9d492a6d3b68`
+- Artifact ID: `18097869173`
+- Size: `1,569,884,150` bytes
+- SHA-256 of the uploaded artifact archive: `5ffec296ad390d02b3d633c16d69f6de3c0e3c34552d1854ea999ac7cfc8f251`
+- Source commit: `6b9ce3cbe4e9d497337001bdc43d3e210bd1f5b3`
 
-This proves that CI produced and uploaded an ISO artifact. It does **not** prove a successful live boot, correct graphics, working controls, installation or recovery. The black/forest visual refresh is a separate feature branch and has not been built into this artifact.
+This artifact contains the dark/forest identity, updated wallpapers and white Plymouth wordmark but predates the full-width panel integration. Build run 204 is in progress on commit `2706547c8affba094aa20b8c2307e1140c0d8ec9`. CI artifact production does **not** prove a successful live boot, correct graphics, working controls, installation or recovery.
 
 The initial Plasma clock/panel PR #3 passed Ready OS CI run 331. The follow-up PR #4 corrected a duplicate digital clock and a broken property validator; its run 338 also passed shell syntax, profile checks and ShellCheck. Neither workflow executes Plasma QML or renders the desktop. The audit environment had no Rust/Cargo toolchain, GTK 4 development files, QEMU or KVM device. No local compile, VM boot or genuine desktop screenshot was performed during this session.
 
@@ -85,6 +85,6 @@ Ready OS must remain labelled as a beta/live preview until all of these are true
 
 
 
-## Visual identity follow-up under review
+## Integrated visual identity
 
-Feature branch `visual/black-botanical-branding` adds flat transparent day/night logos, a white-wordmark Plymouth source, four near-black forest wallpapers, a monochrome SVG icon-normalization step and a simplified near-black KDE palette. Its Plasma layout changes Kickoff to the standalone Ready `R` mark and sets the lower dock to dodge windows. These are source changes only until the pull request CI, Archiso build and a disposable VM graphical test pass. The previous ISO artifact does not contain them.
+PR #5 (`6b9ce3cbe4e9d497337001bdc43d3e210bd1f5b3`) integrated flat transparent day/night logos, the white Plymouth wordmark, four near-black forest wallpapers, Ready OS SVG icon normalization, the near-black KDE palette and the Ready R launcher. PR #6 (`2706547c8affba094aa20b8c2307e1140c0d8ec9`) changed the single top panel to full width and moved the clock into that panel, with native Plasma spacers and a dodge-windows lower dock. Ready OS CI runs 348 and 349 passed static checks. Build 204 is in progress. No disposable VM graphical test has been performed.
