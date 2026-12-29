@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CC0-1.0
-# Minimal Ready OS Plymouth theme. The logo is pre-rendered from SVG at build time.
+# Minimal Ready OS Plymouth theme. Both marks are rendered from source SVG at build time.
 
 Window.SetBackgroundTopColor(0.008, 0.010, 0.008);
 Window.SetBackgroundBottomColor(0.008, 0.010, 0.008);
@@ -8,6 +8,14 @@ screen_width = Window.GetWidth();
 screen_height = Window.GetHeight();
 center_x = screen_width / 2;
 center_y = screen_height / 2;
+
+# Oversized, low-opacity R watermark: present but never competes with the wordmark.
+watermark_source = Image("readyos-mark-night.png");
+watermark_image = watermark_source.Scale(520, 520);
+watermark_sprite = Sprite(watermark_image);
+watermark_sprite.SetX(center_x - watermark_image.GetWidth() / 2);
+watermark_sprite.SetY(center_y - watermark_image.GetHeight() / 2);
+watermark_sprite.SetOpacity(0.055);
 
 logo_source = Image("readyos-logo-night.png");
 logo_image = logo_source.Scale(460, 104);
