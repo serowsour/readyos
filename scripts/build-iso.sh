@@ -145,6 +145,9 @@ install -m 0644 -- "$LOGO_DIR"/*.svg "$PROFILE_DIR/airootfs/usr/share/readyos/br
 rsvg-convert --width=640 \
   --output "$PLYMOUTH_DEST/readyos-logo-night.png" \
   "$LOGO_DIR/readyos-logo-night.svg"
+rsvg-convert --width=720 --height=720 \
+  --output "$PLYMOUTH_DEST/readyos-mark-night.png" \
+  "$LOGO_DIR/readyos-mark-night.svg"
 
 info "Installing the Ready OS Regular Plasma layout template"
 PLASMA_LAYOUT_DIR="$ROOT_DIR/branding/plasma/ReadyOS-Regular"
