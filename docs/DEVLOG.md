@@ -964,3 +964,45 @@ Begin a staged, testable implementation of first-party Ready OS applications in 
 - Do not build every planned app in one unreviewed patch. Implement in small, testable vertical slices.
 - Do not add Brave or other unreviewed AUR packages to the ISO in this task.
 - Do not label prototypes as release-ready or preinstalled before packaging and runtime gates pass.
+
+
+## 2026-12-29 — Implementation update: loading watermark and expanded wallpaper collection
+
+**Work type:** Plymouth branding and original SVG desktop assets  
+**Status:** Source changes committed; visual boot verification pending.
+
+### Implemented
+- Added three original 1920×1080 SVG wallpapers: `black-canopy.svg`, `monolith.svg` and `low-tide.svg`. They use near-black graphite and restrained forest-green accents, with no text, logo or embedded UI.
+- Updated the wallpaper README to document all seven original SVG options and the CC0-1.0 dedication.
+- Updated the Plymouth script to place a very low-opacity (0.055) oversized Ready R mark behind the existing white Ready OS wordmark.
+- Updated `scripts/build-iso.sh` to render the existing transparent night mark to `readyos-mark-night.png` alongside the existing wordmark PNG. The script already installs the entire wallpaper directory, so the new SVGs are included automatically on the next ISO build.
+- Extended `scripts/validate-visual-assets.py` to require the watermark source and its restrained opacity.
+
+### Validation
+- Ready OS CI run 357 (ID `52423193758`) passed on commit `70cf8c9f9165745a9c4e0e69e835f794d526d823`; it validated the new wallpaper assets and existing profile checks. This run predates the subsequent Plymouth watermark edits.
+- Live Beta Build run 211 (ID `52423238776`) was still in progress at the last inspection, on commit `fe8ba8b4e534d7e98df10da13db1ca987eac3c19`. No build success or new ISO artifact is claimed until it completes.
+- No Plymouth runtime rendering, VM boot or screenshot was performed. The opacity and placement are source-level choices, not visually verified results.
+
+### Exact files changed
+- `branding/wallpapers/ReadyOS/black-canopy.svg` (new)
+- `branding/wallpapers/ReadyOS/monolith.svg` (new)
+- `branding/wallpapers/ReadyOS/low-tide.svg` (new)
+- `branding/wallpapers/ReadyOS/README.md` (updated)
+- `branding/plymouth/ReadyOS/readyos.script` (updated)
+- `scripts/build-iso.sh` (updated)
+- `scripts/validate-visual-assets.py` (updated)
+
+### Commits
+- `6d51c68719181dff63900a32643ec910ee825c5a` — black-canopy wallpaper
+- `fc21868ca7013fdc1f1519245ab9bfa6a15d0720` — monolith wallpaper
+- `70cf8c9f9165745a9c4e0e69e835f794d526d823` — low-tide wallpaper
+- `b9a9b4fb744e1db53f7cda65e99a7a913ed1d1bf` — Plymouth watermark
+- `0ca1ef97ef68213e74f0c0f5271753278876b3c2` — build-time watermark rendering
+- `7763fca1d8b71a4667cd945e20d6ae771ef13659` — wallpaper documentation
+- `fe8ba8b4e534d7e98df10da13db1ca987eac3c19` — visual asset validator
+
+### Limitations and next work
+- Wait for build run 211 and record the result/artifact only after confirmation.
+- Review the watermark and new wallpapers in an actual Plymouth/Plasma boot before accepting their visual balance.
+- The generated splash concept image is not itself installed as a raster wallpaper or Plymouth background; the implemented boot watermark uses the existing vector Ready R mark rendered from SVG at build time.
+- The Ready Capture prototype is tracked separately in `serowsour/ready_apps` PR #8 and is not included in the ISO.
