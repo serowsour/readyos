@@ -41,6 +41,9 @@ pipewire-pulse
 wireplumber
 alsa-utils
 
+# GStreamer integration for PipeWire multimedia capture pipelines
+gst-plugin-pipewire
+
 # Browser
 # Brave is a planned optional non-FOSS component; no unreviewed AUR binary is embedded.
 
