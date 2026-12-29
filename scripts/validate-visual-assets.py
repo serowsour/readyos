@@ -174,6 +174,8 @@ def main() -> None:
     script = script_file.read_text(encoding="utf-8")
     for required in (
         'Image("readyos-logo-night.png")',
+        'Image("readyos-mark-night.png")',
+        "watermark_sprite.SetOpacity(0.055)",
         "Plymouth.SetRefreshFunction",
         "Plymouth.SetBootProgressFunction",
     ):
