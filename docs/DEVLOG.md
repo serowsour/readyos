@@ -913,3 +913,26 @@ Align the Plasma shell with the approved desktop reference: a single full-width 
 - Do not create another panel or custom shell.
 - Do not add Brave or other packages in this change.
 - Do not add decorative glass, blur or blue accent colors.
+
+
+## 2026-12-29 — Implementation: full-width integrated Plasma top bar
+
+**Branch:** `visual/full-width-topbar`  
+**Pull request:** #6 — `fix(plasma): make the top bar full-width with an integrated clock`  
+**Merge commit:** `2706547c8affba094aa20b8c2307e1140c0d8ec9`  
+**Status:** Integrated into main; CI passed. Beta build 204 is running.
+
+### Implemented
+- Changed the single top Plasma panel from fit-to-content to full-width `fill`, while retaining `floating=true` and `opacity="adaptive"`.
+- Arranged Kickoff (Ready R), two native expandable Plasma spacers, the Ready OS clock and System Tray in the same panel.
+- Moved the clock into the panel, changed its compact size to 112×40 with 20px type, and removed legacy desktop-clock instances to avoid duplicates.
+- Kept the bottom dock in `dodgewindows` mode.
+- Added a Node syntax check for the Plasma layout script and assertions for the full-width panel, balanced spacer pair, in-panel clock and dock behavior.
+
+### Validation
+- Ready OS CI PR run 348 (ID `52412707741`) passed shell syntax, profile checks, ShellCheck, visual assets and JavaScript syntax.
+- The previous main build 203 from commit `6b9ce3cbe4e9d497337001bdc43d3e210bd1f5b3` succeeded and uploaded artifact `readyos-live-preview-0.2` (ID `18097869173`, 1,569,884,150 bytes; archive SHA-256 `5ffec296ad390d02b3d633c16d69f6de3c0e3c34552d1854ea999ac7cfc8f251`). This contains the dark identity but predates the full-width panel change.
+- Ready OS Rust Apps CI runs 57, 58 and 59 all completed successfully; run 59 is the post-merge check on the branding main commit.
+- Live Beta Build run 204 (ID `52412978094`) is queued after the full-width panel merge. Record its artifact only after the workflow completes.
+- Native Plasma spacers centre the clock in the available space between the launcher and tray; because tray contents can change width, pixel-perfect absolute centring must be checked visually.
+- No VM boot, fullscreen interaction test or genuine desktop screenshot has been completed. Do not mark the panel/splash as visually verified until the exact build is booted in a disposable VM.
