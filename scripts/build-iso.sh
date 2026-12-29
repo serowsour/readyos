@@ -222,7 +222,7 @@ sed -i \
   -e 's/^iso_name=.*/iso_name="readyos-live"/' \
   -e 's/^iso_label=.*/iso_label="READYOS_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"/' \
   -e 's|^iso_publisher=.*|iso_publisher="Ready OS Project"|' \
-  -e 's|^iso_application=.*|iso_application="Ready OS Live Preview 0.2"|' \
+  -e 's|^iso_application=.*|iso_application="Ready OS Live Preview 0.3"|' \
   "$PROFILE_DIR/profiledef.sh"
 
 sed -i '/^)/i\
