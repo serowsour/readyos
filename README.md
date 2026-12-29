@@ -9,13 +9,14 @@ The project is being built in small, testable steps. This repository contains th
 - Arch Linux and the upstream Archiso live environment.
 - KDE Plasma as the main desktop, with Dolphin and Konsole kept close at hand.
 - NetworkManager and PipeWire for networking and audio.
+- Spectacle is the current screenshot utility in the live image; Ready Capture is not yet a separate Ready OS application.
 - A temporary live account. This is not an installed user profile.
 
 ## Visual identity in the current development branch
 
 The current branding direction is intentionally restrained: near-black graphite, almost-black forest green and muted sage accents. Blue tones, neon effects, heavy blur, glossy 3D marks and decorative glow are excluded.
 
-The source branch `visual/black-botanical-branding` contains:
+The current main branch contains:
 - Four original 1920×1080 dark wallpapers: Quiet Fjord, Misted Ridges, Soft Contours and Still Forest.
 - Flat, transparent SVG logo variants: a white night wordmark, a black day wordmark and matching standalone marks.
 - A standalone Ready `R` icon for KDE Kickoff; the full wordmark is reserved for brand surfaces such as the Plymouth splash.
@@ -26,9 +27,9 @@ The Plasma layout uses one full-width floating top panel: the Ready R launcher i
 
 ## Latest verified ISO build
 
-GitHub Actions Live Beta Build run 202 completed successfully on 2026-12-28 from source commit `434c003fd28c991f159c3c76a5ad9d492a6d3b68`. It uploaded `readyos-live-preview-0.2` (artifact ID `18091552009`, 1,569,767,206 bytes; artifact archive SHA-256 `c65fb828178ddd86c691e916289da533ce6ba6d578f0be5b0288f81c92d1d04b`). This confirms an ISO build and artifact upload only; no VM boot or graphical runtime test is claimed.
+GitHub Actions Live Beta Build run 203 completed successfully on 2026-12-28 from source commit `6b9ce3cbe4e9d497337001bdc43d3e210bd1f5b3`. It uploaded `readyos-live-preview-0.2` (artifact ID `18097869173`, 1,569,884,150 bytes; artifact archive SHA-256 `5ffec296ad390d02b3d633c16d69f6de3c0e3c34552d1854ea999ac7cfc8f251`). This ISO includes the dark brand, wallpaper set and white Plymouth logo, but predates the full-width top-bar update. It confirms an ISO build and artifact upload only; no VM boot or graphical runtime test is claimed.
 
-The black/forest branding changes described above are on a feature branch and have not yet been included in that ISO. The branch CI and a new ISO build must pass before these assets can be called part of the preview image.
+Live Beta Build run 204 is rebuilding the image from main commit `2706547c8affba094aa20b8c2307e1140c0d8ec9`, which also includes the full-width floating top bar and integrated clock. Update this section only after run 204 uploads its artifact.
 
 ## What is not ready yet
 
